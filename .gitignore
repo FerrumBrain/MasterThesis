@@ -1,0 +1,22 @@
+# Python
+*.py[cod]
+*$py.class
+__pycache__/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+
+# IDE
+.idea/
+
+# uv
+uv.lock
+
+# CRUXeval
+/cruxeval/
