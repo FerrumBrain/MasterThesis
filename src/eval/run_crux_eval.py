@@ -4,18 +4,18 @@ import logging
 import json
 import yaml
 from dotenv import load_dotenv
-from utils import query_llm, Prompt
+from src.utils import query_llm, Prompt
 
 load_dotenv()
 
-DATA_PATH = "../../cruxeval/data/cruxeval.jsonl"
-PROMPT_PATH = "../../prompts/cruxeval/output.yaml"
+DATA_PATH = os.path.join(os.getcwd(), "cruxeval/data/cruxeval.jsonl")
+PROMPT_PATH = os.path.join(os.getcwd(),"prompts/cruxeval/output_prediction_few_shot.yaml")
 GENERATIONS_PATH = "generations.json"
 SCORED_RESULTS_PATH = "scored_results.json"
 
 def run_crux_eval(generations_path, scored_results_path, mode):
     cwd = os.getcwd()
-    evaluation_dir = os.path.join(cwd, "../../cruxeval", "evaluation")
+    evaluation_dir = os.path.join(cwd, "cruxeval", "evaluation")
     
     command = [
         "python", "evaluate_generations.py",
@@ -46,31 +46,34 @@ if __name__ == "__main__":
     user_prompt_template = prompt_config["user"]
     
     generations = {}
-    
-    with open(DATA_PATH, "r") as f:
-        for i, line in enumerate(f):
-            sample = json.loads(line)
-            sample_id = sample["id"]
-            code = sample["code"]
-            sample_input = sample["input"]
-            
-            user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
-            
-            prompt = Prompt()
-            prompt.system = system_prompt
-            prompt.user = user_prompt
-            
-            logging.info(f"Querying LLM for {sample_id}...")
-            response = query_llm(prompt)
-            
-            if response:
-                generations[sample_id] = [response]
-            else:
-                logging.warning(f"Failed to get response for {sample_id}")
-                generations[sample_id] = [""]
 
-    with open(GENERATIONS_PATH, "w") as f:
-        json.dump(generations, f, indent=4)
+    if os.path.exists(GENERATIONS_PATH):
+        logging.info(f"Generating generations to {GENERATIONS_PATH}")
+
+        with open(DATA_PATH, "r") as f:
+            for i, line in enumerate(f):
+                sample = json.loads(line)
+                sample_id = sample["id"]
+                code = sample["code"]
+                sample_input = sample["input"]
+
+                user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
+
+                prompt = Prompt()
+                prompt.system = system_prompt
+                prompt.user = user_prompt
+
+                logging.info(f"Querying LLM for {sample_id}...")
+                response = query_llm(prompt)
+
+                if response:
+                    generations[sample_id] = [response]
+                else:
+                    logging.warning(f"Failed to get response for {sample_id}")
+                    generations[sample_id] = [""]
+
+        with open(GENERATIONS_PATH, "w") as f:
+            json.dump(generations, f, indent=4)
         
     logging.info(f"Saved generations to {GENERATIONS_PATH}")
     

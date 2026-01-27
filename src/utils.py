@@ -14,6 +14,8 @@ class Prompt:
     user: str
 
 def query_llm(prompt: Prompt, max_retries=5, initial_backoff=1, temperature=1.0, max_tokens=10000, model_name="openai/gpt-5") -> str:
+    load_dotenv()
+
     base_url = os.getenv("LITELLM_BASE_URL", "https://litellm.labs.jb.gg/")
     api_key = os.getenv("LITELLM_KEY", os.getenv("LITELLM_API_KEY", "not-needed"))
 

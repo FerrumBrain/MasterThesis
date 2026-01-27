@@ -1,0 +1,57 @@
+system_prompt: |
+  You are a code generation assistant. Given a programming problem statement,
+  your goal is to generate a correct Python solution.  
+  You should produce valid Python code that solves the problem efficiently
+  within typical competitive programming constraints.
+
+user_prompt: |
+  # Examples
+  {examples}
+
+  # New problem
+  Problem Statement:
+  """{problem_statement}"""
+
+  Write a Python program that solves the problem described above.
+  Your final answer should be only the Python code enclosed in a single
+  code block in the following format:
+
+  ```python
+  # Your solution here
+  ```
+
+example_template: |
+  Example {i}:
+  
+  Problem Statement:
+  """{problem_statement}"""
+
+  Python Solution:
+  ```python
+  {solution}
+  ```
+
+problem_statement: |
+  Title: 
+  {title}
+  
+  Description: 
+  {description}
+  
+  Input Format: 
+  {input_format}
+  
+  Output Format: 
+  {output_format}
+  
+  Examples:
+  {examples}
+  
+  Note:
+  {note}
+  
+  Time limit: 
+  {time_limit} seconds.
+  
+  Memory limit: 
+  {memory_limit} MB.

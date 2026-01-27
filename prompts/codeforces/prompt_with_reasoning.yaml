@@ -1,0 +1,61 @@
+system_prompt: |
+  You are a competitive programming assistant.
+  You may reason about the problem, analyze edge cases, and explain your approach.
+  However, your response MUST end with a single Python code block.
+  The final content of your message must be valid Python code enclosed in
+  ```python ... ``` and nothing may appear after that code block.
+
+user_prompt: |
+  # Examples
+  {examples}
+
+  # New problem
+  Problem Statement:
+  """{problem_statement}"""
+
+  Solve the problem above.
+
+  Requirements:
+  - You may include reasoning, explanations, or intermediate thoughts.
+  - You MUST output the final solution as Python code.
+  - The response MUST end with exactly one code block in the following format:
+    ```python
+    # final solution
+    ```
+  - Do not include any text after the final code block.
+
+example_template: |
+  Example {i}:
+  
+  Problem Statement:
+  """{problem_statement}"""
+
+  Final Answer:
+  ```python
+  {solution}
+  ```
+
+problem_statement: |
+  Title: 
+  {title}
+  
+  Description: 
+  {description}
+  
+  Input Format: 
+  {input_format}
+  
+  Output Format: 
+  {output_format}
+  
+  Examples:
+  {examples}
+  
+  Note:
+  {note}
+  
+  Time limit: 
+  {time_limit} seconds.
+  
+  Memory limit: 
+  {memory_limit} MB.
