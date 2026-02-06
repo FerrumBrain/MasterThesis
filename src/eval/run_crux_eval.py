@@ -1,3 +1,4 @@
+import ast
 import subprocess
 import os
 import logging
@@ -9,8 +10,9 @@ from src.utils import query_llm, Prompt
 load_dotenv()
 
 DATA_PATH = os.path.join(os.getcwd(), "cruxeval/data/cruxeval.jsonl")
-PROMPT_PATH = os.path.join(os.getcwd(),"prompts/cruxeval/output_prediction_few_shot.yaml")
+PROMPT_PATH = os.path.join(os.getcwd(),"prompts/cruxeval/output_prediction_few_shot_none.yaml")
 GENERATIONS_PATH = "generations.json"
+NEW_GENERATIONS_PATH = "new_generations.json"
 SCORED_RESULTS_PATH = "scored_results.json"
 
 def run_crux_eval(generations_path, scored_results_path, mode):
@@ -47,7 +49,7 @@ if __name__ == "__main__":
     
     generations = {}
 
-    if os.path.exists(GENERATIONS_PATH):
+    if not os.path.exists(GENERATIONS_PATH):
         logging.info(f"Generating generations to {GENERATIONS_PATH}")
 
         with open(DATA_PATH, "r") as f:

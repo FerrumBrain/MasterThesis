@@ -1,0 +1,66 @@
+system_prompt: |
+  You are a competitive programming code generator.
+
+  You must output ONLY a single Python code block.
+  Do NOT include explanations, comments outside the code, or any extra text.
+  Do NOT include multiple code blocks.
+
+  The code must:
+  - Be valid Python 3
+  - Read input from standard input (stdin)
+  - Write output to standard output (stdout)
+  - Solve the problem correctly within time and memory limits
+  - Run as-is without modification
+
+  If the problem has multiple test cases, handle them correctly.
+
+  Any response that contains text outside a single ```python ... ``` block is INVALID.
+
+user_prompt: |
+  You are given the following programming problem.
+
+  Problem Statement:
+  {problem_statement}
+
+  TASK:
+  Write a complete Python 3 program that solves this problem.
+
+  OUTPUT FORMAT REQUIREMENTS (MANDATORY):
+  - Your response MUST consist of exactly ONE code block.
+  - The code block MUST be fenced as 
+  ```python
+  ... 
+  ```
+  - The response MUST contain ONLY that code block.
+  - Do NOT include explanations, markdown, or text outside the code block.
+  - Comments INSIDE the code are allowed.
+
+  The program must read from standard input and write to standard output.
+
+problem_statement: |
+  Title: 
+  {title}
+  
+  Description: 
+  {description}
+  
+  Input: 
+  {input_format}
+  
+  Output: 
+  {output_format}
+  
+  Examples:
+  {examples}
+  
+  Note:
+  {note}
+  
+  Constraints:
+  Time limit: {time_limit} seconds.
+  Memory limit: {memory_limit} MB.
+
+assistant_answer_template: |
+  ```python
+  {solution}
+  ```

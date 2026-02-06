@@ -1,0 +1,23 @@
+ast_format: "json"
+
+include_statistics: true
+
+num_examples: 3
+
+# Make docstrings not separated nodes in AST, but a field in ClassDef or FunctionDef node
+compress_docstrings: true
+
+# Make new types of nodes to make them less: e.g. returns, super calls, try/catch, etc.
+compress_special_nodes: true
+
+# Make arguments of a function in the definition not separated nodes, but a dictionary as a field in FunctionDef
+compress_function_args: true
+
+# Remove redundant context fields (ctx: Load or Store), unless ambiguous
+remove_ctx_fields: true
+
+# Remove top-level module node
+remove_module_node: true
+
+# Move method definitions in AST into a separate field
+separate_method_bodies: true

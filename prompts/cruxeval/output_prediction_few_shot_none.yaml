@@ -29,4 +29,4 @@ user: |
   {code}
   assert f({input}) == ??
   ```
-  Output: 
+  Output:

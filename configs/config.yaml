@@ -1,6 +1,6 @@
 paths:
-  path_to_train_dataset: "data/codeforces/raw/python_grouped/train/"
-  path_to_val_dataset: "data/codeforces/raw/python_grouped/val/"
+  path_to_train_dataset: "data/codeforces/raw/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_train_rating_based"
+  path_to_val_dataset: "data/codeforces/raw/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based"
 model:
     model_name: "openai/gpt-5"
     temperature: 1.0

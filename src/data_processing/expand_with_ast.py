@@ -5,8 +5,10 @@ import logging
 
 from tqdm import tqdm
 
+from src.data_processing.utils import save_dataset, load_dataset
 from src.context_providers.ast_provider import ASTContextProvider
 from configs.ast_config.ast_config import ASTConfig
+
 
 def remove_common_indent(code):
     if not code:
@@ -33,6 +35,7 @@ def remove_common_indent(code):
 
     return '\n'.join(dedented_lines)
 
+
 def add_ast_info(dataset, ast_provider, ast_data_name, ast_stats_name):
     ast_data_list = []
     ast_stats_list = []
@@ -47,38 +50,56 @@ def add_ast_info(dataset, ast_provider, ast_data_name, ast_stats_name):
 
     return dataset
 
+
 def process_ast_datasets(output_dir, name, dataset_path, ast_provider, ast_data_name, ast_stats_name):
     logging.info(f"Processing dataset from {dataset_path}")
-    dataset = datasets.load_from_disk(dataset_path)
+    dataset = load_dataset(dataset_path, 'hf')
 
     dataset_with_ast = add_ast_info(dataset, ast_provider, ast_data_name, ast_stats_name)
 
     output_path = os.path.join(output_dir, name)
 
     logging.info(f"Saving dataset to {output_path}")
-    dataset_with_ast.save_to_disk(output_path)
+    save_dataset(output_path, dataset_with_ast, 'hf')
 
     logging.info("Processing complete!")
 
     return output_path
 
+
 if __name__ == "__main__":
     OUTPUT_DIR = "data/codeforces/processed/"
+    NAMES = [
+        "all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_full",
+    ]
     ast_config_path = "configs/ast_config/ast_config.yaml"
-    base_dataset_path = "data/codeforces/processed/full+ast/"
+    compressed_ast_config_path = "configs/ast_config/compressed_ast_config.yaml"
+    base_dataset_path = "data/codeforces/raw/"
     base_config_path = "configs/config.yaml"
-    ast_data_name = "compressed_ast_data"
-    ast_stats_name = "compressed_ast_stats"
+    ast_data_name = "ast_data"
+    ast_stats_name = "ast_stats"
+    compressed_ast_data_name = "compressed_ast_data"
+    compressed_ast_stats_name = "compressed_ast_stats"
 
     logging.basicConfig(level=logging.INFO)
 
-    logging.info("Starting AST expansion process")
-
-    logging.info(f"Loading configuration from {ast_config_path}")
+    logging.info(f"Loading AST configuration from {ast_config_path}")
     config = ASTConfig(base_config_path, ast_config_path)
 
     ast_provider = ASTContextProvider(config)
 
-    logging.info("Starting dataset processing")
-    process_ast_datasets(OUTPUT_DIR, "full+ast+cast", base_dataset_path, ast_provider, ast_data_name, ast_stats_name)
-    logging.info("Dataset expanded successfully")
+    logging.info(f"Loading CAST configuration from {compressed_ast_config_path}")
+    compressed_config = ASTConfig(base_config_path, compressed_ast_config_path)
+
+    compressed_ast_provider = ASTContextProvider(compressed_config)
+
+    for name in NAMES:
+        logging.info("Starting AST expansion process for " + name + " dataset")
+        process_ast_datasets(OUTPUT_DIR, f"{name}+ast", os.path.join(base_dataset_path, name), ast_provider,
+                             ast_data_name, ast_stats_name)
+        logging.info("Dataset expanded successfully")
+
+        logging.info("Starting CAST expansion process for " + name + " dataset")
+        process_ast_datasets(OUTPUT_DIR, f"{name}+ast+cast", os.path.join(OUTPUT_DIR, f"{name}+ast"),
+                             compressed_ast_provider, compressed_ast_data_name, compressed_ast_stats_name)
+        logging.info("Dataset expanded successfully")

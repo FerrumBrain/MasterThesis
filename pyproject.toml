@@ -10,6 +10,7 @@ dependencies = [
     "logging>=0.4.9.6",
     "matplotlib>=3.10.8",
     "openai>=2.15.0",
+    "s3fs>=2025.10.0",
     "seaborn>=0.13.2",
     "transformers>=5.0.0",
 ]
