@@ -4,7 +4,9 @@ system: |
 user: |
   You are given a Python function and an assertion containing an input to the function. Your task is to provide the literal value (no unsimplified expressions, no function calls) that should replace the question marks `??` in the assertion to make it correct.
 
-  Do NOT output anything other than the literal value. Do NOT include any explanations, code tags, or prefixes.
+  Your output MUST be a valid Python literal enclosed inside a ```python ... ``` code block.
+  Do NOT output anything else.
+  Do NOT include explanations, comments, or any text outside the code block.
 
   Example 1:
   Code:
@@ -13,7 +15,10 @@ user: |
       return n
   assert f(17) == ??
   ```
-  Output: 17
+  Output: 
+  ```python
+  17
+  ```
 
   Example 2:
   Code:
@@ -22,7 +27,10 @@ user: |
       return s + "a"
   assert f("x9j") == ??
   ```
-  Output: "x9ja"
+  Output: 
+  ```python
+  "x9ja"
+  ```
 
   Code:
   ```python

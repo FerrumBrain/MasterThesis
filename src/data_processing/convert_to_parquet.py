@@ -3,7 +3,7 @@ import os
 import datasets
 import pandas as pd
 from tqdm import tqdm
-from utils import load_prompt, format_problem_statement, save_dataset, load_dataset
+from src.utils import load_prompt, format_problem_statement, save_dataset, load_dataset
 
 DATASET_NAME = "all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based+ast+cast"
 DATASET_PATH = f"data/codeforces/processed/{DATASET_NAME}"

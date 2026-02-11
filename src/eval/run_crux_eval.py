@@ -1,83 +1,120 @@
-import ast
 import subprocess
 import os
 import logging
 import json
 import yaml
 from dotenv import load_dotenv
-from src.utils import query_llm, Prompt
+from src.utils import query_llm, Prompt, extract_last_python_code_block
 
 load_dotenv()
 
+
+MODEL_NAME = "olympiccoder-7b"
+ADD_NO_THINK = True
+PROMPT_PATH = os.path.join(os.getcwd(), "prompts/cruxeval/output_prediction_few_shot_none.yaml")
+
 DATA_PATH = os.path.join(os.getcwd(), "cruxeval/data/cruxeval.jsonl")
-PROMPT_PATH = os.path.join(os.getcwd(),"prompts/cruxeval/output_prediction_few_shot_none.yaml")
+OUTPUT_DIR = os.path.join(os.getcwd(), "cruxeval_results", PROMPT_PATH.split('/')[-1], "no_think" if ADD_NO_THINK else "think", MODEL_NAME)
 GENERATIONS_PATH = "generations.json"
-NEW_GENERATIONS_PATH = "new_generations.json"
+RAW_RESPONSES_PATH = "raw_responses.json"
 SCORED_RESULTS_PATH = "scored_results.json"
+MODEL_NAME_FORMATTED = f"code-modeling/tkudas-{MODEL_NAME}"
+BASE_URL = f"https://litellm.labs.jb.gg/"
+MAX_TOKENS = 10000
+MAX_RETRIES = 5
+INITIAL_BACKOFF = 1
+TEMPERATURE = 0.0
+
 
 def run_crux_eval(generations_path, scored_results_path, mode):
     cwd = os.getcwd()
     evaluation_dir = os.path.join(cwd, "cruxeval", "evaluation")
-    
+
     command = [
         "python", "evaluate_generations.py",
         "--generations_path", os.path.abspath(generations_path),
         "--scored_results_path", os.path.abspath(scored_results_path),
         "--mode", mode
     ]
-    
+
     logging.info(f"Running command: {' '.join(command)} in {evaluation_dir}")
-    
+
     result = subprocess.run(command, cwd=evaluation_dir, capture_output=True, text=True)
-    
+
     if result.returncode != 0:
         logging.error(f"Error running cruxeval: {result.stderr}")
     else:
         logging.info(f"Cruxeval finished successfully: {result.stdout}")
         logging.info(result.stdout)
-    
+
     return result
+
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    
+
     with open(PROMPT_PATH, "r") as f:
         prompt_config = yaml.safe_load(f)
-    
+
     system_prompt = prompt_config["system"]
     user_prompt_template = prompt_config["user"]
-    
+
     generations = {}
+    raw_responses = {}
 
-    if not os.path.exists(GENERATIONS_PATH):
-        logging.info(f"Generating generations to {GENERATIONS_PATH}")
+    generations_path = os.path.join(OUTPUT_DIR, GENERATIONS_PATH)
+    raw_responses_path = os.path.join(OUTPUT_DIR, RAW_RESPONSES_PATH)
 
-        with open(DATA_PATH, "r") as f:
-            for i, line in enumerate(f):
-                sample = json.loads(line)
-                sample_id = sample["id"]
-                code = sample["code"]
-                sample_input = sample["input"]
+    if not os.path.exists(OUTPUT_DIR):
+        os.makedirs(OUTPUT_DIR)
 
-                user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
+    logging.info(f"Generating generations to {generations_path}")
 
-                prompt = Prompt()
-                prompt.system = system_prompt
-                prompt.user = user_prompt
+    with open(DATA_PATH, "r") as f:
+        for i, line in enumerate(f):
+            sample = json.loads(line)
+            sample_id = sample["id"]
+            code = sample["code"]
+            sample_input = sample["input"]
 
-                logging.info(f"Querying LLM for {sample_id}...")
-                response = query_llm(prompt)
+            user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
 
-                if response:
-                    generations[sample_id] = [response]
-                else:
-                    logging.warning(f"Failed to get response for {sample_id}")
-                    generations[sample_id] = [""]
+            prompt = Prompt()
+            prompt.system = system_prompt
+            prompt.user = user_prompt
 
-        with open(GENERATIONS_PATH, "w") as f:
-            json.dump(generations, f, indent=4)
-        
-    logging.info(f"Saved generations to {GENERATIONS_PATH}")
-    
-    run_crux_eval(GENERATIONS_PATH, SCORED_RESULTS_PATH, "output")
+            if ADD_NO_THINK:
+                prompt.user += "/no_think"
 
+            logging.info(f"Querying LLM for {sample_id}...")
+            response = query_llm(
+                prompt,
+                MAX_RETRIES,
+                INITIAL_BACKOFF,
+                TEMPERATURE,
+                MAX_TOKENS,
+                MODEL_NAME_FORMATTED,
+                BASE_URL
+            )
+
+            raw_responses[sample_id] = response
+
+            extracted_response = extract_last_python_code_block(response)
+
+            if extracted_response:
+                generations[sample_id] = [extracted_response]
+            else:
+                logging.warning(f"Failed to get response for {sample_id}")
+                generations[sample_id] = [""]
+
+    with open(generations_path, "w") as f:
+        json.dump(generations, f, indent=4)
+
+    logging.info(f"Saved generations to {generations_path}")
+
+    with open(raw_responses_path, "w") as f:
+        json.dump(raw_responses, f, indent=4)
+
+    logging.info(f"Saved raw responses to {raw_responses_path}")
+
+    run_crux_eval(generations_path, os.path.join(OUTPUT_DIR, SCORED_RESULTS_PATH), "output")

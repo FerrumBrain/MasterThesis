@@ -5,7 +5,7 @@ import logging
 
 from tqdm import tqdm
 
-from src.data_processing.utils import save_dataset, load_dataset
+from src.utils import save_dataset, load_dataset
 from src.context_providers.ast_provider import ASTContextProvider
 from configs.ast_config.ast_config import ASTConfig
 
