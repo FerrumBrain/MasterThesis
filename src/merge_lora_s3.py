@@ -11,7 +11,6 @@ BASE_MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"
 S3_ADAPTER_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/sanity_check/train_on_test/qwen2-5-7b-coder-instruct_codeforces_test_lora_32_128_lr_2e-4_bs_8_do_0.05_ep_15/checkpoint-2040/"
 S3_OUTPUT_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/sanity_check/train_on_test/qwen2-5-7b-coder-instruct_codeforces_test_lora_32_128_lr_2e-4_bs_8_do_0.05_ep_15/merged_model_2/"
 LOCAL_TMP_DIR = "./tmp_merge"
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"  # Changed this
 
 
 def download_from_s3(s3_path, local_path):
@@ -28,52 +27,50 @@ def upload_to_s3(local_path, s3_path):
     print("Upload complete.")
 
 
-def merge_and_save(base_model_name, adapter_path, output_path, device="cpu"):
+def merge_and_save(base_model_name, adapter_path, output_path):
     print(f"Loading base model: {base_model_name}")
+
+    use_cuda = torch.cuda.is_available()
+    torch_dtype = torch.bfloat16 if use_cuda else torch.float32
+
+    print(f"Using device: {'cuda' if use_cuda else 'cpu'}")
+    print(f"Using dtype: {torch_dtype}")
+
     tokenizer = AutoTokenizer.from_pretrained(
         base_model_name,
         trust_remote_code=True,
         use_fast=False
     )
 
-    # Determine dtype based on device
-    if torch.cuda.is_available():
-        torch_dtype = torch.bfloat16
-        device_map = "auto"  # Changed from device parameter
-    else:
-        torch_dtype = torch.float32
-        device_map = None  # Changed: use None instead of "cpu"
-
     # Load base model
-    print(f"Loading base model with dtype={torch_dtype}, device_map={device_map}")
+    print(f"Loading base model...")
     model = AutoModelForCausalLM.from_pretrained(
         base_model_name,
         torch_dtype=torch_dtype,
-        device_map=device_map,
+        device_map="auto" if use_cuda else None,
         trust_remote_code=True,
-        low_cpu_mem_usage=True,  # Added: helps with memory efficiency
+        low_cpu_mem_usage=True,
     )
 
-    print(f"Loading adapter from: {adapter_path}")
+    print(f"Loading LoRA adapter from: {adapter_path}")
     model = PeftModel.from_pretrained(
         model,
         adapter_path,
-        torch_dtype=torch_dtype,  # Added: ensure adapter uses same dtype
+        torch_dtype=torch_dtype,
     )
 
+    # Check if adapter is trainable (shouldn't be for inference)
+    print(f"Adapter is_trainable: {model.peft_config['default'].inference_mode == False}")
+
     print("Merging adapter into base model...")
+    # CRITICAL: Don't move to CPU before merge, merge on the device the model is on
     model = model.merge_and_unload()
 
-    # Move to CPU before saving if on GPU to ensure clean save
-    if torch.cuda.is_available():
-        print("Moving merged model to CPU for saving...")
-        model = model.cpu()
-
-    print(f"Saving merged model locally to: {output_path}")
+    print(f"Saving merged model to: {output_path}")
     model.save_pretrained(
         output_path,
-        safe_serialization=True,  # Added: use safetensors format
-        max_shard_size="5GB"  # Added: control shard size
+        safe_serialization=True,
+        max_shard_size="5GB"
     )
     tokenizer.save_pretrained(output_path)
     print("Model saved locally successfully.")
@@ -92,8 +89,8 @@ def remove_special_tokens(model_path):
         del config['extra_special_tokens']
         print("Removed extra_special_tokens from tokenizer config")
 
-    with open(config_path, "w") as f:
-        json.dump(config, f, indent=2)
+        with open(config_path, "w") as f:
+            json.dump(config, f, indent=2)
 
 
 def main():
@@ -105,13 +102,13 @@ def main():
 
     try:
         download_from_s3(S3_ADAPTER_PATH, tmp_adapter_dir)
-        merge_and_save(BASE_MODEL, tmp_adapter_dir, tmp_merged_dir, device=DEVICE)
+        merge_and_save(BASE_MODEL, tmp_adapter_dir, tmp_merged_dir)
         remove_special_tokens(tmp_merged_dir)
-        # upload_to_s3(tmp_merged_dir, S3_OUTPUT_PATH)
+        upload_to_s3(tmp_merged_dir, S3_OUTPUT_PATH)
     finally:
         if os.path.exists(LOCAL_TMP_DIR):
             print(f"Cleaning up local temporary directory: {LOCAL_TMP_DIR}")
-            # shutil.rmtree(LOCAL_TMP_DIR)
+            shutil.rmtree(LOCAL_TMP_DIR)
 
 
 if __name__ == "__main__":

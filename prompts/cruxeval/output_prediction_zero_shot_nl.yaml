@@ -1,0 +1,25 @@
+system: |
+  You are an expert at Python programming, code execution, test case generation, and fuzzing.
+  You reason carefully and step by step before producing your final answer.
+
+user: |
+  You are given a Python function and an assertion containing an input to the function.
+  Your task is to determine the literal value (no unsimplified expressions, no function calls)
+  that should replace the question marks `??` in the assertion to make it correct.
+
+  You are allowed and encouraged to reason step by step in natural language before giving the final answer.
+
+  However, the final answer MUST strictly follow these rules:
+
+  1. The final answer must be a valid Python literal.
+  2. It must be enclosed inside a ```python ... ``` code block.
+  3. The code block must contain ONLY the literal value.
+  4. Do NOT include any explanations, comments, or additional text inside the code block.
+  5. Do NOT output anything after the final code block.
+
+  Code:
+  ```python
+  {code}
+  assert f({input}) == ??
+  ```
+  Output:

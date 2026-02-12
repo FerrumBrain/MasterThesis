@@ -1,0 +1,40 @@
+system: |
+  You are an expert at Python programming, code execution, test case generation, and fuzzing.
+
+user: |
+  You are given a Python function and its expected output. Your task is to provide the literal input value (no unsimplified expressions, no function calls) that should replace the question marks `??` in the assertion to make it correct.
+
+  Your output MUST be a valid Python literal enclosed inside a ```python ... ``` code block.
+  Do NOT output anything else.
+  Do NOT include explanations, comments, or any text outside the code block.
+
+  Example 1:
+  Code:
+  ```python
+  def f(n):
+      return n
+  assert f(??) == 17
+  ```
+  Output: 
+  ```python
+  17
+  ```
+
+  Example 2:
+  Code:
+  ```python
+  def f(s):
+      return s + "a"
+  assert f(??) == "x9ja"
+  ```
+  Output: 
+  ```python
+  "x9j"
+  ```
+
+  Code:
+  ```python
+  {code}
+  assert f(??) == {output}
+  ```
+  Output:
