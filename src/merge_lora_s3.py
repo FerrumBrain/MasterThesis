@@ -29,51 +29,57 @@ def upload_to_s3(local_path, s3_path):
 
 def merge_and_save(base_model_name, adapter_path, output_path):
     print(f"Loading base model: {base_model_name}")
-
-    use_cuda = torch.cuda.is_available()
-    torch_dtype = torch.bfloat16 if use_cuda else torch.float32
-
-    print(f"Using device: {'cuda' if use_cuda else 'cpu'}")
-    print(f"Using dtype: {torch_dtype}")
-
     tokenizer = AutoTokenizer.from_pretrained(
         base_model_name,
         trust_remote_code=True,
         use_fast=False
     )
 
-    # Load base model
-    print(f"Loading base model...")
+    if torch.cuda.is_available():
+        torch_dtype = torch.bfloat16
+        device_map = "auto"
+    else:
+        torch_dtype = torch.float32
+        device_map = None
+
     model = AutoModelForCausalLM.from_pretrained(
         base_model_name,
         torch_dtype=torch_dtype,
-        device_map="auto" if use_cuda else None,
+        device_map=device_map,
         trust_remote_code=True,
         low_cpu_mem_usage=True,
     )
 
-    print(f"Loading LoRA adapter from: {adapter_path}")
+    print(f"Loading adapter from: {adapter_path}")
     model = PeftModel.from_pretrained(
         model,
         adapter_path,
         torch_dtype=torch_dtype,
     )
 
-    # Check if adapter is trainable (shouldn't be for inference)
-    print(f"Adapter is_trainable: {model.peft_config['default'].inference_mode == False}")
-
-    print("Merging adapter into base model...")
-    # CRITICAL: Don't move to CPU before merge, merge on the device the model is on
+    # Try this alternative approach:
+    print("Merging using add_weighted_adapter...")
+    model.add_weighted_adapter(
+        adapters=["default"],
+        weights=[1.0],
+        adapter_name="merged",
+        combination_type="linear"
+    )
+    model.set_adapter("merged")
     model = model.merge_and_unload()
 
-    print(f"Saving merged model to: {output_path}")
+    if torch.cuda.is_available():
+        print("Moving merged model to CPU for saving...")
+        model = model.cpu()
+
+    print(f"Saving merged model locally to: {output_path}")
     model.save_pretrained(
         output_path,
         safe_serialization=True,
         max_shard_size="5GB"
     )
     tokenizer.save_pretrained(output_path)
-    print("Model saved locally successfully.")
+    print("Model saved successfully.")
 
 
 def remove_special_tokens(model_path):
