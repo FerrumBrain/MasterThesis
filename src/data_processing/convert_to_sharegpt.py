@@ -6,17 +6,22 @@ from tqdm import tqdm
 from src.utils import load_prompt, format_problem_statement, save_dataset, load_dataset
 
 # Constants
-DATASET_NAME = "all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based+ast+cast"
-DATASET_PATH = f"data/codeforces/processed/{DATASET_NAME}"
-REASONING_TYPE = "NONE"
-PROMPT_PATH = f"prompts/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
-OUTPUT_DIR = "data/codeforces/sharegpt/"
-ADD_NO_THINK = True
-N = 250
+NAMES = [
+    "3_nochecker_tested__limit_symbols_train_rating_based+ast+cast",
+    "3_nochecker_tested__limit_symbols_val_rating_based+ast+cast",
+]
 
-def convert():
-    print(f"Loading dataset from {DATASET_PATH}")
-    ds = load_dataset(DATASET_PATH, 'hf')
+REASONING_TYPE = "NONE"
+ADD_NO_THINK = True
+PROMPT_PATH = f"prompts/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
+
+DATASET_DIR = f"data/codeforces/processed/"
+OUTPUT_DIR = "data/codeforces/sharegpt/"
+
+def convert(name):
+    dataset_path = os.path.join(DATASET_DIR, name)
+    print(f"Loading dataset from {dataset_path}")
+    ds = load_dataset(dataset_path, 'hf')
 
     prompt_config = load_prompt(PROMPT_PATH)
     system_prompt = prompt_config['system_prompt'].strip()
@@ -27,8 +32,7 @@ def convert():
     sharegpt_data = []
 
     i = 0
-    total = len(ds) if N == -1 else N
-    for sample in tqdm(ds, desc="Converting to ShareGPT", total=total):
+    for sample in tqdm(ds, desc="Converting to ShareGPT"):
         problem_statement = format_problem_statement(sample, problem_statement_template)
 
         user_prompt = user_prompt_template.format(
@@ -58,16 +62,14 @@ def convert():
         })
         i += 1
 
-        if i == N:
-            break
-
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_path = os.path.join(OUTPUT_DIR,
-                               f"{DATASET_NAME}_sharegpt_{REASONING_TYPE.lower()}_{'no' if ADD_NO_THINK else ''}think{f'_top_{N}' if N != -1 else ''}.json")
+                               f"{name}_sharegpt_{REASONING_TYPE.lower()}_{'no' if ADD_NO_THINK else ''}think.json")
 
     print(f"Saving to {output_path}")
     save_dataset(output_path, sharegpt_data, 'sharegpt')
 
 
 if __name__ == "__main__":
-    convert()
+    for name in NAMES:
+        convert(name)

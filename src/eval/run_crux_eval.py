@@ -10,13 +10,15 @@ load_dotenv()
 
 
 MODEL_NAME = "olympiccoder-7b"
+MODEL_DIR = "olympiccoder-7b"
 ADD_NO_THINK = True
-PROMPT_PATH = os.path.join(os.getcwd(), "prompts/cruxeval/output_prediction_few_shot_none.yaml")
+PROMPT_PATH = os.path.join(os.getcwd(), "prompts/cruxeval/input_prediction_few_shot_none.yaml")
 
 DATA_PATH = os.path.join(os.getcwd(), "cruxeval/data/cruxeval.jsonl")
-OUTPUT_DIR = os.path.join(os.getcwd(), "cruxeval_results", PROMPT_PATH.split('/')[-1], "no_think" if ADD_NO_THINK else "think", MODEL_NAME)
+OUTPUT_DIR = os.path.join(os.getcwd(), "cruxeval_results", PROMPT_PATH.split('/')[-1].split('.')[0], "no_think" if ADD_NO_THINK else "think", MODEL_DIR)
 GENERATIONS_PATH = "generations.json"
 RAW_RESPONSES_PATH = "raw_responses.json"
+PROMPTS_AND_RESPONSES_PATH = "prompts_and_responses.json"
 SCORED_RESULTS_PATH = "scored_results.json"
 MODEL_NAME_FORMATTED = f"code-modeling/tkudas-{MODEL_NAME}"
 BASE_URL = f"https://litellm.labs.jb.gg/"
@@ -59,11 +61,15 @@ if __name__ == "__main__":
     system_prompt = prompt_config["system"]
     user_prompt_template = prompt_config["user"]
 
+    task_type = PROMPT_PATH.split('/')[-1].split('.')[0].split('_')[0]
+
     generations = {}
     raw_responses = {}
+    prompts_and_responses = {}
 
     generations_path = os.path.join(OUTPUT_DIR, GENERATIONS_PATH)
     raw_responses_path = os.path.join(OUTPUT_DIR, RAW_RESPONSES_PATH)
+    prompts_and_responses_path = os.path.join(OUTPUT_DIR, PROMPTS_AND_RESPONSES_PATH)
 
     if not os.path.exists(OUTPUT_DIR):
         os.makedirs(OUTPUT_DIR)
@@ -76,8 +82,12 @@ if __name__ == "__main__":
             sample_id = sample["id"]
             code = sample["code"]
             sample_input = sample["input"]
+            sample_output = sample["output"]
 
-            user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
+            if task_type == "input":
+                user_prompt = user_prompt_template.replace("{code}", code).replace("{output}", sample_output)
+            else:
+                user_prompt = user_prompt_template.replace("{code}", code).replace("{input}", sample_input)
 
             prompt = Prompt()
             prompt.system = system_prompt
@@ -98,10 +108,17 @@ if __name__ == "__main__":
             )
 
             raw_responses[sample_id] = response
+            prompts_and_responses[sample_id] = {
+                "system_prompt": system_prompt,
+                "user_prompt": prompt.user,
+                "response": response
+            }
 
             extracted_response = extract_last_python_code_block(response)
 
             if extracted_response:
+                if task_type == "input":
+                    extracted_response = f"f({extracted_response})"
                 generations[sample_id] = [extracted_response]
             else:
                 logging.warning(f"Failed to get response for {sample_id}")
@@ -117,4 +134,9 @@ if __name__ == "__main__":
 
     logging.info(f"Saved raw responses to {raw_responses_path}")
 
-    run_crux_eval(generations_path, os.path.join(OUTPUT_DIR, SCORED_RESULTS_PATH), "output")
+    with open(prompts_and_responses_path, "w") as f:
+        json.dump(prompts_and_responses, f, indent=4)
+
+    logging.info(f"Saved prompts and responses to {prompts_and_responses_path}")
+
+    run_crux_eval(generations_path, os.path.join(OUTPUT_DIR, SCORED_RESULTS_PATH), task_type)

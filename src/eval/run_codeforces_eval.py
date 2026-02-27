@@ -6,13 +6,14 @@ import requests
 from tqdm import tqdm
 from dotenv import load_dotenv
 from datasets import load_dataset
-from src.utils import query_llm, Prompt, load_dataset as load_dataset_from_path, format_problem_statement, extract_last_python_code_block
+from src.utils import query_llm, Prompt, load_dataset as load_dataset_from_path, format_problem_statement, \
+    extract_last_python_code_block, evaluate_solution
 
 load_dotenv()
 
-MODEL_NAME = "finetuned-qwen25-7b"
-S3_DATASET_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/data/codeforces/sharegpt/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based+ast+cast_sharegpt_none_nothink.json"
-
+MODEL_NAME = "fft-on-test"
+MODEL_DIR = "qwen2-5-7b-coder-instruct_codeforces_test_fixed_1_tested_nochecker_symbol-limit_lr_2e-5_bs_8_ep_50_mgn_4-checkpoint-5550"
+S3_DATASET_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/data/codeforces/sharegpt/1_nochecker_tested__limit_symbols_val_rating_based+ast+cast_sharegpt_none_nothink.json"
 
 MODEL_NAME_FORMATTED = f"code-modeling/tkudas-{MODEL_NAME}"
 BASE_URL = "https://litellm.labs.jb.gg/"
@@ -26,11 +27,7 @@ _dataset_parts = _dataset_filename.split('_')
 REASONING_TYPE = _dataset_parts[-2]
 THINK_MODE = _dataset_parts[-1]
 
-OUTPUT_DIR = os.path.join(os.getcwd(), "codeforces_results", REASONING_TYPE, THINK_MODE, MODEL_NAME)
-
-PISTON_ENDPOINT = "http://localhost:2000/api/v2"
-PISTON_LANGUAGE = "cf_python3"
-EXTENSION = "py"
+OUTPUT_DIR = os.path.join(os.getcwd(), "codeforces_results", _dataset_filename, MODEL_DIR)
 
 SEED = 42
 
@@ -69,74 +66,6 @@ def extract_problem_statement_from_user_prompt(user_prompt: str) -> str:
     return user_prompt.strip()
 
 
-def get_all_tests(problem_data):
-    all_tests = list(problem_data.get('official_tests') or [])
-    return all_tests
-
-
-def evaluate_code(code, problem_data, all_tests):
-    results = []
-    for i, test_case in enumerate(all_tests):
-        payload = {
-            "language": PISTON_LANGUAGE,
-            "version": "*",
-            "files": [
-                {
-                    "name": f"main.{EXTENSION}",
-                    "content": code
-                },
-                {
-                    "name": "input.txt",
-                    "content": test_case['input']
-                },
-                {
-                    "name": "correct_output.txt",
-                    "content": test_case['output']
-                },
-                *([{"name": "checker.py", "content": problem_data['generated_checker']}] if problem_data.get(
-                    'generated_checker') else []),
-                {
-                    "name": "grader_config",
-                    "content": "\n".join(
-                        f"{key}={value}" for key, value in {
-                            "TIME_LIMIT": problem_data['time_limit'],
-                            "MEMORY_LIMIT": max(300, problem_data['memory_limit']),
-                            "INPUT_MODE": problem_data['input_mode']
-                        }.items()
-                    )
-                }
-            ]
-        }
-
-        try:
-            response_post = requests.post(f"{PISTON_ENDPOINT}/execute", json=payload,
-                                          headers={"Content-Type": "application/json"})
-            result = response_post.json()
-
-            result_is_correct = (
-                    result
-                    and 'compile' in result
-                    and result['compile']['code'] == 0
-                    and 'run' in result
-                    and result['run']['code'] == 0
-                    and result['run']['stdout'].strip() == '1'
-            )
-
-            results.append({
-                "i": i,
-                "ok": result_is_correct,
-                "result": result
-            })
-        except Exception as e:
-            results.append({
-                "i": i,
-                "ok": False,
-                "error": str(e)
-            })
-
-    return results
-
-
 def evaluate_single_response(response, user_prompt, problems_dict):
     if not response:
         logging.warning(f"Failed to get response")
@@ -165,7 +94,7 @@ def evaluate_single_response(response, user_prompt, problems_dict):
         }
 
     problem_data = problems_dict[problem_statement]
-    all_tests = get_all_tests(problem_data)
+    all_tests = problem_data['official_tests']
 
     if not all_tests:
         logging.warning(f"No tests available")
@@ -175,11 +104,10 @@ def evaluate_single_response(response, user_prompt, problems_dict):
             "results": []
         }
 
-    results = evaluate_code(code, problem_data, all_tests)
+    results = evaluate_solution(code, all_tests, problem_data['local_memory_limit'], problem_data['time_limit'],
+                                problem_data['generated_checker'], problem_data['input_mode'])
     passed = sum(1 for r in results if r["ok"])
     total = len(results)
-
-    # logging.info(f"passed {passed}/{total}")
 
     return {
         "passed": passed,
@@ -241,7 +169,8 @@ if __name__ == "__main__":
 
             eval_result = evaluate_single_response(response, user_prompt, problems_dict)
 
-            logging.info(f"Problem {problem_id}: {'passed' if eval_result['passed'] == eval_result['total'] else 'failed'} ({eval_result['passed']}/{eval_result['total']} tests)")
+            logging.info(
+                f"Problem {problem_id}: {'passed' if eval_result['passed'] == eval_result['total'] else 'failed'} ({eval_result['passed']}/{eval_result['total']} tests)")
 
             result_entry = {
                 "problem_id": problem_id,

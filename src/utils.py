@@ -3,6 +3,8 @@ import random
 import re
 import time
 import logging
+
+import requests
 import yaml
 import json
 import pandas as pd
@@ -15,6 +17,9 @@ import openai
 from dotenv import load_dotenv
 
 load_dotenv()
+PISTON_ENDPOINT = "http://localhost:2000/api/v2"
+PISTON_LANGUAGE = "cf_python3"
+EXTENSION = "py"
 
 
 class Prompt:
@@ -194,3 +199,64 @@ def extract_last_python_code_block(text: str) -> str:
     pattern = r"```(?:python)\s*\r?\n(.*?)\r?\n```"
     blocks = re.findall(pattern, text, flags=re.DOTALL | re.IGNORECASE)
     return blocks[-1].strip() if blocks else ""
+
+
+def evaluate_solution(code, all_tests, memory_limit, time_limit, generated_checker, input_mode):
+    results = []
+    for i, test_case in enumerate(all_tests):
+        payload = {
+            "language": PISTON_LANGUAGE,
+            "version": "*",
+            "files": [
+                {
+                    "name": f"main.{EXTENSION}",
+                    "content": code
+                },
+                {
+                    "name": "input.txt",
+                    "content": test_case['input']
+                },
+                {
+                    "name": "correct_output.txt",
+                    "content": test_case['output']
+                },
+                *([{"name": "checker.py", "content": generated_checker}] if generated_checker else []),
+                {
+                    "name": "grader_config",
+                    "content": "\n".join(
+                        f"{key}={value}" for key, value in {
+                            "TIME_LIMIT": time_limit,
+                            "MEMORY_LIMIT": memory_limit,
+                            "INPUT_MODE": input_mode
+                        }.items()
+                    )
+                }
+            ]
+        }
+
+        try:
+            response_post = requests.post(f"{PISTON_ENDPOINT}/execute", json=payload, headers={"Content-Type": "application/json"})
+            result = response_post.json()
+
+            result_is_correct = (
+                    result
+                    and 'compile' in result
+                    and result['compile']['code'] == 0
+                    and 'run' in result
+                    and result['run']['code'] == 0
+                    and result['run']['stdout'].strip() == '1'
+            )
+
+            results.append({
+                "i": i,
+                "ok": result_is_correct,
+                "result": result
+            })
+        except Exception as e:
+            results.append({
+                "i": i,
+                "ok": False,
+                "error": str(e)
+            })
+
+    return results
