@@ -8,23 +8,20 @@ from configs.ast_config.ast_config import ASTConfig
 
 OUTPUT_DIR = "data/codeforces/processed/"
 NAMES = [
-    "3_nochecker_tested__limit_symbols_full",
-    "3_nochecker_tested__limit_symbols_train_rating_based",
-    "3_nochecker_tested__limit_symbols_val_rating_based",
+    "1_tested__limit_symbols_top_level_val_rating_based_renorm"
 ]
 ast_config_path = "configs/ast_config/ast_config.yaml"
 compressed_ast_config_path = "configs/ast_config/compressed_ast_config.yaml"
 base_dataset_path = "data/codeforces/raw/"
-base_config_path = "configs/config.yaml"
 ast_data_name = "ast_data"
 ast_stats_name = "ast_stats"
 compressed_ast_data_name = "compressed_ast_data"
 compressed_ast_stats_name = "compressed_ast_stats"
 
-config = ASTConfig(base_config_path, ast_config_path)
+config = ASTConfig(ast_config_path)
 ast_provider = ASTContextProvider(config)
 
-compressed_config = ASTConfig(base_config_path, compressed_ast_config_path)
+compressed_config = ASTConfig(compressed_ast_config_path)
 compressed_ast_provider = ASTContextProvider(compressed_config)
 
 def remove_common_indent(code):

@@ -1,19 +1,25 @@
 import json
 import os
-import re
 import logging
-import requests
 from tqdm import tqdm
 from dotenv import load_dotenv
-from datasets import load_dataset
-from src.utils import query_llm, Prompt, load_dataset as load_dataset_from_path, format_problem_statement, \
+from datasets import load_dataset, load_from_disk
+from src.utils import query_llm, Prompt, load_prompt, format_problem_statement, \
     extract_last_python_code_block, evaluate_solution
 
 load_dotenv()
 
-MODEL_NAME = "fft-on-test"
-MODEL_DIR = "qwen2-5-7b-coder-instruct_codeforces_test_fixed_1_tested_nochecker_symbol-limit_lr_2e-5_bs_8_ep_50_mgn_4-checkpoint-5550"
-S3_DATASET_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/data/codeforces/sharegpt/1_nochecker_tested__limit_symbols_val_rating_based+ast+cast_sharegpt_none_nothink.json"
+MODEL_NAME = "qwen25-7b"
+MODEL_DIR = "qwen2-5-7b-coder-instruct_codeforces_10_tested_limit_symbols_train_none_cleared_lr_5e-5_bs_16_ep_1_mgn_3/checkpoint-2184"
+# MODEL_DIR = "qwen2-5-7b"
+
+REASONING_TYPE = "NONE"
+ADD_NO_THINK = True
+
+EVAL_ON_TEST = False
+VAL_DATASET_PATH = "data/codeforces/raw/1_tested__limit_symbols_top_level_val_rating_based_renorm"
+
+PROMPT_PATH = f"prompts/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
 
 MODEL_NAME_FORMATTED = f"code-modeling/tkudas-{MODEL_NAME}"
 BASE_URL = "https://litellm.labs.jb.gg/"
@@ -22,51 +28,18 @@ MAX_RETRIES = 5
 INITIAL_BACKOFF = 1
 TEMPERATURE = 0.0
 
-_dataset_filename = os.path.basename(S3_DATASET_PATH).replace('.json', '')
-_dataset_parts = _dataset_filename.split('_')
-REASONING_TYPE = _dataset_parts[-2]
-THINK_MODE = _dataset_parts[-1]
+MAX_WORKERS = 5
+RESTART_PISTON_EVERY = 1000
+RESTART_WAIT = 10
+HTTP_RETRIES = 3
 
-OUTPUT_DIR = os.path.join(os.getcwd(), "codeforces_results", _dataset_filename, MODEL_DIR)
+_think_suffix = "no_think" if ADD_NO_THINK else "think"
+OUTPUT_DIR = os.path.join(os.getcwd(), "codeforces_results", f"{REASONING_TYPE.lower()}_{_think_suffix}", MODEL_DIR) if EVAL_ON_TEST else os.path.join(os.getcwd(), "codeforces_results", [s for s in VAL_DATASET_PATH.split("/") if s.strip()][-1], f"{REASONING_TYPE.lower()}_{_think_suffix}", MODEL_DIR)
 
 SEED = 42
 
-PROBLEM_STATEMENT_TEMPLATE = """Title: 
-{title}
 
-Description: 
-{description}
-
-Input: 
-{input_format}
-
-Output: 
-{output_format}
-
-Examples:
-{examples}
-
-Note:
-{note}
-
-Constraints:
-Time limit: {time_limit} seconds.
-Memory limit: {memory_limit} MB."""
-
-
-def extract_problem_statement_from_user_prompt(user_prompt: str) -> str:
-    """Extract the problem statement from user prompt (works with various prompt templates)."""
-    # Try to find problem statement between "Problem Statement:" and "TASK:"
-    pattern = r"Problem Statement:\s*\n(.*?)\nTASK:"
-    match = re.search(pattern, user_prompt, flags=re.DOTALL)
-    if match:
-        return match.group(1).strip()
-
-    # Fallback: return the whole prompt if pattern not found
-    return user_prompt.strip()
-
-
-def evaluate_single_response(response, user_prompt, problems_dict):
+def evaluate_single_response(response, problem_data):
     if not response:
         logging.warning(f"Failed to get response")
         return {
@@ -84,16 +57,6 @@ def evaluate_single_response(response, user_prompt, problems_dict):
             "results": []
         }
 
-    problem_statement = extract_problem_statement_from_user_prompt(user_prompt)
-    if problem_statement not in problems_dict:
-        logging.warning(f"No problem data found for user_prompt")
-        return {
-            "passed": 0,
-            "total": 0,
-            "results": []
-        }
-
-    problem_data = problems_dict[problem_statement]
     all_tests = problem_data['official_tests']
 
     if not all_tests:
@@ -104,8 +67,18 @@ def evaluate_single_response(response, user_prompt, problems_dict):
             "results": []
         }
 
-    results = evaluate_solution(code, all_tests, problem_data['local_memory_limit'], problem_data['time_limit'],
-                                problem_data['generated_checker'], problem_data['input_mode'])
+    results = evaluate_solution(
+        code,
+        all_tests,
+        problem_data['memory_limit'],
+        problem_data['time_limit'],
+        problem_data['generated_checker'],
+        problem_data['input_mode'],
+        max_workers=MAX_WORKERS,
+        restart_every_n=RESTART_PISTON_EVERY,
+        restart_wait=RESTART_WAIT,
+        http_retries=HTTP_RETRIES,
+    )
     passed = sum(1 for r in results if r["ok"])
     total = len(results)
 
@@ -115,17 +88,23 @@ def evaluate_single_response(response, user_prompt, problems_dict):
         "results": results
     }
 
-
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
 
-    problems_raw = load_dataset("open-r1/codeforces", "default", split="train")
-    logging.info("Preprocessing problems dataset into dictionary...")
-    problems_dict = {format_problem_statement(p, PROBLEM_STATEMENT_TEMPLATE): p for p in problems_raw}
-    logging.info(f"Loaded {len(problems_dict)} problems")
+    # Load verifiable test split from HuggingFace
+    if EVAL_ON_TEST:
+        logging.info("Loading open-r1/codeforces verifiable test split...")
+        ds = load_dataset("open-r1/codeforces", "verifiable", split="test")
+    else:
+        logging.info("Loading data/codeforces/raw/1_tested__limit_symbols_top_level_train_rating_based_renorm_cleared dataset...")
+        ds = load_from_disk(VAL_DATASET_PATH)
+    logging.info(f"Loaded {len(ds)} samples")
 
-    logging.info(f"Loading dataset from S3: {S3_DATASET_PATH}")
-    dataset = load_dataset_from_path(S3_DATASET_PATH, 'sharegpt')
+    # Load prompt config
+    prompt_config = load_prompt(PROMPT_PATH)
+    system_prompt = prompt_config['system_prompt'].strip()
+    user_prompt_template = prompt_config['user_prompt']
+    problem_statement_template = prompt_config['problem_statement']
 
     if not os.path.exists(OUTPUT_DIR):
         os.makedirs(OUTPUT_DIR)
@@ -134,23 +113,17 @@ if __name__ == "__main__":
     results_path = os.path.join(OUTPUT_DIR, "results.json")
 
     if not os.path.exists(results_path):
-        for counter, item in enumerate(tqdm(dataset, desc="Processing samples")):
-            system_prompt = item.get("system", "")
-            conversations = item.get("conversations", [])
-            user_prompt = ""
-            for conv in conversations:
-                if conv.get("from") == "user":
-                    user_prompt = conv.get("value", "")
-                    break
+        for counter, sample in enumerate(tqdm(ds, desc="Processing samples")):
+            problem_statement = format_problem_statement(sample, problem_statement_template)
+
+            user_prompt = user_prompt_template.format(
+                problem_statement=problem_statement
+            ).strip()
+
+            if ADD_NO_THINK:
+                user_prompt += "/no_think"
 
             problem_id = str(counter)
-
-            # Extract assistant answer from dataset
-            assistant_answer = ""
-            for conv in conversations:
-                if conv.get("from") == "assistant":
-                    assistant_answer = conv.get("value", "")
-                    break
 
             prompt = Prompt()
             prompt.system = system_prompt
@@ -167,10 +140,10 @@ if __name__ == "__main__":
                 BASE_URL
             )
 
-            eval_result = evaluate_single_response(response, user_prompt, problems_dict)
+            eval_result = evaluate_single_response(response, sample)
 
             logging.info(
-                f"Problem {problem_id}: {'passed' if eval_result['passed'] == eval_result['total'] else 'failed'} ({eval_result['passed']}/{eval_result['total']} tests)")
+                f"Problem {problem_id}: {'passed' if eval_result['passed'] == eval_result['total'] and eval_result['passed'] != 0 else 'failed'} ({eval_result['passed']}/{eval_result['total']} tests)")
 
             result_entry = {
                 "problem_id": problem_id,
@@ -180,7 +153,6 @@ if __name__ == "__main__":
                 "tests_passed": eval_result["passed"],
                 "tests_total": eval_result["total"],
                 "tests_results": eval_result["results"],
-                "ground_truth": assistant_answer
             }
 
             all_results.append(result_entry)
@@ -189,9 +161,7 @@ if __name__ == "__main__":
                 json.dump(all_results, f, indent=2)
 
     else:
-        logging.info(f"Results file already exists: {results_path}")
-        with open(results_path, "r") as f:
-            all_results = json.load(f)
+        raise Exception(f"Results file already exists: {results_path}")
 
     total_passed = sum(r["tests_passed"] for r in all_results)
     total_tests = sum(r["tests_total"] for r in all_results)

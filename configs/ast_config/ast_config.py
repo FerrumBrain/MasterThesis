@@ -3,10 +3,8 @@ import yaml
 from configs.config import Config
 
 
-class ASTConfig(Config):
-    def __init__(self, base_config_path, ast_config_path):
-        super().__init__(base_config_path)
-
+class ASTConfig:
+    def __init__(self, ast_config_path):
         with open(ast_config_path, 'r', encoding='utf-8') as file:
             config = yaml.safe_load(file)
             self.ast_format = config.get('ast_format', 'json')

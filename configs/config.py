@@ -27,11 +27,6 @@ class Config:
         #
         with open(base_config_path, 'r', encoding='utf-8') as file:
             config = yaml.safe_load(file)
-            # Load paths settings
-            paths_config = config.get('paths', {})
-            self.path_to_train_dataset = paths_config.get('path_to_train_dataset', self.path_to_train_dataset)
-            self.path_to_val_dataset = paths_config.get('path_to_val_dataset', self.path_to_val_dataset)
-
             # Load model settings
             model_config = config.get('model', {})
             self.model_name = model_config.get('model_name', self.model_name)

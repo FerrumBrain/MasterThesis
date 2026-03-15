@@ -7,8 +7,6 @@ from configs.ast_config.ast_config import ASTConfig
 
 class ASTContextProvider:
     def __init__(self, config: ASTConfig):
-        self.train_dataset = load_from_disk(config.path_to_train_dataset)
-        self.test_dataset = load_from_disk(config.path_to_val_dataset)
         self.config = config
 
     def extract_ast_from_code(self, code):
