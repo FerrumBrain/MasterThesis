@@ -1,0 +1,39 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Your goal is to provide a complete, correct Python 3 solution that reads from standard input and writes to standard output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+step1_user_prompt: |
+  {problem_statement}
+
+  First, produce a loop-focused runtime execution trace of your solution on the first example input. Show loop iterations and key variable changes; skip non-loop lines. No fences. Format:
+    # Input: '<stdin>'
+    # Loop at line <N> (<count> iterations):
+      iter <i>: <var>=<val>, ...
+
+step1_assistant_template: |
+  {runtime}
+
+step2_user_prompt: |
+  Now write the complete Python 3 solution based on the execution trace above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block.
+
+step2_assistant_template: |
+  ```python
+  {solution}
+  ```

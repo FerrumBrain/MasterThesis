@@ -1,0 +1,41 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Your goal is to provide a complete, correct Python 3 solution that reads from standard input and writes to standard output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+step1_user_prompt: |
+  {problem_statement}
+
+  Plan in two phases. First output a ```json level-by-level structural CFG ([[level-0 nodes], [level-1 nodes], ...], "stmts": [] for every node), then immediately a ```json full flat CFG ({{"entry_id": int, "exit_id": int|null, "nodes": [...], "functions": {{...}}}} with stmts filled in). Each node: {{"id": int, "type": str, "stmts": [...], "succs": [{{"to": int, "label": str}}]}}. Output only the two ```json blocks.
+
+step1_assistant_template: |
+  ```json
+  {cfg_levels_struct}
+  ```
+  ```json
+  {cfg_full}
+  ```
+
+step2_user_prompt: |
+  Now write the complete Python 3 solution based on the CFG above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block.
+
+step2_assistant_template: |
+  ```python
+  {solution}
+  ```

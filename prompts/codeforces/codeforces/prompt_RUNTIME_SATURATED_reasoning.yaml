@@ -1,0 +1,58 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, first produce a saturation-truncated runtime execution trace of your solution on the first example input. Use this trace as a planning step to verify your logic, then write the code.
+
+  Your response MUST follow this two-step format:
+  1. A plain-text saturation-truncated trace (no fences) showing execution on the first example.
+  2. A single Python code block (fenced as ```python ... ```) with the complete solution.
+
+  The trace format:
+    # Input: '<stdin input>'
+    # Function <name> called
+    # Step: <scope> executing:
+    >>> <code line>
+      <variable> (<type>) = <value>
+    # Return from <name>: <value>
+  Container values are truncated to 5 elements.
+
+  Saturation rule: identify the dominant loop line — the source line that executes most
+  frequently (typically a for/while header). Trace the program normally until that line has
+  been executed exactly 2 times, then stop and add:
+    # [Trace truncated: loop anchor seen 2× (saturation at min_seen=2); <N> block(s) omitted]
+  Always append the program output block after the truncation marker:
+    # Program Output:
+    <output>
+  No text after the final code block.
+
+  Your solution must read input from standard input (input), write output to standard output (print).
+  Do not include any debug prints or additional output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output a saturation-truncated trace on the first example (no fences): trace until the most-executed line has appeared twice, then add the saturation marker and the program output. Then output the final ```python solution.
+
+assistant_answer_template: |
+  {runtime}
+  ```python
+  {solution}
+  ```

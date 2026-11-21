@@ -1,0 +1,48 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, first outline its structural control flow graph (CFG) as a JSON sketch. The structural CFG captures only the topology — block types and edge conditions — without actual code statements. This lets you plan the control-flow shape before filling in code details.
+
+  Structural CFG JSON schema (same as full CFG but "stmts" is always []):
+    {"entry_id": int, "exit_id": int|null,
+     "nodes": [{"id": int, "type": str, "stmts": [], "succs": [{"to": int, "label": str}]}],
+     "functions": {name: <same schema>}}
+  Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+  Edge labels: condition expression (e.g. "(x > 0)", "range(n)") or "" for unconditional.
+
+  Your response MUST follow this format:
+  1. A JSON block (```json ... ```) containing the structural CFG sketch.
+  2. A Python code block (```python ... ```) with the complete solution.
+
+  Your solution must read from stdin (input()) and write to stdout (print()). No debug prints. No text after the final code block.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output a ```json structural CFG sketch (block types and conditions only, no code in stmts), then the final ```python solution.
+
+assistant_answer_template: |
+  ```json
+  {cfg_struct}
+  ```
+  ```python
+  {solution}
+  ```

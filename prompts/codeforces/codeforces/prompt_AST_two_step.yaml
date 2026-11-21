@@ -1,0 +1,38 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Your goal is to provide a complete, correct Python 3 solution that reads from standard input and writes to standard output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+step1_user_prompt: |
+  {problem_statement}
+
+  First, generate an Abstract Syntax Tree (AST) sketch in JSON that outlines the top-level structure of your solution: imports, function definitions (with argument names), and main control flow. Keep it concise. Output only a ```json block.
+
+step1_assistant_template: |
+  ```json
+  {ast}
+  ```
+
+step2_user_prompt: |
+  Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block.
+
+step2_assistant_template: |
+  ```python
+  {solution}
+  ```

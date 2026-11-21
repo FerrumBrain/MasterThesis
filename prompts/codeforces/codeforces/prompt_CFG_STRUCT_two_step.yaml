@@ -1,0 +1,38 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Your goal is to provide a complete, correct Python 3 solution that reads from standard input and writes to standard output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+step1_user_prompt: |
+  {problem_statement}
+
+  First, generate a structural Control Flow Graph (CFG) sketch in JSON. Show only block topology and conditions — "stmts" must be [] for every node. Schema: {{"entry_id": int, "exit_id": int|null, "nodes": [{{"id": int, "type": str, "stmts": [], "succs": [{{"to": int, "label": str}}]}}], "functions": {{name: <same>}}}}. Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def". Edge labels are condition expressions or "". Output only a ```json block.
+
+step1_assistant_template: |
+  ```json
+  {cfg_struct}
+  ```
+
+step2_user_prompt: |
+  Now write the complete Python 3 solution based on the structural CFG sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block.
+
+step2_assistant_template: |
+  ```python
+  {solution}
+  ```

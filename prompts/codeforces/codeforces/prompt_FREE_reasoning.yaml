@@ -1,0 +1,43 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement,
+  test case constraints and example test inputs and outputs.
+
+  To reason about the code you may use any intermediate representation you find helpful:
+  natural language, execution traces, AST sketches, pseudocode, variable tables, control-flow
+  diagrams, mathematical analysis — or any combination, including helper code snippets.
+  Choose whatever helps you think most clearly.
+
+  Your solution must:
+  - Read input from standard input (input()) and write output to standard output (print()).
+  - Respect the stated time and memory limits.
+  - Contain no debug prints or extra output.
+
+  Put your FINAL solution in a SINGLE code block at the very end of your response:
+  ```python
+  <your code here>
+  ```
+  All other code blocks in your response are scratch-space.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Reason through the problem in whatever way helps you most, then provide your final
+  Python 3 solution in the last ```python``` code block.

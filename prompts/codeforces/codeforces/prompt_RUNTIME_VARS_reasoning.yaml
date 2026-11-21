@@ -1,0 +1,45 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, first show the intermediate variable values as your solution executes on the first example input. Use these variable snapshots as a planning step to verify your logic, then write the code.
+
+  Your response MUST follow this two-step format:
+  1. A plain-text variable trace (no fences) showing how variables change step by step on the first example.
+  2. A single Python code block (fenced as ```python ... ```) with the complete solution.
+
+  The trace format (no source code lines, only variable names, types, values):
+      <variable> (<type>) = <value>
+  Group snapshots by execution step, separated by blank lines. Container values truncated to 5 elements.
+  No text after the final code block.
+
+  Your solution must read input from standard input (input), write output to standard output (print).
+  Do not include any debug prints or additional output.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output variable value snapshots on the first example (no fences, no source lines), then the final ```python solution.
+
+assistant_answer_template: |
+  {runtime}
+  ```python
+  {solution}
+  ```

@@ -1,0 +1,47 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, first outline its control flow graph level-by-level as a JSON sketch. The level-by-level CFG organises blocks by BFS depth from the entry: level 0 is the entry block, level 1 holds its direct successors, and so on (back-edges are skipped to avoid cycles).
+
+  Level-by-level CFG JSON schema:
+    [[node, ...], [node, ...], ...]   (outer array = BFS depth levels)
+  Each node: {"id": int, "type": str, "stmts": [{"line": int, "code": str}], "succs": [{"to": int, "label": str}]}
+  Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+  Edge labels: condition expression (e.g. "(x > 0)", "range(n)") or "" for unconditional.
+
+  Your response MUST follow this format:
+  1. A JSON block (```json ... ```) containing the level-by-level CFG sketch.
+  2. A Python code block (```python ... ```) with the complete solution.
+
+  Your solution must read from stdin (input()) and write to stdout (print()). No debug prints. No text after the final code block.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output a ```json level-by-level CFG sketch, then the final ```python solution.
+
+assistant_answer_template: |
+  ```json
+  {cfg_levels}
+  ```
+  ```python
+  {solution}
+  ```

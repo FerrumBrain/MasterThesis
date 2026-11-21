@@ -1,0 +1,47 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, first outline its structure as a compact CAST (Compressed Abstract Syntax Tree) sketch in TOON format. Use this CAST sketch as a planning step to think through the solution's structure, then write the code.
+
+  TOON is a compact, indentation-based format. Objects use "key: value" with indentation for nesting. Arrays use "key[N]: v1,v2" for primitives or "key[N]{f1,f2}:\n  v1,v2" for uniform objects. Strings are unquoted unless they contain special characters.
+
+  Your response MUST follow this two-step format:
+  1. A TOON block (fenced as ```toon ... ```) containing the CAST sketch of your solution.
+  2. A single Python code block (fenced as ```python ... ```) with the complete solution.
+
+  The CAST TOON uses an optimized representation: docstrings as node fields, simplified control flow nodes, function arguments as dicts, no ctx fields, no top-level Module node. Keep it concise — it is a thinking aid, not a full dump.
+
+  Your solution must read input from standard input (input), write output to standard output (print).
+  Do not include any debug prints or additional output.
+  No text is allowed after the final code block.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output a ```toon CAST sketch, then the final ```python solution.
+
+assistant_answer_template: |
+  ```toon
+  {cast}
+  ```
+  ```python
+  {solution}
+  ```

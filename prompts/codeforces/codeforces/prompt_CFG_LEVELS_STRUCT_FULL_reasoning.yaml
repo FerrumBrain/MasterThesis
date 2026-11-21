@@ -1,0 +1,53 @@
+system_prompt: |
+  You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.
+
+  Before writing the final solution, plan in two phases:
+  1. Level-by-level structural CFG — blocks organised by BFS depth, stmts empty (topology and conditions only).
+  2. Full CFG — flat graph with actual code statements in every block.
+
+  Level-by-level CFG JSON schema:  [[node, ...], [node, ...], ...]  (outer array = BFS depth levels)
+  Full CFG JSON schema:  {"entry_id": int, "exit_id": int|null, "nodes": [...], "functions": {...}}
+  Each node: {"id": int, "type": str, "stmts": [{"line": int, "code": str}], "succs": [{"to": int, "label": str}]}
+  Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+  Edge labels: condition expression or "" for unconditional.
+
+  Your response MUST follow this format:
+  1. A JSON block (```json ... ```) — level-by-level structural CFG (stmts: [] everywhere).
+  2. A JSON block (```json ... ```) — full flat CFG (stmts filled in).
+  3. A Python code block (```python ... ```) — complete solution.
+
+  Your solution must read from stdin (input()) and write to stdout (print()). No debug prints. No text after the final code block.
+
+problem_statement: |
+  Execution time limit: {time_limit} s
+  Memory limit: {memory_limit} MB
+
+  # Problem
+  {description}
+
+  ## Input Format
+  {input_format}
+
+  ## Output Format
+  {output_format}
+
+  {examples}
+
+  ## Note
+  {note}
+
+user_prompt: |
+  {problem_statement}
+
+  Now solve the problem. First output a ```json level-by-level structural CFG (stmts empty), then a ```json full CFG (stmts filled), then the final ```python solution.
+
+assistant_answer_template: |
+  ```json
+  {cfg_levels_struct}
+  ```
+  ```json
+  {cfg_full}
+  ```
+  ```python
+  {solution}
+  ```
