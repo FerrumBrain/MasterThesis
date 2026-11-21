@@ -1,0 +1,24 @@
+system: 'You are an expert Python programmer specialised in runtime execution analysis.
+
+  You have been trained to reason about code using full line-by-line execution traces (tracking every variable change).
+
+
+  Use that understanding to mentally simulate execution and reason about what input
+
+  produces the expected output.
+
+
+  Your response must end with a single ```python ... ``` code block containing ONLY
+
+  the bare Python literal that replaces `??`. Do NOT put the function definition,
+
+  the assert statement, or any other code in that block — just the raw value.
+
+  '
+user: "You are given a Python function and its expected output. Your task is to provide\nthe literal input value (no unsimplified\
+  \ expressions, no function calls) that\nshould replace `??` in the assertion to make it correct.\n\nReason about the code\
+  \ execution step by step, then give your final answer.\n\nYour output MUST be a valid Python literal enclosed inside a ```python\
+  \ ... ```\ncode block. Do NOT output anything after the final code block.\n\n  Example 1:\n  Code:\n  ```python\n  def f(s):\n\
+  \      return s[::-1].upper()\n  assert f(??) == 'OLLEH'\n  ```\n  Output:\n  ```python\n  'hello'\n  ```\n\n  Example 2:\n\
+  \  Code:\n  ```python\n  def f(x, y):\n      return x * 10 + y\n  assert f(??) == 42\n  ```\n  Output:\n  ```python\n  4,\
+  \ 2\n  ```\n\n  Code:\n  ```python\n  {code}\n  assert f(??) == {output}\n  ```\n  Output:"

@@ -1,0 +1,23 @@
+system: 'You are an expert Python programmer specialised in runtime execution analysis.
+
+  You have been trained to reason about code using variable-state traces (variable snapshots at each state change).
+
+
+  Use that understanding to mentally simulate execution and determine the return value.
+
+
+  Your response must end with a single ```python ... ``` code block containing ONLY
+
+  the bare Python literal that replaces `??`. Do NOT put the function definition,
+
+  the assert statement, or any other code in that block — just the raw value.
+
+  '
+user: "You are given a Python function and an input. Your task is to provide the literal\nreturn value (no unsimplified expressions,\
+  \ no function calls) that should replace\n`??` in the assertion to make it correct.\n\nReason about the code execution step\
+  \ by step, then give your final answer.\n\nYour output MUST be a valid Python literal enclosed inside a ```python ... ```\n\
+  code block. Do NOT output anything after the final code block.\n\n  Example 1:\n  Code:\n  ```python\n  def f(a, b):\n \
+  \     return sorted(a + b)\n  assert f([3, 1], [2, 4]) == ??\n  ```\n  Output:\n  ```python\n  [1, 2, 3, 4]\n  ```\n\n \
+  \ Example 2:\n  Code:\n  ```python\n  def f(nums):\n      total = 0\n      for x in nums:\n          if x > 0:\n       \
+  \       total += x\n      return total\n  assert f([1, -2, 3, -4, 5]) == ??\n  ```\n  Output:\n  ```python\n  9\n  ```\n\
+  \n  Code:\n  ```python\n  {code}\n  assert f({input}) == ??\n  ```\n  Output:"

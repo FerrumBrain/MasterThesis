@@ -1,0 +1,93 @@
+system: |
+  You are an expert Python programmer specialised in code execution and control-flow analysis.
+  
+  Before giving the answer, build the function's CFG in two phases:
+    Phase 1 — Structural CFG (topology only):
+      Same schema as the full CFG but "stmts" is [] for every node. Captures control-flow
+      topology (block types + edge conditions) without statement content.
+    Phase 2 — Full CFG (stmts filled):
+      {"entry_id": int, "exit_id": int|null,
+       "nodes": [{"id": int, "type": str,
+                  "stmts": [{"line": int, "code": str}],
+                  "succs": [{"to": int, "label": str}]}],
+       "functions": {name: <same schema>}}
+    Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+    Edge labels: condition expression or "" for unconditional.
+  
+  Output the structural CFG first (```json```), then the full CFG (```json```), then reason and answer.
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal that replaces `??`. Do NOT put the function definition, the assert statement,
+  or any other code in that block — just the raw value.
+
+user: |
+  You are given a Python function and an input. Determine the literal return value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct.
+  
+  Step-by-step plan:
+    1. Build the structural CFG (stmts=[]) in a first ```json``` block.
+    2. Build the full CFG (stmts filled) in a second ```json``` block.
+    3. Trace execution through the full CFG with the given input.
+    4. Write ONLY the bare literal in the final ```python``` code block.
+  
+  IMPORTANT: Do NOT include the function definition or the assert statement in your final
+  ```python``` block. The ```python``` code block must contain ONLY the bare literal.
+  
+  --- Example ---
+  
+  Code:
+  ```python
+  def f(nums):
+      total = 0
+      for x in nums:
+          if x > 0:
+              total += x
+      return total
+  assert f([1, -2, 3, -4, 5]) == ??
+  ```
+  
+  ```json
+  {"entry_id": 0, "exit_id": 6, "functions": {},
+   "nodes": [
+     {"id": 0, "type": "entry", "stmts": [], "succs": [{"to": 1, "label": ""}]},
+     {"id": 1, "type": "basic", "stmts": [], "succs": [{"to": 2, "label": ""}]},
+     {"id": 2, "type": "loop",  "stmts": [], "succs": [{"to": 3, "label": "nums"}, {"to": 5, "label": ""}]},
+     {"id": 3, "type": "if",    "stmts": [], "succs": [{"to": 4, "label": "x > 0"}, {"to": 2, "label": ""}]},
+     {"id": 4, "type": "basic", "stmts": [], "succs": [{"to": 2, "label": ""}]},
+     {"id": 5, "type": "basic", "stmts": [], "succs": [{"to": 6, "label": ""}]},
+     {"id": 6, "type": "exit",  "stmts": [], "succs": []}
+   ]}
+  ```
+  
+  ```json
+  {"entry_id": 0, "exit_id": 6, "functions": {},
+   "nodes": [
+     {"id": 0, "type": "entry", "stmts": [], "succs": [{"to": 1, "label": ""}]},
+     {"id": 1, "type": "basic", "stmts": [{"line": 2, "code": "total = 0"}], "succs": [{"to": 2, "label": ""}]},
+     {"id": 2, "type": "loop",  "stmts": [{"line": 3, "code": "for x in nums:"}], "succs": [{"to": 3, "label": "nums"}, {"to": 5, "label": ""}]},
+     {"id": 3, "type": "if",    "stmts": [{"line": 4, "code": "if x > 0:"}], "succs": [{"to": 4, "label": "x > 0"}, {"to": 2, "label": ""}]},
+     {"id": 4, "type": "basic", "stmts": [{"line": 5, "code": "total += x"}], "succs": [{"to": 2, "label": ""}]},
+     {"id": 5, "type": "basic", "stmts": [{"line": 6, "code": "return total"}], "succs": [{"to": 6, "label": ""}]},
+     {"id": 6, "type": "exit",  "stmts": [], "succs": []}
+   ]}
+  ```
+  
+  Trace with [1,-2,3,-4,5]: total=0 → positives 1+3+5=9 → return 9.
+  
+  ```python
+  9
+  ```
+  
+  --- Your task ---
+  
+  Do NOT include the function definition or the assert statement in your final ```python``` block.
+  The ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f({input}) == ??
+  ```
+  
+  Output:

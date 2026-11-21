@@ -1,0 +1,57 @@
+system: |
+  You are an expert Python programmer specialised in code execution and program analysis.
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal that replaces `??`. Do NOT put the function definition, the assert statement,
+  variable assignments, or any other code in that block — just the raw value.
+
+user: |
+  You are given a Python function and its expected output. Determine the literal input value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct. Think about what the code does, then reason backward from the output.
+  
+  IMPORTANT: Do NOT include the function definition or the assert statement in your answer.
+  The final ```python``` code block must contain ONLY the bare literal — nothing else.
+  
+  --- Example 1 ---
+  
+  Code:
+  ```python
+  def f(s):
+      return s[::-1].upper()
+  assert f(??) == 'OLLEH'
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  'hello'
+  ```
+  
+  --- Example 2 ---
+  
+  Code:
+  ```python
+  def f(x, y):
+      return x * 10 + y
+  assert f(??) == 42
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  4, 2
+  ```
+  
+  --- Your task ---
+  
+  Do NOT include the function definition or the assert statement in your final ```python``` block.
+  The ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f(??) == {output}
+  ```
+  
+  Output:

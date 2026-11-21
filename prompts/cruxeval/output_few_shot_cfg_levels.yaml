@@ -1,0 +1,82 @@
+system: |
+  You are an expert Python programmer specialised in code execution and control-flow analysis.
+  
+  Before giving the answer, build the function's Level-by-Level CFG — a BFS-ordered CFG where
+  nodes are grouped by their depth (number of edges) from the entry block. Back-edges (loop
+  back-jumps) are omitted to avoid cycles. Nodes include full statement lists.
+    Schema (outer array = BFS depth levels, back-edges omitted):
+      [[node, ...], [node, ...], ...]
+    Each node:
+      {"id": int, "type": str,
+       "stmts": [{"line": int, "code": str}],
+       "succs": [{"to": int, "label": str}]}
+    Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+    Edge labels: condition expression or "" for unconditional.
+  
+  Level 0 = entry block. Level N+1 = direct successors of level-N blocks (excluding back-edges).
+  
+  Then trace execution level by level to determine the result.
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal that replaces `??`. Do NOT put the function definition, the assert statement,
+  or any other code in that block — just the raw value.
+
+user: |
+  You are given a Python function and an input. Determine the literal return value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct.
+  
+  Step-by-step plan:
+    1. Build the level-by-level CFG (BFS-ordered, back-edges omitted) in a ```json``` block.
+    2. Trace execution level by level with the given input.
+    3. Write ONLY the bare literal in the final ```python``` code block.
+  
+  IMPORTANT: Do NOT include the function definition or the assert statement in your final
+  ```python``` block. The ```python``` code block must contain ONLY the bare literal.
+  
+  --- Example 1 ---
+  
+  Code:
+  ```python
+  def f(a, b):
+      return sorted(a + b)
+  assert f([3, 1], [2, 4]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  [1, 2, 3, 4]
+  ```
+  
+  --- Example 2 ---
+  
+  Code:
+  ```python
+  def f(nums):
+      total = 0
+      for x in nums:
+          if x > 0:
+              total += x
+      return total
+  assert f([1, -2, 3, -4, 5]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  9
+  ```
+  
+  --- Your task ---
+  
+  Do NOT include the function definition or the assert statement in your final ```python``` block.
+  The ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f({input}) == ??
+  ```
+  
+  Output:

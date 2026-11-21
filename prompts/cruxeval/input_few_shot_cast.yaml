@@ -1,0 +1,75 @@
+system: |
+  You are an expert Python programmer specialised in code execution and static analysis.
+  
+  Before giving the answer, analyse the code using its Compressed Abstract Syntax Tree (CAST):
+    1. Build a compact CAST JSON sketch — a reduced AST keeping only structurally significant nodes.
+       CAST rules:
+         - Output is a JSON array of top-level definitions (no Module wrapper).
+         - FunctionDef: args as a dict {name: null}, body as an array of nodes.
+         - Collapse trivial intermediate nodes; preserve control-flow (For, While, If),
+           key assignments, augmented assignments, and returns.
+         - No ctx fields.
+       CAST format:
+         [{"type": "FunctionDef", "name": str, "args": {arg: null, ...}, "body": [...]}]
+    2. Use the CAST to trace execution (forward for output, backward for input).
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal that replaces `??`. Do NOT put the function definition, the assert statement,
+  or any other code in that block — just the raw value.
+
+user: |
+  You are given a Python function and its expected output. Determine the literal input value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct.
+  
+  Step-by-step plan:
+    1. Build a compact CAST JSON sketch in a ```json``` block.
+    2. Analyse the CAST to understand what transformations are applied.
+    3. Reason backward through the CAST from the expected output to find the required input.
+    4. Write ONLY the bare literal in the final ```python``` code block.
+  
+  IMPORTANT: Do NOT include the function definition or the assert statement in your final
+  ```python``` block. The ```python``` code block must contain ONLY the bare literal.
+  
+  --- Example 1 ---
+  
+  Code:
+  ```python
+  def f(s):
+      return s[::-1].upper()
+  assert f(??) == 'OLLEH'
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  'hello'
+  ```
+  
+  --- Example 2 ---
+  
+  Code:
+  ```python
+  def f(x, y):
+      return x * 10 + y
+  assert f(??) == 42
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  4, 2
+  ```
+  
+  --- Your task ---
+  
+  Do NOT include the function definition or the assert statement in your final ```python``` block.
+  The ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f(??) == {output}
+  ```
+  
+  Output:

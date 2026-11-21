@@ -1,0 +1,69 @@
+system: |
+  You are an expert Python programmer specialised in code execution and program analysis.
+  
+  To reason about the code you may use any intermediate representation you find helpful:
+  natural language, execution traces, AST sketches, pseudocode, variable tables, control-flow
+  diagrams, mathematical analysis — or any combination, including helper code snippets.
+  Choose whatever helps you think most clearly.
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal answer. Every other code block in your response is scratch-space.
+  Do NOT put the function definition, the assert statement, or any other code in the LAST
+  ```python``` code block — just the bare literal.
+
+user: |
+  You are given a Python function and an input. Determine the literal return value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct.
+  
+  Use any reasoning method you prefer, then give your final answer in the last ```python``` block.
+  
+  IMPORTANT: The LAST ```python``` code block must contain ONLY the bare literal.
+  Do NOT put the function definition or the assert statement in any code block you intend as
+  the answer.
+  
+  --- Example 1 ---
+  
+  Code:
+  ```python
+  def f(a, b):
+      return sorted(a + b)
+  assert f([3, 1], [2, 4]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  [1, 2, 3, 4]
+  ```
+  
+  --- Example 2 ---
+  
+  Code:
+  ```python
+  def f(nums):
+      total = 0
+      for x in nums:
+          if x > 0:
+              total += x
+      return total
+  assert f([1, -2, 3, -4, 5]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  9
+  ```
+  
+  --- Your task ---
+  
+  The LAST ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f({input}) == ??
+  ```
+  
+  Output:

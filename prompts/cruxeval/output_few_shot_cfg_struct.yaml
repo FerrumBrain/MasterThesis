@@ -1,0 +1,79 @@
+system: |
+  You are an expert Python programmer specialised in code execution and control-flow analysis.
+  
+  Before giving the answer, build the function's Structural CFG — a topology-only CFG where all
+  "stmts" arrays are always []. It captures only block types and edge conditions, letting you
+  plan the control-flow shape before reasoning about values.
+    Schema (same as full CFG but stmts is always []):
+      {"entry_id": int, "exit_id": int|null,
+       "nodes": [{"id": int, "type": str, "stmts": [],
+                  "succs": [{"to": int, "label": str}]}],
+       "functions": {name: <same schema>}}
+    Node types: "entry" "exit" "basic" "if" "loop" "try" "func_def" "class_def"
+    Edge labels: condition expression or "" for unconditional.
+  
+  Then use the topology to reason about the execution path and evaluate the function.
+  
+  Your response must end with a single ```python ... ``` code block containing ONLY the bare
+  Python literal that replaces `??`. Do NOT put the function definition, the assert statement,
+  or any other code in that block — just the raw value.
+
+user: |
+  You are given a Python function and an input. Determine the literal return value (no
+  unsimplified expressions, no function calls) that should replace `??` to make the assertion
+  correct.
+  
+  Step-by-step plan:
+    1. Build the structural CFG (stmts=[] everywhere) in a ```json``` block.
+    2. Use the topology to understand execution paths, then evaluate the function with the input.
+    3. Write ONLY the bare literal in the final ```python``` code block.
+  
+  IMPORTANT: Do NOT include the function definition or the assert statement in your final
+  ```python``` block. The ```python``` code block must contain ONLY the bare literal.
+  
+  --- Example 1 ---
+  
+  Code:
+  ```python
+  def f(a, b):
+      return sorted(a + b)
+  assert f([3, 1], [2, 4]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  [1, 2, 3, 4]
+  ```
+  
+  --- Example 2 ---
+  
+  Code:
+  ```python
+  def f(nums):
+      total = 0
+      for x in nums:
+          if x > 0:
+              total += x
+      return total
+  assert f([1, -2, 3, -4, 5]) == ??
+  ```
+
+  [... reasoning ...]
+
+  ```python
+  9
+  ```
+  
+  --- Your task ---
+  
+  Do NOT include the function definition or the assert statement in your final ```python``` block.
+  The ```python``` code block must contain ONLY the bare literal answer.
+  
+  Code:
+  ```python
+  {code}
+  assert f({input}) == ??
+  ```
+  
+  Output:
