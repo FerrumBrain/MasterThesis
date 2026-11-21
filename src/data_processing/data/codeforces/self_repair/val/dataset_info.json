@@ -1,0 +1,32 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "problem_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "rating": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "rating_bucket": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "final_passed": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "num_turns": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "turns": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}
