@@ -1,0 +1,2167 @@
+diff --git a/data/converter.py b/data/converter.py
+new file mode 100644
+index 00000000..169dc5e7
+--- /dev/null
++++ b/data/converter.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""
++convert_dataset.py
++
++Takes a Hugging Face dataset that has the columns
++  - system
++  - user
++  - assistant
++and rewrites it in the ShareGPT-style JSON expected by LLaMA-Factory.
++
++Usage
++------
++python convert_dataset.py /path/to/source_dataset /path/to/output_dir
++"""
++import argparse
++import json
++import os
++from datasets import load_from_disk, load_dataset, DatasetDict
++
++def _load_any(path):
++    """Try disk format first, fall back to hub script/URL."""
++    try:
++        return load_from_disk(path)
++    except Exception:
++        return load_dataset(path)
++
++def main(src_dir: str, dst_dir: str) -> None:
++    data = _load_any(src_dir)
++
++    # Iterate over all rows, whatever splits exist
++    if isinstance(data, DatasetDict):
++        rows = (row for split in data.values() for row in split)
++    else:
++        rows = data
++
++    converted = []
++    for row in rows:
++        converted.append(
++            {
++                "system": row.get("system", ""),
++                "conversations": [
++                    {"from": "user", "value": row.get("user", "")},
++                    {"from": "assistant", "value": row.get("assistant", "")},
++                ],
++            }
++        )
++
++    os.makedirs(dst_dir, exist_ok=True)
++    out_file = os.path.join(dst_dir, "sharegpt.json")
++    with open(out_file, "w", encoding="utf-8") as f:
++        json.dump(converted, f, ensure_ascii=False, indent=2)
++
++    print(f"✔  Wrote {len(converted)} conversations to {out_file}")
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser(
++        description="Convert HF dataset with columns system/user/assistant "
++                    "to ShareGPT JSON")
++    ap.add_argument("source_dir",
++                    help="Dataset folder (load_from_disk) or HF identifier")
++    ap.add_argument("dest_dir",
++                    help="Where the ShareGPT json will be written")
++    args = ap.parse_args()
++    main(args.source_dir, args.dest_dir)
+diff --git a/data/dataset_info.json b/data/dataset_info.json
+index 467f02e3..5e1abfc6 100644
+--- a/data/dataset_info.json
++++ b/data/dataset_info.json
+@@ -1,709 +1,1237 @@
+ {
+-  "bfcl_train": {
+-    "file_name": "bfcl_train.json",
++  "codeforces_test_250": {
++    "file_name": "codeforces/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based+ast+cast_sharegpt_none_nothink_top_250.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "bfcl_test": {
+-    "file_name": "bfcl_test.json",
++  "codeforces_test": {
++    "file_name": "codeforces/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_val_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "identity": {
+-    "file_name": "identity.json"
+-  },
+-  "alpaca_en_demo": {
+-    "file_name": "alpaca_en_demo.json"
+-  },
+-  "alpaca_zh_demo": {
+-    "file_name": "alpaca_zh_demo.json"
+-  },
+-  "glaive_toolcall_en_demo": {
+-    "file_name": "glaive_toolcall_en_demo.json",
++  "codeforces_train": {
++    "file_name": "codeforces/all_python3__ok__compilable__verifiable__limit_non_empty_lines_100__limit_solutions_per_problem_1_train_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "glaive_toolcall_zh_demo": {
+-    "file_name": "glaive_toolcall_zh_demo.json",
++  "codeforces_new_test": {
++    "file_name": "codeforces/1_tested_val_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "mllm_demo": {
+-    "file_name": "mllm_demo.json",
++  "codeforces_new_train": {
++    "file_name": "codeforces/1_tested_train_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "mllm_audio_demo": {
+-    "file_name": "mllm_audio_demo.json",
++  "codeforces_new_test3": {
++    "file_name": "codeforces/3_tested_val_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "audios": "audios"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "mllm_video_demo": {
+-    "file_name": "mllm_video_demo.json",
++  "codeforces_new_train3": {
++    "file_name": "codeforces/3_tested_train_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "videos": "videos"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "alpaca_en": {
+-    "hf_hub_url": "llamafactory/alpaca_en",
+-    "ms_hub_url": "llamafactory/alpaca_en",
+-    "om_hub_url": "HaM/alpaca_en"
+-  },
+-  "alpaca_zh": {
+-    "hf_hub_url": "llamafactory/alpaca_zh",
+-    "ms_hub_url": "llamafactory/alpaca_zh"
+-  },
+-  "alpaca_gpt4_en": {
+-    "hf_hub_url": "llamafactory/alpaca_gpt4_en",
+-    "ms_hub_url": "llamafactory/alpaca_gpt4_en"
+-  },
+-  "alpaca_gpt4_zh": {
+-    "hf_hub_url": "llamafactory/alpaca_gpt4_zh",
+-    "ms_hub_url": "llamafactory/alpaca_gpt4_zh",
+-    "om_hub_url": "State_Cloud/alpaca-gpt4-data-zh"
+-  },
+-  "glaive_toolcall_en": {
+-    "hf_hub_url": "llamafactory/glaive_toolcall_en",
++  "codeforces_new_test_1_nochecker": {
++    "file_name": "codeforces/nochecker_1_tested_val_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "glaive_toolcall_zh": {
+-    "hf_hub_url": "llamafactory/glaive_toolcall_zh",
++  "codeforces_new_train_1_nochecker": {
++    "file_name": "codeforces/nochecker_1_tested_train_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "lima": {
+-    "hf_hub_url": "llamafactory/lima",
+-    "formatting": "sharegpt"
+-  },
+-  "guanaco": {
+-    "hf_hub_url": "JosephusCheung/GuanacoDataset",
+-    "ms_hub_url": "AI-ModelScope/GuanacoDataset"
+-  },
+-  "belle_2m": {
+-    "hf_hub_url": "BelleGroup/train_2M_CN",
+-    "ms_hub_url": "AI-ModelScope/train_2M_CN"
+-  },
+-  "belle_1m": {
+-    "hf_hub_url": "BelleGroup/train_1M_CN",
+-    "ms_hub_url": "AI-ModelScope/train_1M_CN"
+-  },
+-  "belle_0.5m": {
+-    "hf_hub_url": "BelleGroup/train_0.5M_CN",
+-    "ms_hub_url": "AI-ModelScope/train_0.5M_CN"
+-  },
+-  "belle_dialog": {
+-    "hf_hub_url": "BelleGroup/generated_chat_0.4M",
+-    "ms_hub_url": "AI-ModelScope/generated_chat_0.4M"
+-  },
+-  "belle_math": {
+-    "hf_hub_url": "BelleGroup/school_math_0.25M",
+-    "ms_hub_url": "AI-ModelScope/school_math_0.25M"
+-  },
+-  "belle_multiturn": {
+-    "script_url": "belle_multiturn",
+-    "formatting": "sharegpt"
+-  },
+-  "ultra_chat": {
+-    "script_url": "ultra_chat",
+-    "formatting": "sharegpt"
+-  },
+-  "open_platypus": {
+-    "hf_hub_url": "garage-bAInd/Open-Platypus",
+-    "ms_hub_url": "AI-ModelScope/Open-Platypus"
+-  },
+-  "codealpaca": {
+-    "hf_hub_url": "sahil2801/CodeAlpaca-20k",
+-    "ms_hub_url": "AI-ModelScope/CodeAlpaca-20k"
+-  },
+-  "alpaca_cot": {
+-    "hf_hub_url": "QingyiSi/Alpaca-CoT",
+-    "ms_hub_url": "AI-ModelScope/Alpaca-CoT"
+-  },
+-  "openorca": {
+-    "hf_hub_url": "Open-Orca/OpenOrca",
+-    "ms_hub_url": "AI-ModelScope/OpenOrca",
++  "codeforces_test_1_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/1_tested_nochecker_val_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "question",
+-      "response": "response",
+-      "system": "system_prompt"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "slimorca": {
+-    "hf_hub_url": "Open-Orca/SlimOrca",
+-    "formatting": "sharegpt"
+-  },
+-  "mathinstruct": {
+-    "hf_hub_url": "TIGER-Lab/MathInstruct",
+-    "ms_hub_url": "AI-ModelScope/MathInstruct",
++  "codeforces_train_1_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/1_tested_nochecker_train_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "instruction",
+-      "response": "output"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "firefly": {
+-    "hf_hub_url": "YeungNLP/firefly-train-1.1M",
++  "codeforces_train_fixed_1_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/1_nochecker_tested__limit_symbols_train_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "input",
+-      "response": "target"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "wikiqa": {
+-    "hf_hub_url": "wiki_qa",
++  "codeforces_test_fixed_1_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/1_nochecker_tested__limit_symbols_val_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "question",
+-      "response": "answer"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "webqa": {
+-    "hf_hub_url": "suolyer/webqa",
+-    "ms_hub_url": "AI-ModelScope/webqa",
++  "codeforces_train_fixed_2_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/2_nochecker_tested__limit_symbols_train_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "input",
+-      "response": "output"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "webnovel": {
+-    "hf_hub_url": "zxbsmk/webnovel_cn",
+-    "ms_hub_url": "AI-ModelScope/webnovel_cn"
+-  },
+-  "nectar_sft": {
+-    "hf_hub_url": "AstraMindAI/SFT-Nectar",
+-    "ms_hub_url": "AI-ModelScope/SFT-Nectar"
+-  },
+-  "deepctrl": {
+-    "ms_hub_url": "deepctrl/deepctrl-sft-data"
+-  },
+-  "adgen_train": {
+-    "hf_hub_url": "HasturOfficial/adgen",
+-    "ms_hub_url": "AI-ModelScope/adgen",
+-    "split": "train",
++  "codeforces_test_fixed_2_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/2_nochecker_tested__limit_symbols_val_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "content",
+-      "response": "summary"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "adgen_eval": {
+-    "hf_hub_url": "HasturOfficial/adgen",
+-    "ms_hub_url": "AI-ModelScope/adgen",
+-    "split": "validation",
++  "codeforces_train_fixed_3_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/3_nochecker_tested__limit_symbols_train_rating_based+ast+cast_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "content",
+-      "response": "summary"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "sharegpt_hyper": {
+-    "hf_hub_url": "totally-not-an-llm/sharegpt-hyperfiltered-3k",
+-    "formatting": "sharegpt"
+-  },
+-  "sharegpt4": {
+-    "hf_hub_url": "shibing624/sharegpt_gpt4",
+-    "ms_hub_url": "AI-ModelScope/sharegpt_gpt4",
+-    "formatting": "sharegpt"
+-  },
+-  "ultrachat_200k": {
+-    "hf_hub_url": "HuggingFaceH4/ultrachat_200k",
+-    "ms_hub_url": "AI-ModelScope/ultrachat_200k",
+-    "split": "train_sft",
++  "codeforces_test_fixed_3_tested_nochecker_symbol-limit": {
++    "file_name": "codeforces/3_nochecker_tested__limit_symbols_val_rating_based+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "agent_instruct": {
+-    "hf_hub_url": "THUDM/AgentInstruct",
+-    "ms_hub_url": "ZhipuAI/AgentInstruct",
+-    "formatting": "sharegpt"
+-  },
+-  "lmsys_chat": {
+-    "hf_hub_url": "lmsys/lmsys-chat-1m",
+-    "ms_hub_url": "AI-ModelScope/lmsys-chat-1m",
++  "codeforces_train_not_tested_1": {
++    "file_name": "codeforces/no_testing/1__limit_symbols_train_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "conversation"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "evol_instruct": {
+-    "hf_hub_url": "WizardLM/WizardLM_evol_instruct_V2_196k",
+-    "ms_hub_url": "AI-ModelScope/WizardLM_evol_instruct_V2_196k",
+-    "formatting": "sharegpt"
+-  },
+-  "glaive_toolcall_100k": {
+-    "hf_hub_url": "hiyouga/glaive-function-calling-v2-sharegpt",
++  "codeforces_val_not_tested_1": {
++    "file_name": "codeforces/no_testing/1__limit_symbols_val_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "tools": "tools"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "cosmopedia": {
+-    "hf_hub_url": "HuggingFaceTB/cosmopedia",
++  "codeforces_train_not_tested_3": {
++    "file_name": "codeforces/no_testing/3__limit_symbols_train_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "prompt",
+-      "response": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "stem_zh": {
+-    "hf_hub_url": "hfl/stem_zh_instruction"
+-  },
+-  "ruozhiba_gpt4": {
+-    "hf_hub_url": "hfl/ruozhiba_gpt4_turbo"
+-  },
+-  "neo_sft": {
+-    "hf_hub_url": "m-a-p/neo_sft_phase2",
+-    "formatting": "sharegpt"
+-  },
+-  "magpie_pro_300k": {
+-    "hf_hub_url": "Magpie-Align/Magpie-Pro-300K-Filtered",
+-    "formatting": "sharegpt"
+-  },
+-  "magpie_ultra": {
+-    "hf_hub_url": "argilla/magpie-ultra-v0.1",
++  "codeforces_val_not_tested_3": {
++    "file_name": "codeforces/no_testing/3__limit_symbols_val_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "instruction",
+-      "response": "response"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "web_instruct": {
+-    "hf_hub_url": "TIGER-Lab/WebInstructSub",
++  "codeforces_train_not_tested_5": {
++    "file_name": "codeforces/no_testing/5__limit_symbols_train_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "question",
+-      "response": "answer"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "openo1_sft": {
+-    "hf_hub_url": "llamafactory/OpenO1-SFT",
+-    "ms_hub_url": "llamafactory/OpenO1-SFT",
++  "codeforces_val_not_tested_5": {
++    "file_name": "codeforces/no_testing/5__limit_symbols_val_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "prompt",
+-      "response": "response"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "open_thoughts": {
+-    "hf_hub_url": "llamafactory/OpenThoughts-114k",
++  "codeforces_train_not_tested_10": {
++    "file_name": "codeforces/no_testing/10__limit_symbols_train_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+-      "assistant_tag": "assistant",
+-      "system_tag": "system"
++      "assistant_tag": "assistant"
+     }
+   },
+-  "open_r1_math": {
+-    "hf_hub_url": "llamafactory/OpenR1-Math-94k",
++  "codeforces_val_not_tested_10": {
++    "file_name": "codeforces/no_testing/10__limit_symbols_val_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+-      "assistant_tag": "assistant",
+-      "system_tag": "system"
++      "assistant_tag": "assistant"
+     }
+   },
+-  "chinese_r1_distill": {
+-    "hf_hub_url": "Congliu/Chinese-DeepSeek-R1-Distill-data-110k-SFT",
+-    "ms_hub_url": "liucong/Chinese-DeepSeek-R1-Distill-data-110k-SFT"
+-  },
+-  "llava_1k_en": {
+-    "hf_hub_url": "BUAADreamer/llava-en-zh-2k",
+-    "subset": "en",
++  "codeforces_train_not_tested_no-limit": {
++    "file_name": "codeforces/no_testing/no-limit__limit_symbols_train_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "llava_1k_zh": {
+-    "hf_hub_url": "BUAADreamer/llava-en-zh-2k",
+-    "subset": "zh",
++  "codeforces_val_not_tested_no-limit": {
++    "file_name": "codeforces/no_testing/no-limit__limit_symbols_val_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "llava_150k_en": {
+-    "hf_hub_url": "BUAADreamer/llava-en-zh-300k",
+-    "subset": "en",
++  "codeforces_1_tested_limit_symbols_top_level_train_none": {
++    "file_name": "codeforces/normalized/1_tested__limit_symbols_top_level_train_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "llava_150k_zh": {
+-    "hf_hub_url": "BUAADreamer/llava-en-zh-300k",
+-    "subset": "zh",
++  "codeforces_1_tested_limit_symbols_top_level_val_none": {
++    "file_name": "codeforces/normalized/1_tested__limit_symbols_top_level_val_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "pokemon_cap": {
+-    "hf_hub_url": "llamafactory/pokemon-gpt4o-captions",
++  "codeforces_10_tested_limit_symbols_top_level_train_none": {
++    "file_name": "codeforces/normalized/10_tested__limit_symbols_top_level_train_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "images": "images"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "mllm_pt_demo": {
+-    "hf_hub_url": "BUAADreamer/mllm_pt_demo",
++  "codeforces_10_tested_limit_symbols_top_level_val_none": {
++    "file_name": "codeforces/normalized/10_tested__limit_symbols_top_level_val_rating_based_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "images": "images"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "oasst_de": {
+-    "hf_hub_url": "mayflowergmbh/oasst_de"
+-  },
+-  "dolly_15k_de": {
+-    "hf_hub_url": "mayflowergmbh/dolly-15k_de"
+-  },
+-  "alpaca-gpt4_de": {
+-    "hf_hub_url": "mayflowergmbh/alpaca-gpt4_de"
+-  },
+-  "openschnabeltier_de": {
+-    "hf_hub_url": "mayflowergmbh/openschnabeltier_de"
+-  },
+-  "evol_instruct_de": {
+-    "hf_hub_url": "mayflowergmbh/evol-instruct_de"
+-  },
+-  "dolphin_de": {
+-    "hf_hub_url": "mayflowergmbh/dolphin_de"
+-  },
+-  "booksum_de": {
+-    "hf_hub_url": "mayflowergmbh/booksum_de"
+-  },
+-  "airoboros_de": {
+-    "hf_hub_url": "mayflowergmbh/airoboros-3.0_de"
+-  },
+-  "ultrachat_de": {
+-    "hf_hub_url": "mayflowergmbh/ultra-chat_de"
+-  },
+-  "dpo_en_demo": {
+-    "file_name": "dpo_en_demo.json",
+-    "ranking": true,
++  "codeforces_10_tested_limit_symbols_top_level_train_none_renorm": {
++    "file_name": "codeforces/normalized/10_tested__limit_symbols_top_level_train_rating_based_renorm+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "dpo_zh_demo": {
+-    "file_name": "dpo_zh_demo.json",
+-    "ranking": true,
++  "codeforces_10_tested_limit_symbols_top_level_val_none_renorm": {
++    "file_name": "codeforces/normalized/10_tested__limit_symbols_top_level_val_rating_based_renorm+ast+cast_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "dpo_mix_en": {
+-    "hf_hub_url": "llamafactory/DPO-En-Zh-20k",
+-    "subset": "en",
+-    "ranking": true,
++  "codeforces_5_tested_limit_symbols_top_level_train_none_renorm": {
++    "file_name": "codeforces/normalized/5_tested__limit_symbols_top_level_train_rating_based_renorm_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "dpo_mix_zh": {
+-    "hf_hub_url": "llamafactory/DPO-En-Zh-20k",
+-    "subset": "zh",
+-    "ranking": true,
++  "codeforces_5_tested_limit_symbols_top_level_val_none_renorm": {
++    "file_name": "codeforces/normalized/5_tested__limit_symbols_top_level_val_rating_based_renorm_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "ultrafeedback": {
+-    "hf_hub_url": "llamafactory/ultrafeedback_binarized",
+-    "ms_hub_url": "llamafactory/ultrafeedback_binarized",
+-    "ranking": true,
++  "codeforces_3_tested_limit_symbols_top_level_train_none_renorm": {
++    "file_name": "codeforces/normalized/3_tested__limit_symbols_top_level_train_rating_based_renorm_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "instruction",
+-      "chosen": "chosen",
+-      "rejected": "rejected"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "rlhf_v": {
+-    "hf_hub_url": "llamafactory/RLHF-V",
+-    "ranking": true,
++  "codeforces_3_tested_limit_symbols_top_level_val_none_renorm": {
++    "file_name": "codeforces/normalized/3_tested__limit_symbols_top_level_val_rating_based_renorm_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected",
+-      "images": "images"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "vlfeedback": {
+-    "hf_hub_url": "Zhihui/VLFeedback",
+-    "ranking": true,
++  "codeforces_1_tested_limit_symbols_top_level_train_none_renorm": {
++    "file_name": "codeforces/normalized/1_tested__limit_symbols_top_level_train_rating_based_renorm_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+       "messages": "conversations",
+-      "chosen": "chosen",
+-      "rejected": "rejected",
+-      "images": "images"
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "rlaif_v": {
+-    "hf_hub_url": "openbmb/RLAIF-V-Dataset",
+-    "ranking": true,
++  "codeforces_1_tested_limit_symbols_top_level_val_none_renorm": {
++    "file_name": "codeforces/normalized/1_tested__limit_symbols_top_level_val_rating_based_renorm_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "question",
+-      "chosen": "chosen",
+-      "rejected": "rejected",
+-      "images": "image"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "orca_pairs": {
+-    "hf_hub_url": "Intel/orca_dpo_pairs",
+-    "ranking": true,
++  "codeforces_1_tested_limit_symbols_train_none_cleared": {
++    "file_name": "codeforces/cleared/1_tested__limit_symbols_train_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "question",
+-      "chosen": "chosen",
+-      "rejected": "rejected",
++      "messages": "conversations",
+       "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "hh_rlhf_en": {
+-    "script_url": "hh_rlhf_en",
+-    "ranking": true,
++  "codeforces_1_tested_limit_symbols_val_none_cleared": {
++    "file_name": "codeforces/cleared/1_tested__limit_symbols_val_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "instruction",
+-      "chosen": "chosen",
+-      "rejected": "rejected",
+-      "history": "history"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "nectar_rm": {
+-    "hf_hub_url": "AstraMindAI/RLAIF-Nectar",
+-    "ms_hub_url": "AI-ModelScope/RLAIF-Nectar",
+-    "ranking": true
+-  },
+-  "orca_dpo_de": {
+-    "hf_hub_url": "mayflowergmbh/intel_orca_dpo_pairs_de",
+-    "ranking": true
+-  },
+-  "kto_en_demo": {
+-    "file_name": "kto_en_demo.json",
++  "codeforces_3_tested_limit_symbols_train_none_cleared": {
++    "file_name": "codeforces/cleared/3_tested__limit_symbols_train_rating_based_cleared_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "messages",
+-      "kto_tag": "label"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "kto_mix_en": {
+-    "hf_hub_url": "argilla/kto-mix-15k",
++  "codeforces_3_tested_limit_symbols_val_none_cleared": {
++    "file_name": "codeforces/cleared/3_tested__limit_symbols_val_rating_based_cleared_sharegpt_none_nothink.json",
+     "formatting": "sharegpt",
+     "columns": {
+-      "messages": "completion",
+-      "kto_tag": "label"
++      "messages": "conversations",
++      "system": "system"
+     },
+     "tags": {
+-      "role_tag": "role",
+-      "content_tag": "content",
++      "role_tag": "from",
++      "content_tag": "value",
+       "user_tag": "user",
+       "assistant_tag": "assistant"
+     }
+   },
+-  "ultrafeedback_kto": {
+-    "hf_hub_url": "argilla/ultrafeedback-binarized-preferences-cleaned-kto",
+-    "ms_hub_url": "AI-ModelScope/ultrafeedback-binarized-preferences-cleaned-kto",
++  "codeforces_5_tested_limit_symbols_train_none_cleared": {
++    "file_name": "codeforces/cleared/5_tested__limit_symbols_train_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "prompt",
+-      "response": "completion",
+-      "kto_tag": "label"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "wiki_demo": {
+-    "file_name": "wiki_demo.txt",
++  "codeforces_5_tested_limit_symbols_val_none_cleared": {
++    "file_name": "codeforces/cleared/5_tested__limit_symbols_val_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
+-    }
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_tested_limit_symbols_train_none_cleared": {
++    "file_name": "codeforces/cleared/10_tested__limit_symbols_train_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_tested_limit_symbols_val_none_cleared": {
++    "file_name": "codeforces/cleared/10_tested__limit_symbols_val_rating_based_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_no_triple_train": {
++    "file_name": "codeforces/no_triple/no_triple_quotes_train_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_1_no_triple_val": {
++    "file_name": "codeforces/no_triple/no_triple_quotes_val_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_no_triple_limited_train": {
++    "file_name": "codeforces/no_triple/no_triple_quotes_train_250_5000_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_no_triple_shortest_train": {
++    "file_name": "codeforces/no_triple/no_triple_quotes_train_shortest_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_10_no_triple_shortest_train_new_prompt": {
++    "file_name": "codeforces/new_prompt/no_triple_quotes_train_shortest_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_1_no_triple_clean_train_new_prompt": {
++    "file_name": "codeforces/new_prompt/no_triple_quotes_train_clean_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_1_no_triple_clean_val_new_prompt": {
++    "file_name": "codeforces/new_prompt/no_triple_quotes_val_clean_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "cots_py_decontaminated_train_not_tested": {
++    "file_name": "codeforces/new_prompt/cots_py_decontaminated_train_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "cots_py_decontaminated_val_not_tested": {
++    "file_name": "codeforces/new_prompt/cots_py_decontaminated_val_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "cots_py_decontaminated_train_tested": {
++    "file_name": "codeforces/new_prompt/cots_py_decontaminated_train_tested_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "cots_py_decontaminated_train_tested_shuffled": {
++    "file_name": "codeforces/new_prompt/cots_py_decontaminated_train_tested_shuffled_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "preliminary_synthetic_successful_train_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/preliminary_self_repair_successful_train_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++
++  "preliminary_synthetic_successful_val_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/preliminary_self_repair_successful_val_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "preliminary_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/preliminary_self_repair_successful_train_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++
++  "preliminary_synthetic_successful_val_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/preliminary_self_repair_successful_val_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_successful_train_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "qwen3_8b_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/codeforces_rollouts_qwen3_8b_temp0.6_rollouts_successful_sharegpt.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "fixed_qwen3_8b_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/rollout_successful_train_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "fixed_qwen3_8b_synthetic_successful_train_ascii_none_nothink_qwen3": {
++    "file_name": "codeforces/new_prompt/synthetic/rollout_successful_train_ascii_sharegpt_v3_none_nothink_qwen3.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "fixed_qwen30b_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/qwen30b_best_of_n_successful_train_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "fixed_qwen30b_synthetic_successful_train_ascii_none_nothink_qwen3": {
++    "file_name": "codeforces/new_prompt/synthetic/qwen30b_best_of_n_successful_train_sharegpt_none_nothink_qwen3.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "expanded_merged_synthetic_successful_train_ascii_ast_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_merged_successful_train+ast+cast_ascii_sharegpt_v3_ast_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "expanded_merged_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_merged_successful_train_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "expanded_merged_synthetic_successful_train_ascii_none_nothink_qwen3": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_merged_successful_train_ascii_sharegpt_v3_none_nothink_qwen3.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "merged_synthetic_successful_train_ascii_none_nothink": {
++    "file_name": "codeforces/synthetic/self_repair_successful_train_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "synthetic_successful_test_ascii_none_nothink": {
++    "file_name": "codeforces/synthetic/self_repair_successful_test_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "synthetic_successful_test_ascii_none_nothink_qwen3": {
++    "file_name": "codeforces/synthetic/self_repair_successful_test_ascii_sharegpt_v3_none_nothink_qwen3.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "synthetic_successful_train_ascii_none_nothink_16": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_successful_train_ascii_sharegpt_v3_none_nothink_16.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
+   },
+-  "c4_demo": {
+-    "file_name": "c4_demo.json",
++
++  "synthetic_successful_val_ascii_none_nothink": {
++    "file_name": "codeforces/new_prompt/synthetic/self_repair_successful_val_ascii_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "refinedweb": {
+-    "hf_hub_url": "tiiuae/falcon-refinedweb",
++  "cots_py_decontaminated_val_tested": {
++    "file_name": "codeforces/new_prompt/cots_py_decontaminated_val_tested_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "content"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "redpajama_v2": {
+-    "hf_hub_url": "togethercomputer/RedPajama-Data-V2",
++  "cots_py_decontaminated_train": {
++    "file_name": "codeforces/cot/cots_train_sharegpt.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "raw_content"
++      "messages": "conversations",
++      "system": "system"
+     },
+-    "subset": "default"
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
+   },
+-  "wikipedia_en": {
+-    "hf_hub_url": "olm/olm-wikipedia-20221220",
+-    "ms_hub_url": "AI-ModelScope/olm-wikipedia-20221220",
++  "cots_py_decontaminated_val": {
++    "file_name": "codeforces/cot/cots_val_sharegpt.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "wikipedia_zh": {
+-    "hf_hub_url": "pleisto/wikipedia-cn-20230720-filtered",
+-    "ms_hub_url": "AI-ModelScope/wikipedia-cn-20230720-filtered",
++  "cots_py_decontaminated_train_tested_0_400": {
++    "file_name": "codeforces/new_prompt/prefixes/cots_py_decontaminated_train_tested_sharegpt_v3_none_nothink_0_400.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "completion"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "pile": {
+-    "hf_hub_url": "monology/pile-uncopyrighted",
+-    "ms_hub_url": "AI-ModelScope/pile",
++  "codeforces_10_no_triple_train_new_prompt": {
++    "file_name": "codeforces/new_prompt/no_triple_quotes_train_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "skypile": {
+-    "hf_hub_url": "Skywork/SkyPile-150B",
+-    "ms_hub_url": "AI-ModelScope/SkyPile-150B",
++  "codeforces_10_no_triple_val_new_prompt": {
++    "file_name": "codeforces/new_prompt/no_triple_quotes_val_sharegpt_v3_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "fineweb": {
+-    "hf_hub_url": "HuggingFaceFW/fineweb",
++  "codeforces_1_no_triple_limited_val": {
++    "file_name": "codeforces/no_triple/no_triple_quotes_val_250_5000_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_no_limit_no_triple_train": {
++    "file_name": "codeforces/no_triple/no-limit__limit_symbols_no_normalization_train_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
++  },
++  "codeforces_no_limit_no_triple_val": {
++    "file_name": "codeforces/no_triple/no-limit__limit_symbols_no_normalization_val_rating_based_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
++    "columns": {
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "fineweb_edu": {
+-    "hf_hub_url": "HuggingFaceFW/fineweb-edu",
++  "codeforces_10_orig_source_train": {
++    "file_name": "codeforces/orig_source/10_tested__limit_symbols_top_level_train_rating_based_renorm_cleared_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "text"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "the_stack": {
+-    "hf_hub_url": "bigcode/the-stack",
+-    "ms_hub_url": "AI-ModelScope/the-stack",
++  "codeforces_1_orig_source_val": {
++    "file_name": "codeforces/orig_source/1_tested__limit_symbols_top_level_val_rating_based_renorm_sharegpt_none_nothink.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "content"
++      "messages": "conversations",
++      "system": "system"
++    },
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
+     }
+   },
+-  "starcoder_python": {
+-    "hf_hub_url": "bigcode/starcoderdata",
+-    "ms_hub_url": "AI-ModelScope/starcoderdata",
++  "cruxeval": {
++    "file_name": "cruxeval/cruxeval_sharegpt.json",
++    "formatting": "sharegpt",
+     "columns": {
+-      "prompt": "content"
++      "messages": "conversations",
++      "system": "system"
+     },
+-    "folder": "python"
++    "tags": {
++      "role_tag": "from",
++      "content_tag": "value",
++      "user_tag": "user",
++      "assistant_tag": "assistant"
++    }
+   }
+-}
++}
+\ No newline at end of file
+diff --git a/k8s/config.yaml b/k8s/config.yaml
+index 5d08ae87..0576a9ec 100644
+--- a/k8s/config.yaml
++++ b/k8s/config.yaml
+@@ -7,22 +7,24 @@ job_template: k8s/hetzner_job_template.yaml
+ #  ./.local/bin/llamafactory-cli train /app/config/config.yaml
+ command: sleep 1000000
+ 
+-gpu_requests: 2
+-gpu_limits: 2
++gpu_requests: 1
++gpu_limits: 1
+ cpu_requests: 4
+ cpu_limits: 8
+-memory_requests: "50Gi"
+-memory_limits: "100Gi"
+-
++memory_requests: 50Gi
++memory_limits: 100Gi
+ env:
+-  WANDB_BASE_URL: "https://jetbrains.wandb.io/"
+-#  WANDB_ENTITY: YOUR_USER # Do not need if you're using personal JBR wandb api key
+-  # Setting wandb dirs to save not on root, but dedicated storage
+-  WANDB_DATA_DIR: "/tmp/wandb/wandb-data" # location used for staging artifacts during upload. Defaults to ~/.cache/wandb-data/.
+-  WANDB_DIR: "/tmp/wandb/wandb" # location of the wandb folder created for your training script. Defaults to ./wandb. This folder stores Run’s data and logs
+-  WANDB_ARTIFACT_DIR: "/tmp/wandb/artifacts" # Controls the location where artifacts are downloaded. Defaults to ./artifacts
+-  WANDB_CACHE_DIR: "/tmp/wandb/cache" # This is the location where artifacts are created and stored when you call wandb.Artifact. Defaults to ~/.cache/wandb
+-  WANDB_CONFIG_DIR: "/tmp/wandb/configs" # Where config files are stored. Defaults to ~/.config/wandb
+-  HF_HUB_CACHE: "/tmp/hf_cache"
+-  XET_CACHE_TYPE: "/tmp/xet_cache"
+-  TMPDIR: "/tmp"
+\ No newline at end of file
++  WANDB_PROJECT: data-synthesis
++  WANDB_BASE_URL: https://jetbrains.wandb.io/
++  WANDB_DATA_DIR: /tmp/wandb/wandb-data
++  WANDB_DIR: /tmp/wandb/wandb
++  WANDB_ARTIFACT_DIR: /tmp/wandb/artifacts
++  WANDB_CACHE_DIR: /tmp/wandb/cache
++  WANDB_CONFIG_DIR: /tmp/wandb/configs
++  HF_HUB_CACHE: /tmp/hf_cache
++  XET_CACHE_TYPE: /tmp/xet_cache
++  TMPDIR: /tmp
++  WANDB_RUN_GROUP: django_train
++secrets:
++  HF_TOKEN: <your-hf-token>
++  WANDB_API_KEY: <your-wandb-api-key>
+diff --git a/k8s/example_llama_config.yaml b/k8s/example_llama_config.yaml
+index 4def5162..1af70967 100644
+--- a/k8s/example_llama_config.yaml
++++ b/k8s/example_llama_config.yaml
+@@ -1,60 +1,63 @@
+-model_name_or_path: Qwen/Qwen3-1.7B
++model_name_or_path: Qwen/Qwen3-8B
+ do_train: true
+-finetuning_type: full
++finetuning_type: lora
+ stage: sft
+-output_dir: s3://jettrain-experiments/tmp/ckpts/
+-hub_model_id: # TODO: add result model
++output_dir: s3://<your-bucket>/<your-prefix>/
++hub_model_id: # fill in
+ push_to_hub: false
+ hub_private_repo: true
+ hub_strategy: end
+-
+ overwrite_output_dir: true
+ save_only_model: true
+-template: qwen
++template: qwen3
+ trust_remote_code: true
+ 
+-num_train_epochs: 3.0
++num_train_epochs: 10.0
++lora_rank: 32
++lora_alpha: 128
++lora_dropout: 0.05
++lora_target: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+ 
+-learning_rate: 5.0e-06
++learning_rate: 0.000001
+ weight_decay: 0.01
++
+ optim: adamw_torch
++optim_args: "beta2=0.98"
++
+ lr_scheduler_type: cosine
+ max_grad_norm: 1.0
+-gradient_accumulation_steps: 4
+-warmup_steps: 100
++gradient_accumulation_steps: 1
++warmup_ratio: 0.05
+ 
+ per_device_train_batch_size: 1
+ per_device_eval_batch_size: 1
+ cutoff_len: 32768
+-
+ bf16: true
++early_stopping_steps: 10
++metric_for_best_model: loss
+ seed: 42
+-# pure_bf16: true
+ flash_attn: fa2
+ 
+ preprocessing_num_workers: 16
+ packing: false
+-
+-# z3_offload has bug with Qwen-3. Use z2 instead.
+-deepspeed: examples/deepspeed/ds_z2_offload_config.json
++# deepspeed: examples/deepspeed/ds_z2_offload_config.json
+ ddp_timeout: 9000
+ 
+-# As default for dev we use short dataset
+-dataset: identity
++dataset: django_test
+ dataset_dir: data
+-
+-eval_dataset: identity
++eval_dataset: django_test
+ eval_strategy: steps
+-eval_steps: 25
++eval_steps: 200
+ compute_accuracy: true
+-plot_loss: true
+ 
++plot_loss: true
+ save_strategy: steps
+-save_steps: 100
+-
++save_steps: 200
+ logging_steps: 1
+ include_num_input_tokens_seen: true
++
+ report_to:
+-  - tensorboard
+-  - wandb
+-run_name: dev
+\ No newline at end of file
++- tensorboard
++- wandb
++
++run_name:
+\ No newline at end of file
+diff --git a/k8s/run.py b/k8s/run.py
+new file mode 100644
+index 00000000..eb7c3caf
+--- /dev/null
++++ b/k8s/run.py
+@@ -0,0 +1,262 @@
++#!/usr/bin/env python3
++"""Generate train YAMLs from a template across parameter grids and submit k8s jobs.
++
++Usage:
++  python k8s/generate_and_submit.py \
++    --template k8s/llama_configs/params_lora_class_gen_trags.yaml \
++    --config k8s/config.yaml \
++    --out_dir k8s/llama_configs/generated \
++    --run_name_prefix ministral_8b
++
++Edit the HARD-CODED lists below to control the parameter grid.
++
++Notes:
++  - The first submission builds and pushes the Docker image. Subsequent submissions reuse the same image via --image_tag.
++  - Generated YAMLs are written to k8s/llama_configs/generated/ by default.
++"""
++
++from __future__ import annotations
++
++import argparse
++import itertools
++import os
++import subprocess
++import sys
++from pathlib import Path
++from typing import Any, Dict, List
++
++import yaml
++
++
++# ======== HARD-CODED PARAMETER LISTS (edit these) ========
++N = 1
++# Learning rates
++LEARNING_RATES = [
++    5e-6,
++    2e-5,
++]
++
++# # LoRA parameters
++# LORA_RANKS = [32]
++# LORA_ALPHAS = [128]
++# LORA_DROPOUTS = [0.05]
++
++# Gradient accumulation steps
++GRAD_ACCUMS = [
++    1.0,
++    2.0,
++]
++
++# Number of training epochs
++EPOCHS = [10.0]
++
++# Datasets
++DATASETS = [
++    "django_train",
++    "django_test",
++]
++
++# ADAMW_BETAS = [
++#     (0.9, 0.3),
++#     (0.9, 0.5),
++#     (0.9, 0.7),
++#     (0.9, 0.9),
++#     (0.9, 0.95),
++#     (0.9, 0.99),
++#     (0.9, 0.999),
++#     (0.9, 0.9999)
++# ]
++# =========================================================
++
++
++def read_yaml(path: Path) -> Dict[str, Any]:
++    with path.open("r") as f:
++        return yaml.safe_load(f)
++
++
++def write_yaml(path: Path, data: Dict[str, Any]) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open("w") as f:
++        yaml.safe_dump(data, f, sort_keys=False)
++
++
++def format_learning_rate(lr: float) -> str:
++    # Format like 5e-6 instead of 5e-06; avoid dots in filenames for safety
++    if lr == 0:
++        return "0"
++    sci = f"{lr:.0e}"  # e.g. 5e-06
++    base, exp = sci.split("e")
++    exp_int = int(exp)  # removes leading zeros and plus
++    return f"{base}e{exp_int}"
++
++
++def sanitize_name(value: str) -> str:
++    # Keep alnum, dash, underscore; replace others with dash
++    return "".join(ch if (ch.isalnum() or ch in ("-", "_")) else "-" for ch in value)
++
++
++def _parent_dir_simple(path_str: str) -> str:
++    """Return parent by removing the last segment after '/'. Works for URLs and paths."""
++    if not path_str:
++        return ""
++    s = path_str.rstrip("/")
++    if "/" in s:
++        return s.rsplit("/", 1)[0]
++    return s
++
++
++def _format_epoch_token(epochs: float) -> str:
++    # Represent epochs compactly for names: 3 -> "3", 3.5 -> "3p5"
++    token = ("{:.3f}".format(float(epochs))).rstrip("0").rstrip(".")
++    return token.replace(".", "p")
++
++
++# def build_run_name(prefix: str | None, dataset: str, lr: float, rank: int, alpha: int, dropout: float, batch_size: int, epochs: float, betas) -> str:
++def build_run_name(prefix: str | None, dataset: str, lr: float, batch_size: int, epochs: float) -> str:
++    lr_token = format_learning_rate(lr)
++    # drop_token = ("{:.3f}".format(dropout)).rstrip("0").rstrip(".")
++    parts = [
++        prefix.strip() if prefix else None,
++        sanitize_name(dataset),
++        # f"lora_{rank}_{alpha}",
++        f"lr_{lr_token}",
++        f"bs_{batch_size}",
++        # f"do_{drop_token}",
++        f"ep_{_format_epoch_token(epochs)}",
++        # f"beta1_{betas[0]}_beta2_{betas[1]}".replace(".", "p"),
++    ]
++    return "_".join([p for p in parts if p])
++
++
++def update_config_yaml(config_yaml_path: Path, train_config_file_path: Path, dataset: str) -> None:
++    cfg = read_yaml(config_yaml_path)
++    cfg["train_config_file"] = str(train_config_file_path)
++    cfg["env"]["WANDB_RUN_GROUP"] = dataset
++    write_yaml(config_yaml_path, cfg)
++
++
++def git_short_hash() -> str:
++    try:
++        out = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"])  # nosec
++        return out.decode().strip()
++    except subprocess.CalledProcessError:
++        return "local"
++
++
++def submit_job(config_yaml_path: Path, image_tag: str | None = None) -> None:
++    cmd = [sys.executable, "k8s/submit_job.py", "-c", str(config_yaml_path)]
++    if image_tag is not None:
++        cmd += ["--image_tag", image_tag]
++    subprocess.run(cmd, check=True)  # nosec
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description="Generate YAMLs over parameter grid and submit jobs")
++    # parser.add_argument("--template", type=str, default="k8s/llama_configs/params_ministral_8b_lr_3e-6_bs32.yaml")
++    parser.add_argument("--template", type=str)
++    parser.add_argument("--config", type=str, default="k8s/config.yaml")
++    parser.add_argument("--out_dir", type=str, default="k8s/llama_configs/generated2")
++    parser.add_argument("--run_name_prefix", type=str, default="<your model>")
++
++    parser.add_argument("--dry_run", action="store_true", help="Only generate YAML files; do not submit jobs")
++
++    args = parser.parse_args()
++
++    template_path = Path(args.template)
++    config_yaml_path = Path(args.config)
++    generated_dir = Path(args.out_dir)
++
++    if not template_path.exists():
++        raise FileNotFoundError(f"Template YAML not found: {template_path}")
++    if not config_yaml_path.exists():
++        raise FileNotFoundError(f"Config YAML not found: {config_yaml_path}")
++
++    template_cfg = read_yaml(template_path)
++    cluster_cfg = read_yaml(config_yaml_path)
++
++    # Determine base output dir: parent of template output_dir (simple string parsing)
++    template_output_dir = template_cfg.get("output_dir", "")
++    base_output_dir = _parent_dir_simple(template_output_dir) if template_output_dir else ""
++
++    # Read per-device train batch size from template and GPU count from cluster config (for naming only)
++    per_device_train_bs = template_cfg.get("per_device_train_batch_size")
++    try:
++        num_gpus = int(cluster_cfg.get("gpu_requests", 1))
++    except Exception:
++        num_gpus = 1
++
++    combos = list(
++        itertools.product(
++            LEARNING_RATES,
++            # LORA_RANKS,
++            # LORA_ALPHAS,
++            # LORA_DROPOUTS,
++            GRAD_ACCUMS,
++            DATASETS,
++            EPOCHS,
++            # ADAMW_BETAS,
++        )
++    )
++
++    print(f"Generating {len(combos)} configurations into: {generated_dir}")
++
++    generated_files = []
++    # for lr, rank, alpha, dropout, ga, dataset, epochs, betas in combos:
++    for lr, ga, dataset, epochs in combos:
++        cfg = dict(template_cfg)  # shallow copy is fine for flat template
++
++        cfg["learning_rate"] = float(lr)
++        cfg["dataset"] = str(dataset)
++        cfg["gradient_accumulation_steps"] = int(ga)
++        cfg["num_train_epochs"] = float(epochs)
++
++        # Compute effective global batch size for naming
++        if per_device_train_bs is not None and num_gpus is not None:
++            effective_bs = int(ga) * int(per_device_train_bs) * int(num_gpus)
++        else:
++            effective_bs = int(ga)
++
++        run_name = build_run_name(
++            args.run_name_prefix, dataset, lr, int(effective_bs), float(epochs)
++        )
++        cfg["run_name"] = run_name
++
++        if base_output_dir:
++            # Simple join ensuring single '/'
++            sep = "" if base_output_dir.endswith("/") else "/"
++            cfg["output_dir"] = f"{base_output_dir}{sep}{run_name}"
++
++        lr_token = format_learning_rate(lr)
++        file_name = (
++            f"auto_{sanitize_name(dataset)}_lr_{lr_token}" 
++            # f"_lora_{rank}_{alpha}"
++            f"_ga_{ga}"
++            # f"_do_{dropout}"
++            f"_ep_{_format_epoch_token(epochs)}"
++            # f"_beta1_{betas[0]}_beta2_{betas[1]}"
++            .replace('.', 'p') + ".yaml"
++        )
++        out_path = generated_dir / file_name
++        write_yaml(out_path, cfg)
++        generated_files.append((out_path, dataset))
++
++    if args.dry_run:
++        print("Dry run: skipping submissions.")
++        for f in generated_files:
++            print(f"Generated: {f}")
++        return
++
++    # Submit jobs; build image on the first submission, reuse thereafter
++    short_hash = git_short_hash()
++    for idx, (cfg_path, dataset) in enumerate(generated_files):
++        for _ in range(N):
++            update_config_yaml(config_yaml_path, cfg_path, dataset)
++            if idx == 0:
++                # First call builds and pushes the image
++                submit_job(config_yaml_path, image_tag=None)
++            else:
++                submit_job(config_yaml_path, image_tag=short_hash)
++
++
++if __name__ == "__main__":
++    main()
