@@ -1,0 +1,35 @@
+# Tracing configuration for runtime data collection
+trace_function_calls: true
+trace_function_returns: true
+trace_function_arguments: true
+trace_function_timing: false
+
+trace_lines: true
+trace_all_lines: false
+trace_assignment_lines: true
+trace_operation_lines: true
+trace_import_lines: false
+trace_empty_lines: false
+trace_docstring_lines: false
+
+trace_variable_changes: false
+trace_variable_types: true
+trace_variable_values: true
+trace_variable_history: false
+trace_variable_references: false
+
+trace_code_context: false
+trace_surrounding_lines: false
+context_lines_count: 2
+
+trace_control_flow: false
+trace_loops: false
+trace_conditionals: false
+trace_execution_path: false
+
+trace_exceptions: true
+
+max_history_length: 5
+
+# Execution settings
+timeout: 15

@@ -1,3 +1,4 @@
+import ast as _ast
 import os
 import re
 import subprocess
@@ -75,8 +76,12 @@ enable_tracing("{trace_file_path}")
 
         wrapped = f"""def {_WRAPPER_NAME}(__inp):
     import io as __io
-    __sys.stdin = __io.StringIO(__inp)
-    input = __sys.stdin.readline
+    class __Stdin(__io.StringIO):
+        pass
+    __stdin_obj = __Stdin(__inp)
+    __stdin_obj.buffer = __io.BytesIO(__inp.encode())
+    __sys.stdin = __stdin_obj
+    input = lambda: __sys.stdin.readline().rstrip(chr(10))
 {indented}
 
 if __name__ == "__main__":
@@ -99,7 +104,7 @@ if __name__ == "__main__":
         result = []
         skip_block = False
         # Wrapper setup lines to filter (these are injected before user code)
-        _setup_prefixes = ("import io as __io", "__sys.stdin", "input = __sys.")
+        _setup_prefixes = ("import io as __io", "class __Stdin", "__stdin_obj", "__sys.stdin", "input = lambda:")
 
         # Add input description header
         result.append(f"# Input: {stdin_input!r}")
@@ -107,15 +112,37 @@ if __name__ == "__main__":
         for line in lines:
             # --- block-level skipping (wrapper call frame, error blocks, setup blocks) ---
             if line.startswith(f"# Function {_WRAPPER_NAME} called"):
-                skip_block = True
+                # Don't skip subsequent content — just drop the wrapper header line.
+                # This lets module-level variable summaries (emitted at return) show through.
                 continue
             if line.startswith(f"# Return from {_WRAPPER_NAME}:"):
+                continue
+            if line.startswith(f"# Variables at return from {_WRAPPER_NAME}:"):
+                line = "# Module-level variables:"
+            if line.startswith("# Function __Stdin") or line.startswith("# Step: __Stdin"):
+                skip_block = True
+                continue
+            if line.startswith("# Return from __Stdin:"):
+                continue
+            # Filter lambda calls (e.g. the input = lambda: ... wrapper helper)
+            if line.startswith("# Function <lambda>") or line.startswith("# Variables at return from <lambda>:"):
+                skip_block = True
+                continue
+            if line.startswith("# Return from <lambda>:"):
+                # End of lambda block — resume normal processing
+                skip_block = False
                 continue
             if line.startswith("# Error in tracer:"):
                 skip_block = True
                 continue
             if skip_block:
-                if line.startswith("# Step:") or line.startswith("# Function"):
+                is_real_step = (
+                    (line.startswith("# Step:") or line.startswith("# Function"))
+                    and not line.startswith("# Step: __Stdin")
+                    and not line.startswith("# Function __Stdin")
+                    and "->__Stdin" not in line
+                )
+                if is_real_step:
                     skip_block = False
                 else:
                     continue
@@ -151,6 +178,10 @@ if __name__ == "__main__":
                 continue
             if re.match(r'\s+__sys\s+\(', line):
                 continue
+            if re.match(r'\s+__stdin_obj\s+\(', line):
+                continue
+            if re.match(r'\s+__Stdin\s+\(', line):
+                continue
             if re.match(r'\s+input\s+\((builtin_function_or_method|method)\)', line):
                 continue
             # Filter out module-type variables (e.g., "  sys (module) = ...")
@@ -171,6 +202,67 @@ if __name__ == "__main__":
 
         return "\n".join(cleaned)
 
+    @staticmethod
+    def _check_wrappable(code):
+        """
+        Return an error string if the code cannot be safely wrapped, else None.
+
+        Two patterns break the wrapper:
+        1. `from X import *` at module level — becomes a SyntaxError inside a function body.
+        2. Module-level variable assignments that are then referenced via `global X` inside
+           nested functions — the wrapper turns module-level scope into a function local scope,
+           so the `global` lookup fails with NameError at runtime.
+        """
+        try:
+            tree = _ast.parse(code)
+        except SyntaxError:
+            return None  # will fail normally during execution
+
+        # Check for module-level star imports
+        for node in tree.body:
+            if isinstance(node, _ast.ImportFrom) and any(
+                alias.name == '*' for alias in node.names
+            ):
+                return "module-level 'from X import *' cannot be placed inside a function wrapper"
+
+        # Collect names assigned at module level (outside any function/class)
+        def _extract_names(target) -> list[str]:
+            if isinstance(target, _ast.Name):
+                return [target.id]
+            if isinstance(target, (_ast.Tuple, _ast.List)):
+                names = []
+                for elt in target.elts:
+                    names.extend(_extract_names(elt))
+                return names
+            return []
+
+        module_assigned: set[str] = set()
+        for node in tree.body:
+            if isinstance(node, _ast.Assign):
+                for target in node.targets:
+                    module_assigned.update(_extract_names(target))
+            elif isinstance(node, _ast.AnnAssign):
+                module_assigned.update(_extract_names(node.target))
+            elif isinstance(node, _ast.AugAssign):
+                module_assigned.update(_extract_names(node.target))
+
+        # Collect names declared `global` inside any nested function/class
+        global_in_funcs: set[str] = set()
+        for node in tree.body:
+            if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)):
+                for child in _ast.walk(node):
+                    if isinstance(child, _ast.Global):
+                        global_in_funcs.update(child.names)
+
+        conflict = module_assigned & global_in_funcs
+        if conflict:
+            return (
+                f"module-level variables {sorted(conflict)} are used with 'global' inside functions; "
+                "wrapping would break the global scope lookup"
+            )
+
+        return None
+
     def extract_runtime_from_code(self, code, stdin_input=""):
         """
         Execute code with the tracer enabled and collect runtime trace data.
@@ -183,6 +275,10 @@ if __name__ == "__main__":
             A tuple of (trace_data, execution_status) where trace_data is the collected
             runtime trace string and execution_status is a dict with execution metadata
         """
+        skip_reason = self._check_wrappable(code)
+        if skip_reason:
+            return "", {"success": False, "timeout": False, "error": f"skipped: {skip_reason}"}
+
         with tempfile.TemporaryDirectory() as tmpdir:
             trace_file = os.path.join(tmpdir, "trace.txt")
             code_file = os.path.join(tmpdir, "code.py")
