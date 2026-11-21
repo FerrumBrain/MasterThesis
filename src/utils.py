@@ -1,8 +1,10 @@
+import io
 import os
 import random
 import re
 import subprocess
 import time
+import tokenize
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -32,6 +34,34 @@ class Prompt:
     user: str
 
 
+def query_llm_messages(messages: list[dict], max_retries, initial_backoff, temperature, max_tokens, model_name, base_url) -> str:
+    load_dotenv()
+    api_key = os.getenv("LITELLM_KEY", os.getenv("LITELLM_API_KEY", "not-needed"))
+    client = openai.OpenAI(base_url=base_url, api_key=api_key)
+    retries = 0
+    backoff = initial_backoff
+    while retries < max_retries:
+        try:
+            kwargs = {"model": model_name}
+            if temperature is not None:
+                kwargs["temperature"] = temperature
+            if max_tokens is not None:
+                kwargs["max_tokens"] = max_tokens
+            response = client.chat.completions.create(messages=messages, **kwargs)
+            if response and response.choices:
+                return response.choices[0].message.content
+            else:
+                logging.warning(f"Empty response from model. Retry {retries + 1}/{max_retries}")
+        except Exception as e:
+            logging.warning(f"Error during generation: {str(e)}. Retry {retries + 1}/{max_retries}")
+        sleep_time = backoff + (random.random() * 2)
+        logging.info(f"Waiting {sleep_time:.2f} seconds before retry...")
+        time.sleep(sleep_time)
+        backoff *= 2
+        retries += 1
+    return None
+
+
 def query_llm(prompt: Prompt, max_retries, initial_backoff, temperature, max_tokens, model_name, base_url) -> str:
     load_dotenv()
 
@@ -47,14 +77,19 @@ def query_llm(prompt: Prompt, max_retries, initial_backoff, temperature, max_tok
 
     while retries < max_retries:
         try:
+            kwargs = {}
+            kwargs["model"] = model_name
+            if temperature is not None:
+                kwargs["temperature"] = temperature
+            if max_tokens is not None:
+                kwargs["max_tokens"] = max_tokens
+
             response = client.chat.completions.create(
-                model=model_name,
                 messages=[
                     {"role": "system", "content": prompt.system},
                     {"role": "user", "content": prompt.user}
                 ],
-                temperature=temperature,
-                max_tokens=max_tokens
+                **kwargs
             )
 
             if response and response.choices:
@@ -83,22 +118,29 @@ def format_input_output_examples(examples):
     if not examples:
         return ""
 
-    formatted = ""
-    for i, ex in enumerate(examples, 1):
-        formatted += f"Example {i}:\nInput:\n{ex.get('input', '')}\nOutput:\n{ex.get('output', '')}\n\n"
-    return formatted
+    formatted_parts = []
+    for ex in examples:
+        input_str = ex.get('input', '').strip()
+        output_str = ex.get('output', '').strip()
+        part = f"```input\n{input_str}\n```\n```output\n{output_str}\n```"
+        formatted_parts.append(part)
+
+    return "## Examples\n" + "\n-----\n".join(formatted_parts)
 
 
 def format_problem_statement(sample, problem_statement_template):
+    def _str(val):
+        return val if val is not None else ''
+
     return problem_statement_template.format(
-        title=sample.get('title', ''),
-        description=sample.get('description', ''),
-        input_format=sample.get('input_format', ''),
-        output_format=sample.get('output_format', ''),
-        examples=format_input_output_examples(sample.get('examples', [])),
-        note=sample.get('note', ''),
-        time_limit=sample.get('time_limit', ''),
-        memory_limit=sample.get('memory_limit', '')
+        title=_str(sample.get('title')),
+        description=_str(sample.get('description')),
+        input_format=_str(sample.get('input_format')),
+        output_format=_str(sample.get('output_format')),
+        examples=format_input_output_examples(sample.get('examples') or []),
+        note=_str(sample.get('note')),
+        time_limit=_str(sample.get('time_limit')),
+        memory_limit=_str(sample.get('memory_limit'))
     )
 
 
@@ -224,6 +266,66 @@ def maybe_restart_piston(every_n, wait):
     _piston_eval_count += 1
     if _piston_eval_count % every_n == 0:
         restart_piston(wait)
+
+
+_NON_ASCII_REPLACEMENTS: dict[str, str] = {
+    "\u00a0": " ",   "\u2009": " ",   "\u2002": " ",   "\u200b": "",
+    "\u2014": "-",   "\u2013": "-",   "\u2212": "-",
+    "\u00ab": '<<',   "\u00bb": '>>',   "\u2019": "'",   "\u2018": "'",
+    "\u201c": '"',   "\u201d": '"',
+    "\u2264": "<=",  "\u2265": ">=",  "\u2260": "!=",  "\u2261": "==",
+    "\u2248": "~=",  "\u00d7": "*",   "\u00f7": "/",   "\u00b7": "*",
+    "\u22c5": "*",   "\u2022": "*",   "\u2192": "->",  "\u221e": "inf",
+    "\u2026": "...", "\u2116": "No.",
+    "\u230a": "floor(", "\u230b": ")",
+    "\u03c0": "pi",  "\u03b1": "alpha", "\u03b5": "eps", "\u03c1": "rho",
+    "\u03c9": "omega", "\u03a6": "Phi",
+    "\u00e9": "e",   "\u010d": "c",   "\u010c": "C",   "\u0131": "i",
+    "\uff0c": ",",   "\u2122": "",
+}
+
+
+def replace_non_ascii(text: str) -> str:
+    import unicodedata
+    result = []
+    for ch in text:
+        if ord(ch) <= 127:
+            result.append(ch)
+        elif ch in _NON_ASCII_REPLACEMENTS:
+            result.append(_NON_ASCII_REPLACEMENTS[ch])
+        else:
+            normalized = unicodedata.normalize("NFKD", ch)
+            result.append(normalized.encode("ascii", "ignore").decode("ascii"))
+    return "".join(result)
+
+
+def remove_comments(source: str) -> str:
+    """Remove # comments from Python source using tokenize (safe w.r.t. strings).
+
+    Lines that become empty after comment removal are dropped.
+    Falls back to the original source on tokenization errors.
+    """
+    try:
+        lines = source.splitlines(keepends=True)
+        comment_cols: dict[int, int] = {}
+        for tok_type, _, tok_start, _, _ in tokenize.generate_tokens(
+            io.StringIO(source).readline
+        ):
+            if tok_type == tokenize.COMMENT:
+                comment_cols[tok_start[0]] = tok_start[1]
+
+        result = []
+        for i, line in enumerate(lines, start=1):
+            if i in comment_cols:
+                stripped = line[: comment_cols[i]].rstrip()
+                if stripped:  # skip lines that are now blank
+                    result.append(stripped + "\n")
+            else:
+                result.append(line)
+
+        return "".join(result)
+    except tokenize.TokenError:
+        return source
 
 
 def extract_last_python_code_block(text: str) -> str:
