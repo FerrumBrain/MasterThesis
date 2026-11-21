@@ -1,0 +1,2807 @@
+{
+  "models": [
+    {
+      "name": "AST rank16 alpha32 lr1e-5 ep3 ckpt681",
+      "short": "ast_r16_lr1e-5_ep3",
+      "rank": 16,
+      "alpha": 32,
+      "lr": 1e-05,
+      "epochs": 3,
+      "checkpoint": 681,
+      "n_problems": 422,
+      "solved": 10,
+      "solve_rate": 0.0237,
+      "pass_rate": 0.0612,
+      "no_code_block_rate": 0.1398,
+      "empty_output_rate": 0.0,
+      "by_rating": {
+        "<=800": {
+          "solve_rate": 0.1385,
+          "n": 65,
+          "solved": 9
+        },
+        "801-1000": {
+          "solve_rate": 0.0,
+          "n": 25,
+          "solved": 0
+        },
+        "1001-1200": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        "1201-1500": {
+          "solve_rate": 0.0213,
+          "n": 47,
+          "solved": 1
+        },
+        "1501-1800": {
+          "solve_rate": 0.0,
+          "n": 42,
+          "solved": 0
+        },
+        "1801-2000": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        ">2000": {
+          "solve_rate": 0.0,
+          "n": 168,
+          "solved": 0
+        }
+      }
+    },
+    {
+      "name": "AST rank32 alpha32 lr3e-5 ep2 ckpt454 (BEST)",
+      "short": "ast_r32_lr3e-5_ep2_BEST",
+      "rank": 32,
+      "alpha": 32,
+      "lr": 3e-05,
+      "epochs": 2,
+      "checkpoint": 454,
+      "n_problems": 422,
+      "solved": 10,
+      "solve_rate": 0.0237,
+      "pass_rate": 0.0868,
+      "no_code_block_rate": 0.1019,
+      "empty_output_rate": 0.0,
+      "by_rating": {
+        "<=800": {
+          "solve_rate": 0.1231,
+          "n": 65,
+          "solved": 8
+        },
+        "801-1000": {
+          "solve_rate": 0.04,
+          "n": 25,
+          "solved": 1
+        },
+        "1001-1200": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        "1201-1500": {
+          "solve_rate": 0.0213,
+          "n": 47,
+          "solved": 1
+        },
+        "1501-1800": {
+          "solve_rate": 0.0,
+          "n": 42,
+          "solved": 0
+        },
+        "1801-2000": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        ">2000": {
+          "solve_rate": 0.0,
+          "n": 168,
+          "solved": 0
+        }
+      }
+    },
+    {
+      "name": "AST rank32 alpha32 lr1e-5 ep3 ckpt681",
+      "short": "ast_r32_lr1e-5_ep3",
+      "rank": 32,
+      "alpha": 32,
+      "lr": 1e-05,
+      "epochs": 3,
+      "checkpoint": 681,
+      "n_problems": 422,
+      "solved": 9,
+      "solve_rate": 0.0213,
+      "pass_rate": 0.0701,
+      "no_code_block_rate": 0.128,
+      "empty_output_rate": 0.0,
+      "by_rating": {
+        "<=800": {
+          "solve_rate": 0.1077,
+          "n": 65,
+          "solved": 7
+        },
+        "801-1000": {
+          "solve_rate": 0.04,
+          "n": 25,
+          "solved": 1
+        },
+        "1001-1200": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        "1201-1500": {
+          "solve_rate": 0.0213,
+          "n": 47,
+          "solved": 1
+        },
+        "1501-1800": {
+          "solve_rate": 0.0,
+          "n": 42,
+          "solved": 0
+        },
+        "1801-2000": {
+          "solve_rate": 0.0,
+          "n": 33,
+          "solved": 0
+        },
+        ">2000": {
+          "solve_rate": 0.0,
+          "n": 168,
+          "solved": 0
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "name": "NONE rank32 alpha32 lr3e-5 ep2 ckpt456 (baseline)",
+    "short": "none_r32_lr3e-5_ep2",
+    "rank": 32,
+    "alpha": 32,
+    "lr": 3e-05,
+    "epochs": 2,
+    "checkpoint": 456,
+    "n_problems": 422,
+    "solved": 22,
+    "solve_rate": 0.0521,
+    "pass_rate": 0.1728,
+    "no_code_block_rate": 0.0,
+    "empty_output_rate": 0.0,
+    "by_rating": {
+      "<=800": {
+        "solve_rate": 0.2153846153846154,
+        "n": 65,
+        "solved": 14
+      },
+      "801-1000": {
+        "solve_rate": 0.08,
+        "n": 25,
+        "solved": 2
+      },
+      "1001-1200": {
+        "solve_rate": 0.09090909090909091,
+        "n": 33,
+        "solved": 3
+      },
+      "1201-1500": {
+        "solve_rate": 0.02127659574468085,
+        "n": 47,
+        "solved": 1
+      },
+      "1501-1800": {
+        "solve_rate": 0.0,
+        "n": 42,
+        "solved": 0
+      },
+      "1801-2000": {
+        "solve_rate": 0.06060606060606061,
+        "n": 33,
+        "solved": 2
+      },
+      ">2000": {
+        "solve_rate": 0.0,
+        "n": 168,
+        "solved": 0
+      }
+    }
+  },
+  "raw_model": {
+    "name": "LLaMA-3.1-8B-Instruct (raw, no fine-tuning, avg 5 runs)",
+    "short": "llama31_raw",
+    "n_runs": 5,
+    "n_problems": 422,
+    "solved": 14.4,
+    "solve_rate": 0.0341,
+    "pass_rate": 0.128,
+    "no_code_block_rate": 0.0,
+    "empty_output_rate": 0.0,
+    "by_rating": {
+      "<=800": {
+        "solve_rate": 0.1231,
+        "n": 65,
+        "solved": 8.0
+      },
+      "801-1000": {
+        "solve_rate": 0.088,
+        "n": 25,
+        "solved": 2.2
+      },
+      "1001-1200": {
+        "solve_rate": 0.0606,
+        "n": 33,
+        "solved": 2.0
+      },
+      "1201-1500": {
+        "solve_rate": 0.0426,
+        "n": 47,
+        "solved": 2.0
+      },
+      "1501-1800": {
+        "solve_rate": 0.0,
+        "n": 42,
+        "solved": 0.0
+      },
+      "1801-2000": {
+        "solve_rate": 0.0,
+        "n": 33,
+        "solved": 0.0
+      },
+      ">2000": {
+        "solve_rate": 0.0012,
+        "n": 168,
+        "solved": 0.2
+      }
+    },
+    "note": "5 independent runs, results averaged. No code block rate = 0% (model always follows format)."
+  },
+  "ast_quality": {
+    "model": "AST rank32 alpha32 lr3e-5 ep2 ckpt454 (BEST)",
+    "n_analyzed": 422,
+    "exact_match_count": 261,
+    "mismatch_count": 90,
+    "truncated_count": 44,
+    "invalid_json_count": 27,
+    "exact_match_rate": 0.6185,
+    "mismatch_rate": 0.2133,
+    "truncated_rate": 0.1043,
+    "invalid_json_rate": 0.064
+  },
+  "problem_meta": [
+    {
+      "idx": 0,
+      "id": "2063/A",
+      "rating": 800,
+      "title": "Minimal Coprime"
+    },
+    {
+      "idx": 1,
+      "id": "2063/B",
+      "rating": 1100,
+      "title": "Subsequence Update"
+    },
+    {
+      "idx": 2,
+      "id": "2063/C",
+      "rating": 1600,
+      "title": "Remove Exactly Two"
+    },
+    {
+      "idx": 3,
+      "id": "2063/D",
+      "rating": 2000,
+      "title": "Game With Triangles"
+    },
+    {
+      "idx": 4,
+      "id": "2063/E",
+      "rating": 2300,
+      "title": "Triangle Tree"
+    },
+    {
+      "idx": 5,
+      "id": "2063/F1",
+      "rating": 2400,
+      "title": "Counting Is Not Fun (Easy Version)"
+    },
+    {
+      "idx": 6,
+      "id": "2063/F2",
+      "rating": 2700,
+      "title": "Counting Is Not Fun (Hard Version)"
+    },
+    {
+      "idx": 7,
+      "id": "2028/A",
+      "rating": 900,
+      "title": "Alice's Adventures in \"Chess\""
+    },
+    {
+      "idx": 8,
+      "id": "2028/B",
+      "rating": 1400,
+      "title": "Alice's Adventures in Permuting"
+    },
+    {
+      "idx": 9,
+      "id": "2028/C",
+      "rating": 1600,
+      "title": "Alice's Adventures in Cutting Cake"
+    },
+    {
+      "idx": 10,
+      "id": "2028/D",
+      "rating": 2000,
+      "title": "Alice's Adventures in Cards"
+    },
+    {
+      "idx": 11,
+      "id": "2028/E",
+      "rating": 2300,
+      "title": "Alice's Adventures in the Rabbit Hole"
+    },
+    {
+      "idx": 12,
+      "id": "2028/F",
+      "rating": 2700,
+      "title": "Alice's Adventures in Addition"
+    },
+    {
+      "idx": 13,
+      "id": "2019/A",
+      "rating": 800,
+      "title": "Max Plus Size"
+    },
+    {
+      "idx": 14,
+      "id": "2019/B",
+      "rating": 1200,
+      "title": "All Pairs Segments"
+    },
+    {
+      "idx": 15,
+      "id": "1998/A",
+      "rating": 800,
+      "title": "Find K Distinct Points with Fixed Center"
+    },
+    {
+      "idx": 16,
+      "id": "1998/B",
+      "rating": 1000,
+      "title": "Minimize Equal Sum Subarrays"
+    },
+    {
+      "idx": 17,
+      "id": "1998/C",
+      "rating": 1900,
+      "title": "Perform Operations to Maximize Score"
+    },
+    {
+      "idx": 18,
+      "id": "1998/D",
+      "rating": 2100,
+      "title": "Determine Winning Islands in Race"
+    },
+    {
+      "idx": 19,
+      "id": "1998/E1",
+      "rating": 2200,
+      "title": "Eliminating Balls With Merging (Easy Version)"
+    },
+    {
+      "idx": 20,
+      "id": "1998/E2",
+      "rating": 2500,
+      "title": "Eliminating Balls With Merging (Hard Version)"
+    },
+    {
+      "idx": 21,
+      "id": "2030/A",
+      "rating": 800,
+      "title": "A Gift From Orangutan"
+    },
+    {
+      "idx": 22,
+      "id": "2030/B",
+      "rating": 800,
+      "title": "Minimise Oneness"
+    },
+    {
+      "idx": 23,
+      "id": "2030/C",
+      "rating": 1100,
+      "title": "A TRUE Battle"
+    },
+    {
+      "idx": 24,
+      "id": "2030/D",
+      "rating": 1700,
+      "title": "QED's Favorite Permutation"
+    },
+    {
+      "idx": 25,
+      "id": "2030/E",
+      "rating": 2200,
+      "title": "MEXimize the Score"
+    },
+    {
+      "idx": 26,
+      "id": "2030/F",
+      "rating": 2400,
+      "title": "Orangutan Approved Subarrays"
+    },
+    {
+      "idx": 27,
+      "id": "2030/G2",
+      "rating": 3100,
+      "title": "The Destruction of the Universe (Hard Version)"
+    },
+    {
+      "idx": 28,
+      "id": "2001/A",
+      "rating": 800,
+      "title": "Make All Equal"
+    },
+    {
+      "idx": 29,
+      "id": "2001/D",
+      "rating": 1900,
+      "title": "Longest Max Min Subsequence"
+    },
+    {
+      "idx": 30,
+      "id": "2001/E1",
+      "rating": 2400,
+      "title": "Deterministic Heap (Easy Version)"
+    },
+    {
+      "idx": 31,
+      "id": "2001/E2",
+      "rating": 2900,
+      "title": "Deterministic Heap (Hard Version)"
+    },
+    {
+      "idx": 32,
+      "id": "2056/A",
+      "rating": 800,
+      "title": "Shape Perimeter"
+    },
+    {
+      "idx": 33,
+      "id": "2056/B",
+      "rating": 1300,
+      "title": "Find the Permutation"
+    },
+    {
+      "idx": 34,
+      "id": "2056/C",
+      "rating": 1200,
+      "title": "Palindromic Subsequences"
+    },
+    {
+      "idx": 35,
+      "id": "2056/D",
+      "rating": 2200,
+      "title": "Unique Median"
+    },
+    {
+      "idx": 36,
+      "id": "2056/E",
+      "rating": 2500,
+      "title": "Nested Segments"
+    },
+    {
+      "idx": 37,
+      "id": "2056/F1",
+      "rating": 2700,
+      "title": "Xor of Median (Easy Version)"
+    },
+    {
+      "idx": 38,
+      "id": "2056/F2",
+      "rating": 3000,
+      "title": "Xor of Median (Hard Version)"
+    },
+    {
+      "idx": 39,
+      "id": "2067/A",
+      "rating": 800,
+      "title": "Adjacent Digit Sums"
+    },
+    {
+      "idx": 40,
+      "id": "2067/B",
+      "rating": 1200,
+      "title": "Two Large Bags"
+    },
+    {
+      "idx": 41,
+      "id": "2067/C",
+      "rating": 1500,
+      "title": "Devyatkino"
+    },
+    {
+      "idx": 42,
+      "id": "2005/A",
+      "rating": 900,
+      "title": "Simple Palindrome"
+    },
+    {
+      "idx": 43,
+      "id": "2005/B1",
+      "rating": 1000,
+      "title": "The Strict Teacher (Easy Version)"
+    },
+    {
+      "idx": 44,
+      "id": "2005/C",
+      "rating": 1800,
+      "title": "Lazy Narek"
+    },
+    {
+      "idx": 45,
+      "id": "2005/D",
+      "rating": 2400,
+      "title": "Alter the GCD"
+    },
+    {
+      "idx": 46,
+      "id": "2005/E1",
+      "rating": 2100,
+      "title": "Subtangle Game (Easy Version)"
+    },
+    {
+      "idx": 47,
+      "id": "2005/E2",
+      "rating": 2500,
+      "title": "Subtangle Game (Hard Version)"
+    },
+    {
+      "idx": 48,
+      "id": "2034/A",
+      "rating": 800,
+      "title": "King Keykhosrow's Mystery"
+    },
+    {
+      "idx": 49,
+      "id": "2034/B",
+      "rating": 1000,
+      "title": "Rakhsh's Revival"
+    },
+    {
+      "idx": 50,
+      "id": "2034/C",
+      "rating": 1400,
+      "title": "Trapped in the Witch's Labyrinth"
+    },
+    {
+      "idx": 51,
+      "id": "2034/D",
+      "rating": 1600,
+      "title": "Darius' Wisdom"
+    },
+    {
+      "idx": 52,
+      "id": "2034/F1",
+      "rating": 2500,
+      "title": "Khayyam's Royal Decree (Easy Version)"
+    },
+    {
+      "idx": 53,
+      "id": "2034/F2",
+      "rating": 2800,
+      "title": "Khayyam's Royal Decree (Hard Version)"
+    },
+    {
+      "idx": 54,
+      "id": "2034/G2",
+      "rating": 3500,
+      "title": "Simurgh's Watch (Hard Version)"
+    },
+    {
+      "idx": 55,
+      "id": "2034/H",
+      "rating": 3300,
+      "title": "Rayan vs. Rayaneh"
+    },
+    {
+      "idx": 56,
+      "id": "2038/A",
+      "rating": 1400,
+      "title": "Bonus Project"
+    },
+    {
+      "idx": 57,
+      "id": "2038/C",
+      "rating": 1400,
+      "title": "DIY"
+    },
+    {
+      "idx": 58,
+      "id": "2038/F",
+      "rating": 2500,
+      "title": "Alternative Platforms"
+    },
+    {
+      "idx": 59,
+      "id": "2038/H",
+      "rating": 3000,
+      "title": "Galactic Council"
+    },
+    {
+      "idx": 60,
+      "id": "2038/I",
+      "rating": 2500,
+      "title": "Polyathlon"
+    },
+    {
+      "idx": 61,
+      "id": "2038/J",
+      "rating": 800,
+      "title": "Waiting for..."
+    },
+    {
+      "idx": 62,
+      "id": "2038/K",
+      "rating": 2100,
+      "title": "Grid Walk"
+    },
+    {
+      "idx": 63,
+      "id": "2038/L",
+      "rating": 1400,
+      "title": "Bridge Renovation"
+    },
+    {
+      "idx": 64,
+      "id": "2038/M",
+      "rating": 2800,
+      "title": "Royal Flush"
+    },
+    {
+      "idx": 65,
+      "id": "2038/N",
+      "rating": 800,
+      "title": "Fixing the Expression"
+    },
+    {
+      "idx": 66,
+      "id": "2042/A",
+      "rating": 800,
+      "title": "Greedy Monocarp"
+    },
+    {
+      "idx": 67,
+      "id": "2042/B",
+      "rating": 900,
+      "title": "Game with Colored Marbles"
+    },
+    {
+      "idx": 68,
+      "id": "2042/C",
+      "rating": 1800,
+      "title": "Competitive Fishing"
+    },
+    {
+      "idx": 69,
+      "id": "2042/D",
+      "rating": 1900,
+      "title": "Recommendations"
+    },
+    {
+      "idx": 70,
+      "id": "2042/E",
+      "rating": 2900,
+      "title": "Vertex Pairs"
+    },
+    {
+      "idx": 71,
+      "id": "2042/F",
+      "rating": 2600,
+      "title": "Two Subarrays"
+    },
+    {
+      "idx": 72,
+      "id": "2009/A",
+      "rating": 800,
+      "title": "Minimize!"
+    },
+    {
+      "idx": 73,
+      "id": "2009/B",
+      "rating": 800,
+      "title": "osu!mania"
+    },
+    {
+      "idx": 74,
+      "id": "2009/C",
+      "rating": 1100,
+      "title": "The Legend of Freya the Frog"
+    },
+    {
+      "idx": 75,
+      "id": "2009/D",
+      "rating": 1400,
+      "title": "Satyam and Counting"
+    },
+    {
+      "idx": 76,
+      "id": "2009/E",
+      "rating": 1400,
+      "title": "Klee's SUPER DUPER LARGE Array!!!"
+    },
+    {
+      "idx": 77,
+      "id": "2009/F",
+      "rating": 1700,
+      "title": "Firefly's Queries"
+    },
+    {
+      "idx": 78,
+      "id": "2009/G1",
+      "rating": 1900,
+      "title": "Yunli's Subarray Queries (easy version)"
+    },
+    {
+      "idx": 79,
+      "id": "2009/G2",
+      "rating": 2200,
+      "title": "Yunli's Subarray Queries (hard version)"
+    },
+    {
+      "idx": 80,
+      "id": "2009/G3",
+      "rating": 2700,
+      "title": "Yunli's Subarray Queries (extreme version)"
+    },
+    {
+      "idx": 81,
+      "id": "2020/A",
+      "rating": 800,
+      "title": "Find Minimum Operations"
+    },
+    {
+      "idx": 82,
+      "id": "2020/C",
+      "rating": 1400,
+      "title": "Bitwise Balancing"
+    },
+    {
+      "idx": 83,
+      "id": "2020/D",
+      "rating": 1800,
+      "title": "Connect the Dots"
+    },
+    {
+      "idx": 84,
+      "id": "2020/E",
+      "rating": 2000,
+      "title": "Expected Power"
+    },
+    {
+      "idx": 85,
+      "id": "2020/F",
+      "rating": 2900,
+      "title": "Count Leaves"
+    },
+    {
+      "idx": 86,
+      "id": "2011/A",
+      "rating": null,
+      "title": "Problem Solving"
+    },
+    {
+      "idx": 87,
+      "id": "2011/B",
+      "rating": null,
+      "title": "Shuffle"
+    },
+    {
+      "idx": 88,
+      "id": "2011/C",
+      "rating": null,
+      "title": "Split the Expression"
+    },
+    {
+      "idx": 89,
+      "id": "2011/D",
+      "rating": null,
+      "title": "Among Wolves"
+    },
+    {
+      "idx": 90,
+      "id": "2011/E",
+      "rating": null,
+      "title": "Rock-Paper-Scissors Bot"
+    },
+    {
+      "idx": 91,
+      "id": "2011/F",
+      "rating": null,
+      "title": "Good Subarray"
+    },
+    {
+      "idx": 92,
+      "id": "2011/G",
+      "rating": null,
+      "title": "Removal of a Permutation"
+    },
+    {
+      "idx": 93,
+      "id": "2011/H",
+      "rating": null,
+      "title": "Strange Matrix"
+    },
+    {
+      "idx": 94,
+      "id": "2011/I",
+      "rating": null,
+      "title": "Stack and Queue"
+    },
+    {
+      "idx": 95,
+      "id": "2046/A",
+      "rating": 1200,
+      "title": "Swap Columns and Find a Path"
+    },
+    {
+      "idx": 96,
+      "id": "2046/B",
+      "rating": 1600,
+      "title": "Move Back at a Cost"
+    },
+    {
+      "idx": 97,
+      "id": "2046/C",
+      "rating": 2100,
+      "title": "Adventurers"
+    },
+    {
+      "idx": 98,
+      "id": "2046/D",
+      "rating": 3100,
+      "title": "For the Emperor!"
+    },
+    {
+      "idx": 99,
+      "id": "2046/E1",
+      "rating": 2900,
+      "title": "Cheops and a Contest (Easy Version)"
+    },
+    {
+      "idx": 100,
+      "id": "2046/E2",
+      "rating": 3500,
+      "title": "Cheops and a Contest (Hard Version)"
+    },
+    {
+      "idx": 101,
+      "id": "2046/F2",
+      "rating": 3500,
+      "title": "Yandex Cuneiform (Hard Version)"
+    },
+    {
+      "idx": 102,
+      "id": "2024/A",
+      "rating": 800,
+      "title": "Profitable Interest Rate"
+    },
+    {
+      "idx": 103,
+      "id": "2024/B",
+      "rating": 1100,
+      "title": "Buying Lemonade"
+    },
+    {
+      "idx": 104,
+      "id": "2039/A",
+      "rating": 800,
+      "title": "Shohag Loves Mod"
+    },
+    {
+      "idx": 105,
+      "id": "2039/B",
+      "rating": 1000,
+      "title": "Shohag Loves Strings"
+    },
+    {
+      "idx": 106,
+      "id": "2039/C1",
+      "rating": 1200,
+      "title": "Shohag Loves XOR (Easy Version)"
+    },
+    {
+      "idx": 107,
+      "id": "2039/C2",
+      "rating": 1800,
+      "title": "Shohag Loves XOR (Hard Version)"
+    },
+    {
+      "idx": 108,
+      "id": "2039/D",
+      "rating": 1700,
+      "title": "Shohag Loves GCD"
+    },
+    {
+      "idx": 109,
+      "id": "2039/E",
+      "rating": 2200,
+      "title": "Shohag Loves Inversions"
+    },
+    {
+      "idx": 110,
+      "id": "2039/F1",
+      "rating": 2800,
+      "title": "Shohag Loves Counting (Easy Version)"
+    },
+    {
+      "idx": 111,
+      "id": "2039/F2",
+      "rating": 3200,
+      "title": "Shohag Loves Counting (Hard Version)"
+    },
+    {
+      "idx": 112,
+      "id": "2039/G",
+      "rating": 3500,
+      "title": "Shohag Loves Pebae"
+    },
+    {
+      "idx": 113,
+      "id": "2039/H1",
+      "rating": 3500,
+      "title": "Cool Swap Walk (Easy Version)"
+    },
+    {
+      "idx": 114,
+      "id": "2039/H2",
+      "rating": 3500,
+      "title": "Cool Swap Walk (Hard Version)"
+    },
+    {
+      "idx": 115,
+      "id": "2008/A",
+      "rating": 800,
+      "title": "Sakurako's Exam"
+    },
+    {
+      "idx": 116,
+      "id": "2008/B",
+      "rating": 800,
+      "title": "Square or Not"
+    },
+    {
+      "idx": 117,
+      "id": "2008/C",
+      "rating": 800,
+      "title": "Longest Good Array"
+    },
+    {
+      "idx": 118,
+      "id": "2008/D",
+      "rating": 1100,
+      "title": "Sakurako's Hobby"
+    },
+    {
+      "idx": 119,
+      "id": "2008/E",
+      "rating": 1500,
+      "title": "Alternating String"
+    },
+    {
+      "idx": 120,
+      "id": "2008/F",
+      "rating": 1400,
+      "title": "Sakurako's Box"
+    },
+    {
+      "idx": 121,
+      "id": "2008/G",
+      "rating": 1800,
+      "title": "Sakurako's Task"
+    },
+    {
+      "idx": 122,
+      "id": "2008/H",
+      "rating": 2100,
+      "title": "Sakurako's Test"
+    },
+    {
+      "idx": 123,
+      "id": "2043/A",
+      "rating": 800,
+      "title": "Coin Transformation"
+    },
+    {
+      "idx": 124,
+      "id": "2043/B",
+      "rating": 1100,
+      "title": "Digits"
+    },
+    {
+      "idx": 125,
+      "id": "2043/C",
+      "rating": 1600,
+      "title": "Sums on Segments"
+    },
+    {
+      "idx": 126,
+      "id": "2043/D",
+      "rating": 1800,
+      "title": "Problem about GCD"
+    },
+    {
+      "idx": 127,
+      "id": "2043/E",
+      "rating": 2300,
+      "title": "Matrix Transformation"
+    },
+    {
+      "idx": 128,
+      "id": "2043/F",
+      "rating": 2700,
+      "title": "Nim"
+    },
+    {
+      "idx": 129,
+      "id": "2043/G",
+      "rating": 3000,
+      "title": "Problem with Queries"
+    },
+    {
+      "idx": 130,
+      "id": "2021/B",
+      "rating": 1200,
+      "title": "Maximize Mex"
+    },
+    {
+      "idx": 131,
+      "id": "2021/C1",
+      "rating": 1300,
+      "title": "Adjust The Presentation (Easy Version)"
+    },
+    {
+      "idx": 132,
+      "id": "2021/C2",
+      "rating": 1900,
+      "title": "Adjust The Presentation (Hard Version)"
+    },
+    {
+      "idx": 133,
+      "id": "2021/D",
+      "rating": 2500,
+      "title": "Boss, Thirsty"
+    },
+    {
+      "idx": 134,
+      "id": "2021/E1",
+      "rating": 2300,
+      "title": "Digital Village (Easy Version)"
+    },
+    {
+      "idx": 135,
+      "id": "2021/E2",
+      "rating": 2500,
+      "title": "Digital Village (Hard Version)"
+    },
+    {
+      "idx": 136,
+      "id": "2021/E3",
+      "rating": 2800,
+      "title": "Digital Village (Extreme Version)"
+    },
+    {
+      "idx": 137,
+      "id": "2010/A",
+      "rating": 800,
+      "title": "Alternating Sum of Numbers"
+    },
+    {
+      "idx": 138,
+      "id": "2010/B",
+      "rating": 800,
+      "title": "Three Brothers"
+    },
+    {
+      "idx": 139,
+      "id": "2010/C1",
+      "rating": 1400,
+      "title": "Message Transmission Error (easy version)"
+    },
+    {
+      "idx": 140,
+      "id": "2010/C2",
+      "rating": 1700,
+      "title": "Message Transmission Error (hard version)"
+    },
+    {
+      "idx": 141,
+      "id": "2047/A",
+      "rating": 800,
+      "title": "Alyona and a Square Jigsaw Puzzle"
+    },
+    {
+      "idx": 142,
+      "id": "2014/A",
+      "rating": 800,
+      "title": "Robin Helps"
+    },
+    {
+      "idx": 143,
+      "id": "2014/B",
+      "rating": 800,
+      "title": "Robin Hood and the Major Oak"
+    },
+    {
+      "idx": 144,
+      "id": "2014/C",
+      "rating": 1100,
+      "title": "Robin Hood in Town"
+    },
+    {
+      "idx": 145,
+      "id": "2014/D",
+      "rating": 1400,
+      "title": "Robert Hood and Mrs Hood"
+    },
+    {
+      "idx": 146,
+      "id": "2014/E",
+      "rating": 1800,
+      "title": "Rendez-vous de Marian et Robin"
+    },
+    {
+      "idx": 147,
+      "id": "2014/F",
+      "rating": 2000,
+      "title": "Sheriff's Defense"
+    },
+    {
+      "idx": 148,
+      "id": "2014/G",
+      "rating": 2200,
+      "title": "Milky Days"
+    },
+    {
+      "idx": 149,
+      "id": "2014/H",
+      "rating": 1900,
+      "title": "Robin Hood Archery"
+    },
+    {
+      "idx": 150,
+      "id": "2025/A",
+      "rating": 800,
+      "title": "Two Screens"
+    },
+    {
+      "idx": 151,
+      "id": "2025/B",
+      "rating": 1100,
+      "title": "Binomial Coefficients, Kind Of"
+    },
+    {
+      "idx": 152,
+      "id": "2025/C",
+      "rating": 1300,
+      "title": "New Game"
+    },
+    {
+      "idx": 153,
+      "id": "2025/D",
+      "rating": 1800,
+      "title": "Attribute Checks"
+    },
+    {
+      "idx": 154,
+      "id": "2025/E",
+      "rating": 2200,
+      "title": "Card Game"
+    },
+    {
+      "idx": 155,
+      "id": "2025/F",
+      "rating": 2700,
+      "title": "Choose Your Queries"
+    },
+    {
+      "idx": 156,
+      "id": "2025/G",
+      "rating": 3000,
+      "title": "Variable Damage"
+    },
+    {
+      "idx": 157,
+      "id": "2029/A",
+      "rating": 800,
+      "title": "Set"
+    },
+    {
+      "idx": 158,
+      "id": "2029/B",
+      "rating": 1100,
+      "title": "Replacement"
+    },
+    {
+      "idx": 159,
+      "id": "2029/C",
+      "rating": 1700,
+      "title": "New Rating"
+    },
+    {
+      "idx": 160,
+      "id": "2029/D",
+      "rating": 1900,
+      "title": "Cool Graph"
+    },
+    {
+      "idx": 161,
+      "id": "2029/E",
+      "rating": 2100,
+      "title": "Common Generator"
+    },
+    {
+      "idx": 162,
+      "id": "2029/F",
+      "rating": 2500,
+      "title": "Palindrome Everywhere"
+    },
+    {
+      "idx": 163,
+      "id": "2029/G",
+      "rating": 3000,
+      "title": "Balanced Problem"
+    },
+    {
+      "idx": 164,
+      "id": "2029/H",
+      "rating": 3500,
+      "title": "Message Spread"
+    },
+    {
+      "idx": 165,
+      "id": "2029/I",
+      "rating": 3400,
+      "title": "Variance Challenge"
+    },
+    {
+      "idx": 166,
+      "id": "2062/A",
+      "rating": 800,
+      "title": "String"
+    },
+    {
+      "idx": 167,
+      "id": "2062/B",
+      "rating": 900,
+      "title": "Clockwork"
+    },
+    {
+      "idx": 168,
+      "id": "2062/C",
+      "rating": 1200,
+      "title": "Cirno and Operations"
+    },
+    {
+      "idx": 169,
+      "id": "2062/D",
+      "rating": 2200,
+      "title": "Balanced Tree"
+    },
+    {
+      "idx": 170,
+      "id": "2062/E1",
+      "rating": 2000,
+      "title": "The Game (Easy Version)"
+    },
+    {
+      "idx": 171,
+      "id": "2062/E2",
+      "rating": 3000,
+      "title": "The Game (Hard Version)"
+    },
+    {
+      "idx": 172,
+      "id": "2062/F",
+      "rating": 2900,
+      "title": "Traveling Salescat"
+    },
+    {
+      "idx": 173,
+      "id": "2062/G",
+      "rating": 3500,
+      "title": "Permutation Factory"
+    },
+    {
+      "idx": 174,
+      "id": "2062/H",
+      "rating": 3500,
+      "title": "Galaxy Generator"
+    },
+    {
+      "idx": 175,
+      "id": "2053/A",
+      "rating": 800,
+      "title": "Tender Carpenter"
+    },
+    {
+      "idx": 176,
+      "id": "2053/B",
+      "rating": 1200,
+      "title": "Outstanding Impressionist"
+    },
+    {
+      "idx": 177,
+      "id": "2053/C",
+      "rating": 1500,
+      "title": "Bewitching Stargazer"
+    },
+    {
+      "idx": 178,
+      "id": "2053/D",
+      "rating": 1700,
+      "title": "Refined Product Optimality"
+    },
+    {
+      "idx": 179,
+      "id": "2053/E",
+      "rating": 1900,
+      "title": "Resourceful Caterpillar Sequence"
+    },
+    {
+      "idx": 180,
+      "id": "2053/F",
+      "rating": 2600,
+      "title": "Earnest Matrix Complement"
+    },
+    {
+      "idx": 181,
+      "id": "2053/G",
+      "rating": 3400,
+      "title": "Naive String Splits"
+    },
+    {
+      "idx": 182,
+      "id": "2053/H",
+      "rating": 3500,
+      "title": "Delicate Anti-monotonous Operations"
+    },
+    {
+      "idx": 183,
+      "id": "2053/I2",
+      "rating": 3500,
+      "title": "Affectionate Arrays (Hard Version)"
+    },
+    {
+      "idx": 184,
+      "id": "2018/A",
+      "rating": 1600,
+      "title": "Cards Partition"
+    },
+    {
+      "idx": 185,
+      "id": "2018/B",
+      "rating": 1900,
+      "title": "Speedbreaker"
+    },
+    {
+      "idx": 186,
+      "id": "2018/C",
+      "rating": 1700,
+      "title": "Tree Pruning"
+    },
+    {
+      "idx": 187,
+      "id": "2018/D",
+      "rating": 2200,
+      "title": "Max Plus Min Plus Size"
+    },
+    {
+      "idx": 188,
+      "id": "2018/E1",
+      "rating": 3300,
+      "title": "Complex Segments (Easy Version)"
+    },
+    {
+      "idx": 189,
+      "id": "2018/E2",
+      "rating": 3400,
+      "title": "Complex Segments (Hard Version)"
+    },
+    {
+      "idx": 190,
+      "id": "2018/F1",
+      "rating": 2900,
+      "title": "Speedbreaker Counting (Easy Version)"
+    },
+    {
+      "idx": 191,
+      "id": "2018/F2",
+      "rating": 3000,
+      "title": "Speedbreaker Counting (Medium Version)"
+    },
+    {
+      "idx": 192,
+      "id": "2018/F3",
+      "rating": 3100,
+      "title": "Speedbreaker Counting (Hard Version)"
+    },
+    {
+      "idx": 193,
+      "id": "2031/A",
+      "rating": 800,
+      "title": "Penchick and Modern Monument"
+    },
+    {
+      "idx": 194,
+      "id": "2031/B",
+      "rating": 900,
+      "title": "Penchick and Satay Sticks"
+    },
+    {
+      "idx": 195,
+      "id": "2031/C",
+      "rating": 1300,
+      "title": "Penchick and BBQ Buns"
+    },
+    {
+      "idx": 196,
+      "id": "2031/D",
+      "rating": 1700,
+      "title": "Penchick and Desert Rabbit"
+    },
+    {
+      "idx": 197,
+      "id": "2031/E",
+      "rating": 2100,
+      "title": "Penchick and Chloe's Trees"
+    },
+    {
+      "idx": 198,
+      "id": "1999/A",
+      "rating": 800,
+      "title": "A+B Again?"
+    },
+    {
+      "idx": 199,
+      "id": "1999/B",
+      "rating": 1000,
+      "title": "Card Game"
+    },
+    {
+      "idx": 200,
+      "id": "1999/C",
+      "rating": 800,
+      "title": "Showering"
+    },
+    {
+      "idx": 201,
+      "id": "1999/E",
+      "rating": 1300,
+      "title": "Triple Operations"
+    },
+    {
+      "idx": 202,
+      "id": "1999/F",
+      "rating": 1500,
+      "title": "Expected Median"
+    },
+    {
+      "idx": 203,
+      "id": "2000/A",
+      "rating": 800,
+      "title": "Primary Task"
+    },
+    {
+      "idx": 204,
+      "id": "2000/B",
+      "rating": 800,
+      "title": "Seating in a Bus"
+    },
+    {
+      "idx": 205,
+      "id": "2000/C",
+      "rating": 1000,
+      "title": "Numeric String Template"
+    },
+    {
+      "idx": 206,
+      "id": "2000/D",
+      "rating": 1200,
+      "title": "Right Left Wrong"
+    },
+    {
+      "idx": 207,
+      "id": "2000/E",
+      "rating": 1400,
+      "title": "Photoshoot for Gorillas"
+    },
+    {
+      "idx": 208,
+      "id": "2000/G",
+      "rating": 2100,
+      "title": "Call During the Journey"
+    },
+    {
+      "idx": 209,
+      "id": "2000/H",
+      "rating": 2200,
+      "title": "Ksyusha and the Loaded Set"
+    },
+    {
+      "idx": 210,
+      "id": "2057/A",
+      "rating": 800,
+      "title": "MEX Table"
+    },
+    {
+      "idx": 211,
+      "id": "2057/B",
+      "rating": 1000,
+      "title": "Gorilla and the Exam"
+    },
+    {
+      "idx": 212,
+      "id": "2057/C",
+      "rating": 1500,
+      "title": "Trip to the Olympiad"
+    },
+    {
+      "idx": 213,
+      "id": "2057/D",
+      "rating": 2000,
+      "title": "Gifts Order"
+    },
+    {
+      "idx": 214,
+      "id": "2057/E2",
+      "rating": 2500,
+      "title": "Another Exercise on Graphs (hard version)"
+    },
+    {
+      "idx": 215,
+      "id": "2057/F",
+      "rating": 3300,
+      "title": "Formation"
+    },
+    {
+      "idx": 216,
+      "id": "2057/G",
+      "rating": 3000,
+      "title": "Secret Message"
+    },
+    {
+      "idx": 217,
+      "id": "2057/H",
+      "rating": 3500,
+      "title": "Coffee Break"
+    },
+    {
+      "idx": 218,
+      "id": "2066/B",
+      "rating": 1900,
+      "title": "White Magic"
+    },
+    {
+      "idx": 219,
+      "id": "2066/C",
+      "rating": 2300,
+      "title": "Bitwise Slides"
+    },
+    {
+      "idx": 220,
+      "id": "2066/D1",
+      "rating": 2400,
+      "title": "Club of Young Aircraft Builders (easy version)"
+    },
+    {
+      "idx": 221,
+      "id": "2066/D2",
+      "rating": 2900,
+      "title": "Club of Young Aircraft Builders (hard version)"
+    },
+    {
+      "idx": 222,
+      "id": "2066/E",
+      "rating": 3300,
+      "title": "Tropical Season"
+    },
+    {
+      "idx": 223,
+      "id": "2066/F",
+      "rating": 3300,
+      "title": "Curse"
+    },
+    {
+      "idx": 224,
+      "id": "2004/A",
+      "rating": 800,
+      "title": "Closest Point"
+    },
+    {
+      "idx": 225,
+      "id": "2004/C",
+      "rating": 1100,
+      "title": "Splitting Items"
+    },
+    {
+      "idx": 226,
+      "id": "2004/D",
+      "rating": 1600,
+      "title": "Colored Portals"
+    },
+    {
+      "idx": 227,
+      "id": "2004/E",
+      "rating": 2100,
+      "title": "Not a Nim Problem"
+    },
+    {
+      "idx": 228,
+      "id": "2004/F",
+      "rating": 2600,
+      "title": "Make a Palindrome"
+    },
+    {
+      "idx": 229,
+      "id": "2004/G",
+      "rating": 3200,
+      "title": "Substring Compression"
+    },
+    {
+      "idx": 230,
+      "id": "2035/A",
+      "rating": 800,
+      "title": "Sliding"
+    },
+    {
+      "idx": 231,
+      "id": "2035/B",
+      "rating": 900,
+      "title": "Everyone Loves Tres"
+    },
+    {
+      "idx": 232,
+      "id": "2035/C",
+      "rating": 1400,
+      "title": "Alya and Permutation"
+    },
+    {
+      "idx": 233,
+      "id": "2035/D",
+      "rating": 1800,
+      "title": "Yet Another Real Number Problem"
+    },
+    {
+      "idx": 234,
+      "id": "2035/E",
+      "rating": 2300,
+      "title": "Monster"
+    },
+    {
+      "idx": 235,
+      "id": "2035/F",
+      "rating": 2500,
+      "title": "Tree Operations"
+    },
+    {
+      "idx": 236,
+      "id": "2035/G1",
+      "rating": 3300,
+      "title": "Go Learn! (Easy Version)"
+    },
+    {
+      "idx": 237,
+      "id": "2035/G2",
+      "rating": 3500,
+      "title": "Go Learn! (Hard Version)"
+    },
+    {
+      "idx": 238,
+      "id": "1993/A",
+      "rating": 800,
+      "title": "Question Marks"
+    },
+    {
+      "idx": 239,
+      "id": "1993/B",
+      "rating": 1100,
+      "title": "Parity and Sum"
+    },
+    {
+      "idx": 240,
+      "id": "1993/D",
+      "rating": 2200,
+      "title": "Med-imize"
+    },
+    {
+      "idx": 241,
+      "id": "1993/E",
+      "rating": 2700,
+      "title": "Xor-Grid Problem"
+    },
+    {
+      "idx": 242,
+      "id": "1993/F1",
+      "rating": 2400,
+      "title": "Dyn-scripted Robot (Easy Version)"
+    },
+    {
+      "idx": 243,
+      "id": "1993/F2",
+      "rating": 2800,
+      "title": "Dyn-scripted Robot (Hard Version)"
+    },
+    {
+      "idx": 244,
+      "id": "2041/A",
+      "rating": 1300,
+      "title": "The Bento Box Adventure"
+    },
+    {
+      "idx": 245,
+      "id": "2041/B",
+      "rating": 1200,
+      "title": "Bowling Frame"
+    },
+    {
+      "idx": 246,
+      "id": "2041/C",
+      "rating": 2000,
+      "title": "Cube"
+    },
+    {
+      "idx": 247,
+      "id": "2041/D",
+      "rating": 1700,
+      "title": "Drunken Maze"
+    },
+    {
+      "idx": 248,
+      "id": "2041/E",
+      "rating": 1200,
+      "title": "Beautiful Array"
+    },
+    {
+      "idx": 249,
+      "id": "2041/F",
+      "rating": 2400,
+      "title": "Segmentation Folds"
+    },
+    {
+      "idx": 250,
+      "id": "2041/G",
+      "rating": 3100,
+      "title": "Grid Game"
+    },
+    {
+      "idx": 251,
+      "id": "2041/H",
+      "rating": 2300,
+      "title": "Sheet Music"
+    },
+    {
+      "idx": 252,
+      "id": "2041/I",
+      "rating": 2300,
+      "title": "Auto Complete"
+    },
+    {
+      "idx": 253,
+      "id": "2041/J",
+      "rating": 2700,
+      "title": "Bottle Arrangement"
+    },
+    {
+      "idx": 254,
+      "id": "2041/K",
+      "rating": 3100,
+      "title": "Trophic Balance Species"
+    },
+    {
+      "idx": 255,
+      "id": "2041/L",
+      "rating": 2900,
+      "title": "Building Castle"
+    },
+    {
+      "idx": 256,
+      "id": "2041/M",
+      "rating": 2000,
+      "title": "Selection Sort"
+    },
+    {
+      "idx": 257,
+      "id": "2023/A",
+      "rating": 1300,
+      "title": "Concatenation of Arrays"
+    },
+    {
+      "idx": 258,
+      "id": "2023/B",
+      "rating": 1700,
+      "title": "Skipping"
+    },
+    {
+      "idx": 259,
+      "id": "2023/C",
+      "rating": 2400,
+      "title": "C+K+S"
+    },
+    {
+      "idx": 260,
+      "id": "2023/D",
+      "rating": 2900,
+      "title": "Many Games"
+    },
+    {
+      "idx": 261,
+      "id": "2023/E",
+      "rating": 3300,
+      "title": "Tree of Life"
+    },
+    {
+      "idx": 262,
+      "id": "2023/F",
+      "rating": 3500,
+      "title": "Hills and Pits"
+    },
+    {
+      "idx": 263,
+      "id": "2059/A",
+      "rating": 800,
+      "title": "Milya and Two Arrays"
+    },
+    {
+      "idx": 264,
+      "id": "2059/B",
+      "rating": 1300,
+      "title": "Cost of the Array"
+    },
+    {
+      "idx": 265,
+      "id": "2059/C",
+      "rating": 1600,
+      "title": "Customer Service"
+    },
+    {
+      "idx": 266,
+      "id": "2059/D",
+      "rating": 1900,
+      "title": "Graph and Graph"
+    },
+    {
+      "idx": 267,
+      "id": "2059/E1",
+      "rating": 2500,
+      "title": "Stop Gaming (Easy Version)"
+    },
+    {
+      "idx": 268,
+      "id": "2059/E2",
+      "rating": 2900,
+      "title": "Stop Gaming (Hard Version)"
+    },
+    {
+      "idx": 269,
+      "id": "2045/A",
+      "rating": 1700,
+      "title": "Scrambled Scrabble"
+    },
+    {
+      "idx": 270,
+      "id": "2045/B",
+      "rating": 2000,
+      "title": "ICPC Square"
+    },
+    {
+      "idx": 271,
+      "id": "2045/C",
+      "rating": 1400,
+      "title": "Saraga"
+    },
+    {
+      "idx": 272,
+      "id": "2045/D",
+      "rating": 3500,
+      "title": "Aquatic Dragon"
+    },
+    {
+      "idx": 273,
+      "id": "2045/E",
+      "rating": 2700,
+      "title": "Narrower Passageway"
+    },
+    {
+      "idx": 274,
+      "id": "2045/F",
+      "rating": 3000,
+      "title": "Grid Game 3-angle"
+    },
+    {
+      "idx": 275,
+      "id": "2045/G",
+      "rating": 2200,
+      "title": "X Aura"
+    },
+    {
+      "idx": 276,
+      "id": "2045/H",
+      "rating": 2200,
+      "title": "Missing Separators"
+    },
+    {
+      "idx": 277,
+      "id": "2045/I",
+      "rating": 2100,
+      "title": "Microwavable Subsequence"
+    },
+    {
+      "idx": 278,
+      "id": "2045/J",
+      "rating": 2600,
+      "title": "Xorderable Array"
+    },
+    {
+      "idx": 279,
+      "id": "2045/K",
+      "rating": 2900,
+      "title": "GCDDCG"
+    },
+    {
+      "idx": 280,
+      "id": "2045/L",
+      "rating": 3000,
+      "title": "Buggy DFS"
+    },
+    {
+      "idx": 281,
+      "id": "2045/M",
+      "rating": 1800,
+      "title": "Mirror Maze"
+    },
+    {
+      "idx": 282,
+      "id": "2027/A",
+      "rating": 800,
+      "title": "Rectangle Arrangement"
+    },
+    {
+      "idx": 283,
+      "id": "2027/B",
+      "rating": 1100,
+      "title": "Stalin Sort"
+    },
+    {
+      "idx": 284,
+      "id": "2027/C",
+      "rating": 1500,
+      "title": "Add Zeros"
+    },
+    {
+      "idx": 285,
+      "id": "2027/D2",
+      "rating": 2200,
+      "title": "The Endspeaker (Hard Version)"
+    },
+    {
+      "idx": 286,
+      "id": "2027/E1",
+      "rating": 2800,
+      "title": "Bit Game (Easy Version)"
+    },
+    {
+      "idx": 287,
+      "id": "2027/E2",
+      "rating": 3100,
+      "title": "Bit Game (Hard Version)"
+    },
+    {
+      "idx": 288,
+      "id": "2060/A",
+      "rating": 800,
+      "title": "Fibonacciness"
+    },
+    {
+      "idx": 289,
+      "id": "2060/B",
+      "rating": 1000,
+      "title": "Farmer John's Card Game"
+    },
+    {
+      "idx": 290,
+      "id": "2060/C",
+      "rating": 900,
+      "title": "Game of Mathletes"
+    },
+    {
+      "idx": 291,
+      "id": "2060/D",
+      "rating": 1100,
+      "title": "Subtract Min Sort"
+    },
+    {
+      "idx": 292,
+      "id": "2060/E",
+      "rating": 1500,
+      "title": "Graph Composition"
+    },
+    {
+      "idx": 293,
+      "id": "2060/F",
+      "rating": 2200,
+      "title": "Multiplicative Arrays"
+    },
+    {
+      "idx": 294,
+      "id": "2060/G",
+      "rating": 2400,
+      "title": "Bugged Sort"
+    },
+    {
+      "idx": 295,
+      "id": "2051/A",
+      "rating": 800,
+      "title": "Preparing for the Olympiad"
+    },
+    {
+      "idx": 296,
+      "id": "2051/B",
+      "rating": 800,
+      "title": "Journey"
+    },
+    {
+      "idx": 297,
+      "id": "2051/C",
+      "rating": 1000,
+      "title": "Preparing for the Exam"
+    },
+    {
+      "idx": 298,
+      "id": "2051/D",
+      "rating": 1200,
+      "title": "Counting Pairs"
+    },
+    {
+      "idx": 299,
+      "id": "2051/E",
+      "rating": 1600,
+      "title": "Best Price"
+    },
+    {
+      "idx": 300,
+      "id": "2051/F",
+      "rating": 2000,
+      "title": "Joker"
+    },
+    {
+      "idx": 301,
+      "id": "2051/G",
+      "rating": 2100,
+      "title": "Snakes"
+    },
+    {
+      "idx": 302,
+      "id": "2033/A",
+      "rating": 800,
+      "title": "Sakurako and Kosuke"
+    },
+    {
+      "idx": 303,
+      "id": "2033/B",
+      "rating": 900,
+      "title": "Sakurako and Water"
+    },
+    {
+      "idx": 304,
+      "id": "2033/C",
+      "rating": 1400,
+      "title": "Sakurako's Field Trip"
+    },
+    {
+      "idx": 305,
+      "id": "2033/D",
+      "rating": 1300,
+      "title": "Kousuke's Assignment"
+    },
+    {
+      "idx": 306,
+      "id": "2033/E",
+      "rating": 1400,
+      "title": "Sakurako, Kosuke, and the Permutation"
+    },
+    {
+      "idx": 307,
+      "id": "2033/F",
+      "rating": 1800,
+      "title": "Kosuke's Sloth"
+    },
+    {
+      "idx": 308,
+      "id": "2033/G",
+      "rating": 2200,
+      "title": "Sakurako and Chefir"
+    },
+    {
+      "idx": 309,
+      "id": "2049/B",
+      "rating": 1300,
+      "title": "pspspsps"
+    },
+    {
+      "idx": 310,
+      "id": "2049/C",
+      "rating": 1500,
+      "title": "MEX Cycle"
+    },
+    {
+      "idx": 311,
+      "id": "2049/D",
+      "rating": 1900,
+      "title": "Shift + Esc"
+    },
+    {
+      "idx": 312,
+      "id": "2049/F",
+      "rating": 2700,
+      "title": "MEX OR Mania"
+    },
+    {
+      "idx": 313,
+      "id": "2002/A",
+      "rating": 800,
+      "title": "Distanced Coloring"
+    },
+    {
+      "idx": 314,
+      "id": "2002/B",
+      "rating": 1000,
+      "title": "Removals Game"
+    },
+    {
+      "idx": 315,
+      "id": "2002/D1",
+      "rating": 1900,
+      "title": "DFS Checker (Easy Version)"
+    },
+    {
+      "idx": 316,
+      "id": "2002/D2",
+      "rating": 2300,
+      "title": "DFS Checker (Hard Version)"
+    },
+    {
+      "idx": 317,
+      "id": "2002/E",
+      "rating": 2300,
+      "title": "Cosmic Rays"
+    },
+    {
+      "idx": 318,
+      "id": "2002/F1",
+      "rating": 2600,
+      "title": "Court Blue (Easy Version)"
+    },
+    {
+      "idx": 319,
+      "id": "2002/F2",
+      "rating": 2800,
+      "title": "Court Blue (Hard Version)"
+    },
+    {
+      "idx": 320,
+      "id": "2002/G",
+      "rating": 3400,
+      "title": "Lattice Optimizing"
+    },
+    {
+      "idx": 321,
+      "id": "2002/H",
+      "rating": 3500,
+      "title": "Counting 101"
+    },
+    {
+      "idx": 322,
+      "id": "2055/A",
+      "rating": 800,
+      "title": "Two Frogs"
+    },
+    {
+      "idx": 323,
+      "id": "2055/B",
+      "rating": 1000,
+      "title": "Crafting"
+    },
+    {
+      "idx": 324,
+      "id": "2055/C",
+      "rating": 1400,
+      "title": "The Trail"
+    },
+    {
+      "idx": 325,
+      "id": "2055/D",
+      "rating": 2000,
+      "title": "Scarecrow"
+    },
+    {
+      "idx": 326,
+      "id": "2055/E",
+      "rating": 2800,
+      "title": "Haystacks"
+    },
+    {
+      "idx": 327,
+      "id": "2055/F",
+      "rating": 3200,
+      "title": "Cosmic Divide"
+    },
+    {
+      "idx": 328,
+      "id": "2006/A",
+      "rating": 1700,
+      "title": "Iris and Game on the Tree"
+    },
+    {
+      "idx": 329,
+      "id": "2006/B",
+      "rating": 1800,
+      "title": "Iris and the Tree"
+    },
+    {
+      "idx": 330,
+      "id": "2006/C",
+      "rating": 2300,
+      "title": "Eri and Expanded Sets"
+    },
+    {
+      "idx": 331,
+      "id": "2006/D",
+      "rating": 2600,
+      "title": "Iris and Adjacent Products"
+    },
+    {
+      "idx": 332,
+      "id": "2006/E",
+      "rating": 3100,
+      "title": "Iris's Full Binary Tree"
+    },
+    {
+      "idx": 333,
+      "id": "2006/F",
+      "rating": 3500,
+      "title": "Dora's Paint"
+    },
+    {
+      "idx": 334,
+      "id": "2037/A",
+      "rating": 800,
+      "title": "Twice"
+    },
+    {
+      "idx": 335,
+      "id": "2037/B",
+      "rating": 800,
+      "title": "Intercepted Inputs"
+    },
+    {
+      "idx": 336,
+      "id": "2037/C",
+      "rating": 1000,
+      "title": "Superultra's Favorite Permutation"
+    },
+    {
+      "idx": 337,
+      "id": "2037/D",
+      "rating": 1300,
+      "title": "Sharky Surfing"
+    },
+    {
+      "idx": 338,
+      "id": "2037/F",
+      "rating": 2100,
+      "title": "Ardent Flames"
+    },
+    {
+      "idx": 339,
+      "id": "2037/G",
+      "rating": 2000,
+      "title": "Natlan Exploring"
+    },
+    {
+      "idx": 340,
+      "id": "2061/A",
+      "rating": 800,
+      "title": "Kevin and Arithmetic"
+    },
+    {
+      "idx": 341,
+      "id": "2061/B",
+      "rating": 1100,
+      "title": "Kevin and Geometry"
+    },
+    {
+      "idx": 342,
+      "id": "2061/C",
+      "rating": 1600,
+      "title": "Kevin and Puzzle"
+    },
+    {
+      "idx": 343,
+      "id": "2061/D",
+      "rating": 1600,
+      "title": "Kevin and Numbers"
+    },
+    {
+      "idx": 344,
+      "id": "2061/E",
+      "rating": 2000,
+      "title": "Kevin and And"
+    },
+    {
+      "idx": 345,
+      "id": "2061/F1",
+      "rating": 2100,
+      "title": "Kevin and Binary String (Easy Version)"
+    },
+    {
+      "idx": 346,
+      "id": "2061/F2",
+      "rating": 3500,
+      "title": "Kevin and Binary String (Hard Version)"
+    },
+    {
+      "idx": 347,
+      "id": "2061/H1",
+      "rating": 3500,
+      "title": "Kevin and Stones (Easy Version)"
+    },
+    {
+      "idx": 348,
+      "id": "2061/I",
+      "rating": 3500,
+      "title": "Kevin and Nivek"
+    },
+    {
+      "idx": 349,
+      "id": "2050/A",
+      "rating": 800,
+      "title": "Line Breaks"
+    },
+    {
+      "idx": 350,
+      "id": "2050/B",
+      "rating": 1100,
+      "title": "Transfusion"
+    },
+    {
+      "idx": 351,
+      "id": "2050/C",
+      "rating": 1200,
+      "title": "Uninteresting Number"
+    },
+    {
+      "idx": 352,
+      "id": "2050/D",
+      "rating": 1300,
+      "title": "Digital string maximization"
+    },
+    {
+      "idx": 353,
+      "id": "2050/E",
+      "rating": 1500,
+      "title": "Three Strings"
+    },
+    {
+      "idx": 354,
+      "id": "2050/F",
+      "rating": 1700,
+      "title": "Maximum modulo equality"
+    },
+    {
+      "idx": 355,
+      "id": "2050/G",
+      "rating": 1900,
+      "title": "Tree Destruction"
+    },
+    {
+      "idx": 356,
+      "id": "2032/A",
+      "rating": 800,
+      "title": "Circuit"
+    },
+    {
+      "idx": 357,
+      "id": "2032/B",
+      "rating": 1100,
+      "title": "Medians"
+    },
+    {
+      "idx": 358,
+      "id": "2032/C",
+      "rating": 1400,
+      "title": "Trinity"
+    },
+    {
+      "idx": 359,
+      "id": "2032/E",
+      "rating": 2400,
+      "title": "Balanced"
+    },
+    {
+      "idx": 360,
+      "id": "2032/F",
+      "rating": 2700,
+      "title": "Peanuts"
+    },
+    {
+      "idx": 361,
+      "id": "2003/A",
+      "rating": 800,
+      "title": "Turtle and Good Strings"
+    },
+    {
+      "idx": 362,
+      "id": "2003/B",
+      "rating": 800,
+      "title": "Turtle and Piggy Are Playing a Game 2"
+    },
+    {
+      "idx": 363,
+      "id": "2003/D1",
+      "rating": 1500,
+      "title": "Turtle and a MEX Problem (Easy Version)"
+    },
+    {
+      "idx": 364,
+      "id": "2003/D2",
+      "rating": 2100,
+      "title": "Turtle and a MEX Problem (Hard Version)"
+    },
+    {
+      "idx": 365,
+      "id": "2003/E1",
+      "rating": 2600,
+      "title": "Turtle and Inversions (Easy Version)"
+    },
+    {
+      "idx": 366,
+      "id": "2003/E2",
+      "rating": 2700,
+      "title": "Turtle and Inversions (Hard Version)"
+    },
+    {
+      "idx": 367,
+      "id": "2003/F",
+      "rating": 2800,
+      "title": "Turtle and Three Sequences"
+    },
+    {
+      "idx": 368,
+      "id": "2048/A",
+      "rating": 800,
+      "title": "Kevin and Combination Lock"
+    },
+    {
+      "idx": 369,
+      "id": "2048/B",
+      "rating": 900,
+      "title": "Kevin and Permutation"
+    },
+    {
+      "idx": 370,
+      "id": "2048/C",
+      "rating": 1200,
+      "title": "Kevin and Binary Strings"
+    },
+    {
+      "idx": 371,
+      "id": "2048/D",
+      "rating": 1600,
+      "title": "Kevin and Competition Memories"
+    },
+    {
+      "idx": 372,
+      "id": "2048/E",
+      "rating": 2000,
+      "title": "Kevin and Bipartite Graph"
+    },
+    {
+      "idx": 373,
+      "id": "2048/F",
+      "rating": 2500,
+      "title": "Kevin and Math Class"
+    },
+    {
+      "idx": 374,
+      "id": "2048/G",
+      "rating": 2800,
+      "title": "Kevin and Matrices"
+    },
+    {
+      "idx": 375,
+      "id": "2048/H",
+      "rating": 3100,
+      "title": "Kevin and Strange Operation"
+    },
+    {
+      "idx": 376,
+      "id": "2048/I1",
+      "rating": 3500,
+      "title": "Kevin and Puzzle (Easy Version)"
+    },
+    {
+      "idx": 377,
+      "id": "2048/I2",
+      "rating": 3500,
+      "title": "Kevin and Puzzle (Hard Version)"
+    },
+    {
+      "idx": 378,
+      "id": "2065/A",
+      "rating": 800,
+      "title": "Skibidus and Amog'u"
+    },
+    {
+      "idx": 379,
+      "id": "2065/B",
+      "rating": 800,
+      "title": "Skibidus and Ohio"
+    },
+    {
+      "idx": 380,
+      "id": "2065/C1",
+      "rating": 1100,
+      "title": "Skibidus and Fanum Tax (easy version)"
+    },
+    {
+      "idx": 381,
+      "id": "2065/C2",
+      "rating": 1300,
+      "title": "Skibidus and Fanum Tax (hard version)"
+    },
+    {
+      "idx": 382,
+      "id": "2065/D",
+      "rating": 1200,
+      "title": "Skibidus and Sigma"
+    },
+    {
+      "idx": 383,
+      "id": "2065/E",
+      "rating": 1600,
+      "title": "Skibidus and Rizz"
+    },
+    {
+      "idx": 384,
+      "id": "2065/H",
+      "rating": 2200,
+      "title": "Bro Thinks He's Him"
+    },
+    {
+      "idx": 385,
+      "id": "2007/A",
+      "rating": 800,
+      "title": "Dora's Set"
+    },
+    {
+      "idx": 386,
+      "id": "2007/B",
+      "rating": 900,
+      "title": "Index and Maximum Value"
+    },
+    {
+      "idx": 387,
+      "id": "2007/C",
+      "rating": 1500,
+      "title": "Dora and C++"
+    },
+    {
+      "idx": 388,
+      "id": "2036/A",
+      "rating": 800,
+      "title": "Quintomania"
+    },
+    {
+      "idx": 389,
+      "id": "2036/B",
+      "rating": 800,
+      "title": "Startup"
+    },
+    {
+      "idx": 390,
+      "id": "2036/C",
+      "rating": 1100,
+      "title": "Anya and 1100"
+    },
+    {
+      "idx": 391,
+      "id": "2036/D",
+      "rating": 1300,
+      "title": "I Love 1543"
+    },
+    {
+      "idx": 392,
+      "id": "2036/E",
+      "rating": 1600,
+      "title": "Reverse the Rivers"
+    },
+    {
+      "idx": 393,
+      "id": "2036/F",
+      "rating": 1900,
+      "title": "XORificator 3000"
+    },
+    {
+      "idx": 394,
+      "id": "2040/A",
+      "rating": 800,
+      "title": "Game of Division"
+    },
+    {
+      "idx": 395,
+      "id": "2040/B",
+      "rating": 1000,
+      "title": "Paint a Strip"
+    },
+    {
+      "idx": 396,
+      "id": "2040/C",
+      "rating": 1600,
+      "title": "Ordered Permutations"
+    },
+    {
+      "idx": 397,
+      "id": "2040/E",
+      "rating": 2100,
+      "title": "Control of Randomness"
+    },
+    {
+      "idx": 398,
+      "id": "2040/F",
+      "rating": 2700,
+      "title": "Number of Cubes"
+    },
+    {
+      "idx": 399,
+      "id": "2022/A",
+      "rating": 800,
+      "title": "Bus to P\u00e9njamo"
+    },
+    {
+      "idx": 400,
+      "id": "2022/B",
+      "rating": 1300,
+      "title": "Kar Salesman"
+    },
+    {
+      "idx": 401,
+      "id": "2022/C",
+      "rating": 1800,
+      "title": "Gerrymandering"
+    },
+    {
+      "idx": 402,
+      "id": "2022/E1",
+      "rating": 2500,
+      "title": "Billetes MX (Easy Version)"
+    },
+    {
+      "idx": 403,
+      "id": "2022/E2",
+      "rating": 2600,
+      "title": "Billetes MX (Hard Version)"
+    },
+    {
+      "idx": 404,
+      "id": "2013/A",
+      "rating": 800,
+      "title": "Zhan's Blender"
+    },
+    {
+      "idx": 405,
+      "id": "2013/B",
+      "rating": 900,
+      "title": "Battle for Survive"
+    },
+    {
+      "idx": 406,
+      "id": "2013/D",
+      "rating": 1900,
+      "title": "Minimize the Difference"
+    },
+    {
+      "idx": 407,
+      "id": "2013/E",
+      "rating": 2200,
+      "title": "Prefix GCD"
+    },
+    {
+      "idx": 408,
+      "id": "2013/F1",
+      "rating": 2700,
+      "title": "Game in Tree (Easy Version)"
+    },
+    {
+      "idx": 409,
+      "id": "2013/F2",
+      "rating": 3500,
+      "title": "Game in Tree (Hard Version)"
+    },
+    {
+      "idx": 410,
+      "id": "2044/A",
+      "rating": 800,
+      "title": "Easy Problem"
+    },
+    {
+      "idx": 411,
+      "id": "2044/B",
+      "rating": 800,
+      "title": "Normal Problem"
+    },
+    {
+      "idx": 412,
+      "id": "2044/E",
+      "rating": 1300,
+      "title": "Insane Problem"
+    },
+    {
+      "idx": 413,
+      "id": "2044/F",
+      "rating": 1900,
+      "title": "Easy Demon Problem"
+    },
+    {
+      "idx": 414,
+      "id": "2044/G1",
+      "rating": 1700,
+      "title": "Medium Demon Problem (easy version)"
+    },
+    {
+      "idx": 415,
+      "id": "2044/G2",
+      "rating": 1900,
+      "title": "Medium Demon Problem (hard version)"
+    },
+    {
+      "idx": 416,
+      "id": "2044/H",
+      "rating": 2100,
+      "title": "Hard Demon Problem"
+    },
+    {
+      "idx": 417,
+      "id": "2026/A",
+      "rating": 900,
+      "title": "Perpendicular Segments"
+    },
+    {
+      "idx": 418,
+      "id": "2026/B",
+      "rating": 1300,
+      "title": "Black Cells"
+    },
+    {
+      "idx": 419,
+      "id": "2026/C",
+      "rating": 1500,
+      "title": "Action Figures"
+    },
+    {
+      "idx": 420,
+      "id": "2026/D",
+      "rating": 1900,
+      "title": "Sums of Segments"
+    },
+    {
+      "idx": 421,
+      "id": "2026/F",
+      "rating": 2700,
+      "title": "Bermart Ice Cream"
+    }
+  ]
+}
