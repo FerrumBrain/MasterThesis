@@ -1,0 +1,70 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "title": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "description": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "output_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "examples": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "note": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "time_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "memory_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "official_tests": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "generated_checker": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input_mode": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

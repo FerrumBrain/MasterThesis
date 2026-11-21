@@ -1,0 +1,193 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "aliases": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "contest_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_type": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_start": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "contest_start_year": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "index": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "time_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "memory_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "title": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "description": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "output_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "interaction_format": {
+      "dtype": "null",
+      "_type": "Value"
+    },
+    "note": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "examples": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "editorial": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "tags": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "official_tests": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "generated_checker": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "generated_tests": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "testset_size": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "input_mode": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "original_source": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "problem_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "rating": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "rating_bucket": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "local_memory_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "submission_id": {
+      "dtype": "null",
+      "_type": "Value"
+    },
+    "programmingLanguage": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "verdict": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "final_passed": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "num_turns": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "turns": {
+      "feature": {
+        "assistant": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "passed": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "total": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "user": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

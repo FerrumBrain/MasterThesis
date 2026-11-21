@@ -1,0 +1,917 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "aliases": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "contest_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_type": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contest_start": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "contest_start_year": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "index": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "time_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "memory_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "title": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "description": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "input_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "output_format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "interaction_format": {
+      "dtype": "null",
+      "_type": "Value"
+    },
+    "note": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "examples": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "editorial": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "tags": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "official_tests": {
+      "feature": {
+        "input": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "output": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "generated_checker": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "generated_tests": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "testset_size": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "input_mode": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "original_source": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "problem_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "rating": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "rating_bucket": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "local_memory_limit": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "submission_id": {
+      "dtype": "null",
+      "_type": "Value"
+    },
+    "programmingLanguage": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "verdict": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "final_passed": {
+      "dtype": "bool",
+      "_type": "Value"
+    },
+    "num_turns": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "turns": {
+      "feature": {
+        "assistant": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "passed": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "total": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "user": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "_type": "List"
+    },
+    "ast_data": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "ast_stats": {
+      "avg_children": {
+        "dtype": "float64",
+        "_type": "Value"
+      },
+      "branch_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "leaf_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "max_depth": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "node_types": {
+        "Add": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "And": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Assert": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Assign": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Attribute": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "AugAssign": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BinOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitAnd": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitOr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitXor": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BoolOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Break": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Call": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ClassDef": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Compare": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Constant": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Continue": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Del": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Delete": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Dict": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "DictComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Div": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Eq": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ExceptHandler": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Expr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FloorDiv": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "For": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FormattedValue": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FunctionDef": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "GeneratorExp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Global": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Gt": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "GtE": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "If": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "IfExp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Import": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ImportFrom": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "In": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Invert": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Is": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "IsNot": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "JoinedStr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "LShift": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Lambda": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "List": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ListComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Load": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Lt": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "LtE": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Mod": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Module": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Mult": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Name": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NamedExpr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Nonlocal": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Not": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NotEq": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NotIn": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Or": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Pass": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Pow": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "RShift": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Raise": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Return": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Set": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "SetComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Slice": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Starred": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Store": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Sub": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Subscript": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Try": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Tuple": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "UAdd": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "USub": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "UnaryOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "While": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "alias": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "arg": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "arguments": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "comprehension": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "keyword": {
+          "dtype": "int64",
+          "_type": "Value"
+        }
+      },
+      "total_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      }
+    },
+    "compressed_ast_data": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "compressed_ast_stats": {
+      "avg_children": {
+        "dtype": "float64",
+        "_type": "Value"
+      },
+      "branch_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "leaf_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "max_depth": {
+        "dtype": "int64",
+        "_type": "Value"
+      },
+      "node_types": {
+        "Add": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "And": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Assert": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Assign": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Attribute": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "AugAssign": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BinOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitAnd": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitOr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BitXor": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "BoolOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Break": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Call": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ClassDef": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Compare": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Constant": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Continue": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Delete": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Dict": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "DictComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Div": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Eq": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Expr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FloorDiv": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "For": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FormattedValue": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "FunctionDef": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "GeneratorExp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Global": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Gt": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "GtE": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "If": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "IfExp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Import": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ImportFrom": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "In": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Invert": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Is": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "IsNot": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "JoinedStr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "LShift": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Lambda": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "List": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "ListComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Lt": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "LtE": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Mod": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Mult": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Name": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NamedExpr": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Nonlocal": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Not": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NotEq": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "NotIn": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Or": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Pass": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Pow": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "RShift": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Raise": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Return": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "SelfAttribute": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Set": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "SetComp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Slice": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Starred": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Sub": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Subscript": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Try": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "Tuple": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "USub": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "UnaryOp": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "While": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "alias": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "arg": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "arguments": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "comprehension": {
+          "dtype": "int64",
+          "_type": "Value"
+        },
+        "keyword": {
+          "dtype": "int64",
+          "_type": "Value"
+        }
+      },
+      "total_nodes": {
+        "dtype": "int64",
+        "_type": "Value"
+      }
+    },
+    "runtime_data": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_status": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_vars_data": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_vars_status": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_data_truncated": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_data_loops": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_data_saturated": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "runtime_data_combined": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

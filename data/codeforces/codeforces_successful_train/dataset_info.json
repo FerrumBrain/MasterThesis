@@ -1,0 +1,264 @@
+{
+  "builder_name": "parquet",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "codeforces-submissions",
+  "dataset_size": 17759883749,
+  "description": "",
+  "download_checksums": {
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00000-of-00036.parquet": {
+      "num_bytes": 141219443,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00001-of-00036.parquet": {
+      "num_bytes": 137681163,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00002-of-00036.parquet": {
+      "num_bytes": 139552334,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00003-of-00036.parquet": {
+      "num_bytes": 143716339,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00004-of-00036.parquet": {
+      "num_bytes": 149996680,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00005-of-00036.parquet": {
+      "num_bytes": 146204952,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00006-of-00036.parquet": {
+      "num_bytes": 146363064,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00007-of-00036.parquet": {
+      "num_bytes": 142335360,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00008-of-00036.parquet": {
+      "num_bytes": 153625623,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00009-of-00036.parquet": {
+      "num_bytes": 145647579,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00010-of-00036.parquet": {
+      "num_bytes": 155606249,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00011-of-00036.parquet": {
+      "num_bytes": 161290345,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00012-of-00036.parquet": {
+      "num_bytes": 150280537,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00013-of-00036.parquet": {
+      "num_bytes": 170699714,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00014-of-00036.parquet": {
+      "num_bytes": 175325414,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00015-of-00036.parquet": {
+      "num_bytes": 179387808,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00016-of-00036.parquet": {
+      "num_bytes": 188266130,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00017-of-00036.parquet": {
+      "num_bytes": 176089075,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00018-of-00036.parquet": {
+      "num_bytes": 182558714,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00019-of-00036.parquet": {
+      "num_bytes": 186304581,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00020-of-00036.parquet": {
+      "num_bytes": 200148115,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00021-of-00036.parquet": {
+      "num_bytes": 178727992,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00022-of-00036.parquet": {
+      "num_bytes": 150601982,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00023-of-00036.parquet": {
+      "num_bytes": 139386582,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00024-of-00036.parquet": {
+      "num_bytes": 141682117,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00025-of-00036.parquet": {
+      "num_bytes": 143535599,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00026-of-00036.parquet": {
+      "num_bytes": 130711596,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00027-of-00036.parquet": {
+      "num_bytes": 147585489,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00028-of-00036.parquet": {
+      "num_bytes": 137545575,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00029-of-00036.parquet": {
+      "num_bytes": 132018645,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00030-of-00036.parquet": {
+      "num_bytes": 127376471,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00031-of-00036.parquet": {
+      "num_bytes": 135584076,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00032-of-00036.parquet": {
+      "num_bytes": 162507453,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00033-of-00036.parquet": {
+      "num_bytes": 140412577,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00034-of-00036.parquet": {
+      "num_bytes": 146731286,
+      "checksum": null
+    },
+    "hf://datasets/open-r1/codeforces-submissions@07e7bf31f284b0e90e02dfc7ab675d5821e1c068/data/train-00035-of-00036.parquet": {
+      "num_bytes": 167802918,
+      "checksum": null
+    }
+  },
+  "download_size": 5554509577,
+  "features": {
+    "submission_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "contestId": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "problem_index": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "programmingLanguage": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "verdict": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "testset": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "passedTestCount": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "timeConsumedMillis": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "memoryConsumedBytes": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "creationTimeSeconds": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "problem_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "original_source": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 23314393326,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 17759883749,
+      "num_examples": 12591518,
+      "shard_lengths": [
+        395765,
+        399765,
+        386765,
+        373765,
+        356765,
+        369765,
+        361765,
+        364765,
+        329765,
+        340765,
+        317765,
+        329765,
+        331765,
+        303765,
+        304764,
+        283000,
+        277764,
+        293764,
+        276764,
+        280764,
+        274000,
+        250764,
+        267764,
+        298764,
+        439764,
+        448764,
+        397764,
+        447528,
+        402764,
+        440764,
+        463764,
+        420528,
+        376764,
+        407764,
+        380764,
+        193764
+      ],
+      "dataset_name": "codeforces-submissions"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

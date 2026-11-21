@@ -1,0 +1,212 @@
+[
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  },
+  {
+    "system": "You are an expert competitive programmer. You will be given a problem statement, test case constraints and example test inputs and outputs. Please provide a complete implementation in Python 3 that respects memory and time limits.\n\nBefore writing the final solution, first outline its structure as a compact AST (Abstract Syntax Tree) sketch in JSON. Use this AST sketch as a planning step to think through the solution's structure, then write the code.\n\nYour response MUST follow this two-step format:\n1. A JSON block (fenced as ```json ... ```) containing the AST sketch of your solution.\n2. A single Python code block (fenced as ```python ... ```) with the complete solution.\n\nThe AST JSON should describe the top-level structure: imports, function definitions (with argument names), and the main control flow. Keep it concise - it is a thinking aid, not a full AST dump.\n\nYour solution must read input from standard input (input), write output to standard output (print).\nDo not include any debug prints or additional output.\nNo text is allowed after the final code block.",
+    "conversations": [
+      {
+        "from": "user",
+        "value": "Execution time limit: 1.0 s\nMemory limit: 256.0 MB\n\n# Problem\nCompute two sums and print them.\n\n## Input\nNo input needed.\n\n## Output\nPrint two integers on separate lines: 2+2 and 3+3."
+      },
+      {
+        "from": "assistant",
+        "value": "```json\n{\"node_type\": \"Module\", \"fields\": {\"body\": [{\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 4}}]}}}}, {\"node_type\": \"Expr\", \"fields\": {\"value\": {\"node_type\": \"Call\", \"fields\": {\"func\": {\"node_type\": \"Name\", \"fields\": {\"id\": \"print\"}}, \"args\": [{\"node_type\": \"Constant\", \"fields\": {\"value\": 6}}]}}}}]}}\n```"
+      },
+      {
+        "from": "user",
+        "value": "Now write the complete Python 3 solution based on the AST sketch above. Read from stdin (input()), write to stdout (print()). No debug prints. Output only a ```python block."
+      },
+      {
+        "from": "assistant",
+        "value": "```python\nprint(4)\nprint(6)\n```"
+      }
+    ]
+  }
+]
