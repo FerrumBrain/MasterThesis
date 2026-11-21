@@ -1,28 +1,40 @@
 import os
 import json
+
+from datasets import load_from_disk
 from tqdm import tqdm
 import datasets
 
-from src.utils import load_prompt, format_problem_statement, save_dataset, load_dataset
+from src.utils import load_prompt, save_dataset, load_dataset, format_problem_statement
 
 # Constants
+# For RUNTIME_TRUNCATED / RUNTIME_LOOPS / RUNTIME_SATURATED / RUNTIME_COMBINED
+# use the +compressed dataset which has the extra columns produced by
+# src/data_processing/compress_runtime_data.py:
+#   "self_repair_merged_successful_train+ast+cast+runtime+compressed"
+#   "self_repair_successful_test+ast+cast+runtime+compressed"
 NAMES = [
-    "3_nochecker_tested__limit_symbols_train_rating_based+ast+cast",
-    "3_nochecker_tested__limit_symbols_val_rating_based+ast+cast",
+    "codeforces_successful_train",
+    "codeforces_successful_val",
 ]
 
+# Available reasoning types:
+#   NONE, NL, AST, CAST,
+#   RUNTIME, RUNTIME_VARS,
+#   RUNTIME_TRUNCATED, RUNTIME_LOOPS,
+#   RUNTIME_SATURATED, RUNTIME_COMBINED
 REASONING_TYPE = "NONE"
 ADD_NO_THINK = True
 
-PROMPT_PATH = f"prompts/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
+PROMPT_PATH = f"prompts/codeforces/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
 
-DATASET_DIR = f"data/codeforces/processed/"
+DATASET_DIR = "data/codeforces/processed/"
 OUTPUT_DIR = "data/codeforces/sharegpt/"
 
 def convert(name):
     dataset_path = os.path.join(DATASET_DIR, name)
     print(f"Loading dataset from {dataset_path}")
-    ds = load_dataset(dataset_path, 'hf')
+    ds = load_from_disk(dataset_path)
 
     # If problem metadata is missing (e.g., 'title'), enrich samples from the problems dataset
     problems_index_by_pid = None
@@ -59,12 +71,12 @@ def convert(name):
     prompt_config = load_prompt(PROMPT_PATH)
     system_prompt = prompt_config['system_prompt'].strip()
     user_prompt_template = prompt_config['user_prompt']
-    problem_statement_template = prompt_config['problem_statement']
-    assistant_template = prompt_config['assistant_answer_template']
+    # problem_statement is optional: some prompts (e.g. NL) embed the problem
+    # fields directly in user_prompt rather than via a {problem_statement} slot.
+    problem_statement_template = prompt_config.get('problem_statement')
 
     sharegpt_data = []
 
-    i = 0
     for sample in tqdm(ds, desc="Converting to ShareGPT"):
         # Enrich with problem metadata if needed
         enriched_sample = sample
@@ -81,40 +93,66 @@ def convert(name):
             if meta is not None:
                 enriched_sample = {**meta, **sample}
 
-        problem_statement = format_problem_statement(enriched_sample, problem_statement_template)
-
-        user_prompt = user_prompt_template.format(
-            problem_statement=problem_statement
-        ).strip()
+        if problem_statement_template is not None:
+            # Standard layout: separate problem_statement template + {problem_statement} slot
+            problem_statement = format_problem_statement(enriched_sample, problem_statement_template)
+            user_prompt = user_prompt_template.format(
+                problem_statement=problem_statement
+            ).strip()
+        else:
+            # Flat layout: problem fields are embedded directly in user_prompt
+            user_prompt = format_problem_statement(enriched_sample, user_prompt_template).strip()
 
         if ADD_NO_THINK:
-            user_prompt += "/no_think"
+            user_prompt += " /no_think"
 
         solution_code = sample.get('source', '')
 
+        # Default assistant template if not provided
+        assistant_template = prompt_config.get('assistant_answer_template', "```python\n{solution}\n```")
+
         if REASONING_TYPE == "AST":
             assistant_answer = assistant_template.format(
-                ast=sample['ast_data'],
-                solution=solution_code
+                ast=sample.get('ast_data', '{}'),
+                solution=solution_code,
             )
         elif REASONING_TYPE == "CAST":
             assistant_answer = assistant_template.format(
-                cast=sample['compressed_ast_data'],
-                solution=solution_code
+                cast=sample.get('compressed_ast_data', '{}'),
+                solution=solution_code,
             )
         elif REASONING_TYPE == "RUNTIME":
             assistant_answer = assistant_template.format(
-                runtime=sample['runtime_data'],
-                solution=solution_code
+                runtime=sample.get('runtime_data', ''),
+                solution=solution_code,
             )
         elif REASONING_TYPE == "RUNTIME_VARS":
             assistant_answer = assistant_template.format(
-                runtime=sample['runtime_vars_data'],
+                runtime=sample.get('runtime_vars_data', ''),
                 solution=solution_code,
             )
-        elif REASONING_TYPE == "NL":
-            assistant_answer = assistant_template.format(solution=solution_code)
-        elif REASONING_TYPE == "NONE":
+        # Compressed runtime variants — sourced from the +compressed dataset
+        elif REASONING_TYPE == "RUNTIME_TRUNCATED":
+            assistant_answer = assistant_template.format(
+                runtime=sample.get('runtime_data_truncated', ''),
+                solution=solution_code,
+            )
+        elif REASONING_TYPE == "RUNTIME_LOOPS":
+            assistant_answer = assistant_template.format(
+                runtime=sample.get('runtime_data_loops', ''),
+                solution=solution_code,
+            )
+        elif REASONING_TYPE == "RUNTIME_SATURATED":
+            assistant_answer = assistant_template.format(
+                runtime=sample.get('runtime_data_saturated', ''),
+                solution=solution_code,
+            )
+        elif REASONING_TYPE == "RUNTIME_COMBINED":
+            assistant_answer = assistant_template.format(
+                runtime=sample.get('runtime_data_combined', ''),
+                solution=solution_code,
+            )
+        elif REASONING_TYPE in ("NL", "NONE"):
             assistant_answer = assistant_template.format(solution=solution_code)
         else:
             raise ValueError(f"Invalid REASONING_TYPE: {REASONING_TYPE}")
@@ -132,11 +170,10 @@ def convert(name):
                 }
             ]
         })
-        i += 1
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_path = os.path.join(OUTPUT_DIR,
-                               f"{name}_sharegpt_{REASONING_TYPE.lower()}_{'no' if ADD_NO_THINK else ''}think.json")
+                               f"{name}_sharegpt_v3_{REASONING_TYPE.lower()}_{'no' if ADD_NO_THINK else ''}think.json")
 
     print(f"Saving to {output_path}")
     save_dataset(output_path, sharegpt_data, 'sharegpt')
