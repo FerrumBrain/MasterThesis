@@ -1,0 +1,9 @@
+{
+  "model": "l-n-nonsyn-ep2",
+  "num_samples": 422,
+  "total_passed_tests": 36,
+  "total_tests": 349,
+  "problems_fully_solved": 10,
+  "pass_rate": 0.10315186246418338,
+  "solve_rate": 0.023696682464454975
+}

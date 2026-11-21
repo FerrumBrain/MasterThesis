@@ -1,0 +1,9 @@
+{
+  "model": "l-clsf_rank_32_a_32_lr_3e-5_ep_7_2s_mh",
+  "num_samples": 422,
+  "total_passed_tests": 29,
+  "total_tests": 424,
+  "problems_fully_solved": 8,
+  "pass_rate": 0.06839622641509434,
+  "solve_rate": 0.018957345971563982
+}

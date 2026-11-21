@@ -1,0 +1,9 @@
+{
+  "model": "qwen-cot-2ep",
+  "num_samples": 422,
+  "total_passed_tests": 61,
+  "total_tests": 417,
+  "problems_fully_solved": 22,
+  "pass_rate": 0.14628297362110312,
+  "solve_rate": 0.052132701421800945
+}

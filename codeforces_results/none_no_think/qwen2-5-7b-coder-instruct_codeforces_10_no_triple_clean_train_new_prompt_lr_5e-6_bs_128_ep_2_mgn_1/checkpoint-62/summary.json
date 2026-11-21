@@ -1,0 +1,9 @@
+{
+  "model": "qwen-clean-2ep",
+  "num_samples": 422,
+  "total_passed_tests": 57,
+  "total_tests": 423,
+  "problems_fully_solved": 19,
+  "pass_rate": 0.1347517730496454,
+  "solve_rate": 0.045023696682464455
+}

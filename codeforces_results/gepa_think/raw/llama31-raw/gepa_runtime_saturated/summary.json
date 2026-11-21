@@ -1,0 +1,9 @@
+{
+  "model": "gepa-eval-runtime_saturated",
+  "num_samples": 422,
+  "total_passed_tests": 65,
+  "total_tests": 461,
+  "problems_fully_solved": 17,
+  "pass_rate": 0.14099783080260303,
+  "solve_rate": 0.04028436018957346
+}

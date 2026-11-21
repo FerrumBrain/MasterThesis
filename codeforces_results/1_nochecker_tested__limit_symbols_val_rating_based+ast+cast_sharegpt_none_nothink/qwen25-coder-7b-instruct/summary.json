@@ -1,0 +1,9 @@
+{
+  "model": "qwen25-coder-7b-instruct",
+  "num_samples": 883,
+  "total_passed_tests": 7491,
+  "total_tests": 20651,
+  "problems_fully_solved": 105,
+  "pass_rate": 0.3627427243232773,
+  "solve_rate": 0.11891279728199321
+}

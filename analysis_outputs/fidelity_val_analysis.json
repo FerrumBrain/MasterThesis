@@ -1,0 +1,116 @@
+{
+  "CAST_two_step_ep5": {
+    "label": "CAST two-step ep=5 (checkpoint-1135)",
+    "type": "cast",
+    "categories": {
+      "exact_match": {
+        "total": 322,
+        "val": 222,
+        "solved": 14,
+        "val_solved": 13
+      },
+      "invalid_json": {
+        "total": 26,
+        "val": 18,
+        "solved": 0,
+        "val_solved": 0
+      },
+      "mismatch": {
+        "total": 50,
+        "val": 30,
+        "solved": 1,
+        "val_solved": 1
+      },
+      "no_code_block": {
+        "total": 23,
+        "val": 10,
+        "solved": 0,
+        "val_solved": 0
+      },
+      "unparseable_code": {
+        "total": 1,
+        "val": 1,
+        "solved": 0,
+        "val_solved": 0
+      }
+    }
+  },
+  "CFG_struct_full_two_step_ep2": {
+    "label": "CFG_STRUCT_FULL two-step ep=2 (checkpoint-226)",
+    "type": "cfg",
+    "categories": {
+      "mismatch": {
+        "total": 324,
+        "val": 212,
+        "solved": 9,
+        "val_solved": 9
+      },
+      "cfg_truncated": {
+        "total": 23,
+        "val": 13,
+        "solved": 0,
+        "val_solved": 0
+      },
+      "code_truncated": {
+        "total": 13,
+        "val": 7,
+        "solved": 0,
+        "val_solved": 0
+      },
+      "exact_match": {
+        "total": 51,
+        "val": 44,
+        "solved": 7,
+        "val_solved": 7
+      },
+      "json_parse_error": {
+        "total": 9,
+        "val": 4,
+        "solved": 0,
+        "val_solved": 0
+      },
+      "provider_failed": {
+        "total": 2,
+        "val": 1,
+        "solved": 0,
+        "val_solved": 0
+      }
+    }
+  },
+  "RUNTIME_TRUNC_ep7": {
+    "label": "RUNTIME_TRUNC single-step ep=7 (checkpoint-1519)",
+    "type": "runtime",
+    "categories": {
+      "has_code_block": {
+        "total": 391,
+        "val": 269,
+        "solved": 19,
+        "val_solved": 18
+      },
+      "no_code_block": {
+        "total": 31,
+        "val": 12,
+        "solved": 0,
+        "val_solved": 0
+      }
+    }
+  },
+  "RUNTIME_SAT_two_step_ep5": {
+    "label": "RUNTIME_SAT two-step ep=5 (checkpoint-1085)",
+    "type": "runtime",
+    "categories": {
+      "has_code_block": {
+        "total": 376,
+        "val": 256,
+        "solved": 21,
+        "val_solved": 21
+      },
+      "no_code_block": {
+        "total": 46,
+        "val": 25,
+        "solved": 0,
+        "val_solved": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "model": "l-ast_rank_16_a_32_lr_1e-5_ep_5_2s_mh",
+  "num_samples": 200,
+  "total_passed_tests": 129,
+  "total_tests": 284,
+  "problems_fully_solved": 9,
+  "pass_rate": 0.45422535211267606,
+  "solve_rate": 0.045
+}

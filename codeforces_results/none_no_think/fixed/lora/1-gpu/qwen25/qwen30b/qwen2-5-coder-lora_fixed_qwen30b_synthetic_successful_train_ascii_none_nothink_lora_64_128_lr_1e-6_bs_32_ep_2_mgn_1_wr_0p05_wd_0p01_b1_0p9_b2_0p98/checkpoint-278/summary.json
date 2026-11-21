@@ -1,0 +1,9 @@
+{
+  "model": "qwen25_qwen30b_rank_64_a_128_lr_1e-6_ep_2",
+  "num_samples": 422,
+  "total_passed_tests": 95,
+  "total_tests": 471,
+  "problems_fully_solved": 31,
+  "pass_rate": 0.20169851380042464,
+  "solve_rate": 0.07345971563981042
+}

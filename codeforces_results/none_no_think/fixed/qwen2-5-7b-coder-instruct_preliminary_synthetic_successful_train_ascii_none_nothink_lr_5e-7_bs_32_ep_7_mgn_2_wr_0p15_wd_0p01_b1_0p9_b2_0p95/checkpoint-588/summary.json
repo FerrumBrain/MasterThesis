@@ -1,0 +1,9 @@
+{
+  "model": "qwen-synth-7ep-5e-7-wr-015",
+  "num_samples": 422,
+  "total_passed_tests": 75,
+  "total_tests": 438,
+  "problems_fully_solved": 25,
+  "pass_rate": 0.17123287671232876,
+  "solve_rate": 0.05924170616113744
+}

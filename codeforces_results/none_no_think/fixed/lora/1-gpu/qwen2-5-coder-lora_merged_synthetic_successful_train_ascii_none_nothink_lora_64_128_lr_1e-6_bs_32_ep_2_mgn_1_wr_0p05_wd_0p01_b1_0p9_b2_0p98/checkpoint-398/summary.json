@@ -1,0 +1,9 @@
+{
+  "model": "llama-lr-1e-6-rank-64-a-128-2ep",
+  "num_samples": 422,
+  "total_passed_tests": 81,
+  "total_tests": 457,
+  "problems_fully_solved": 23,
+  "pass_rate": 0.1772428884026258,
+  "solve_rate": 0.054502369668246446
+}

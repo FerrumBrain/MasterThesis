@@ -1,0 +1,9 @@
+{
+  "model": "qwen-shortest-new-prompt-128",
+  "num_samples": 422,
+  "total_passed_tests": 56,
+  "total_tests": 409,
+  "problems_fully_solved": 20,
+  "pass_rate": 0.13691931540342298,
+  "solve_rate": 0.04739336492890995
+}

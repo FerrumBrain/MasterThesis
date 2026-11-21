@@ -1,0 +1,9 @@
+{
+  "model": "l-cfg_rank_32_a_32_lr_3e-5_ep_5",
+  "num_samples": 422,
+  "total_passed_tests": 47,
+  "total_tests": 444,
+  "problems_fully_solved": 14,
+  "pass_rate": 0.10585585585585586,
+  "solve_rate": 0.03317535545023697
+}

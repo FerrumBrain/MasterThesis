@@ -1,0 +1,2402 @@
+{
+    "sample_0": [
+        "f([1, 1, 1, 1, 3, 3])"
+    ],
+    "sample_1": [
+        "f({1: None, 2: None})"
+    ],
+    "sample_2": [
+        ""
+    ],
+    "sample_3": [
+        "f(assert f('bcksrut', 'q') == 'bcksrutq')"
+    ],
+    "sample_4": [
+        "f([' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '])"
+    ],
+    "sample_5": [
+        "f('00000000000000000000')"
+    ],
+    "sample_6": [
+        ""
+    ],
+    "sample_7": [
+        "f(assert f([1]) == [])"
+    ],
+    "sample_8": [
+        "f(python\n'upper')"
+    ],
+    "sample_9": [
+        "f(python\n\"a\")"
+    ],
+    "sample_10": [
+        "f(' ')"
+    ],
+    "sample_11": [
+        "f({'foo': 'bar'})"
+    ],
+    "sample_12": [
+        ""
+    ],
+    "sample_13": [
+        "f(['a', 'b'])"
+    ],
+    "sample_14": [
+        ""
+    ],
+    "sample_15": [
+        "f('zn kgd jw lnt')"
+    ],
+    "sample_16": [
+        "f('zejrohajzejrohaj')"
+    ],
+    "sample_17": [
+        "f(\"abcdefghij,\")"
+    ],
+    "sample_18": [
+        "f(f([0, 1, 2, 3, 5], 4))"
+    ],
+    "sample_19": [
+        ""
+    ],
+    "sample_20": [
+        "f('was,')"
+    ],
+    "sample_21": [
+        ""
+    ],
+    "sample_22": [
+        "f(0)"
+    ],
+    "sample_23": [
+        "f('new-medium-performing-application - XQuery 2.')"
+    ],
+    "sample_24": [
+        ""
+    ],
+    "sample_25": [
+        "f({'l': 1, 't': 2, 'x': 3})"
+    ],
+    "sample_26": [
+        "f('.')"
+    ],
+    "sample_27": [
+        "f(def f(w):\n    ls = list(w)\n    omw = ''\n    while len(ls) > 0:\n        omw += ls.pop(0)\n        if len(ls) * 2 > len(w):\n            return w[len(ls):] == omw\n    return False\nassert f('abcde') == False)"
+    ],
+    "sample_28": [
+        "f(def f(mylist):\n    revl = mylist[:]\n    revl.reverse()\n    mylist.sort(reverse=True)\n    return mylist == revl\n\nassert f([3, 2, 1]) == True)"
+    ],
+    "sample_29": [
+        "f('123314')"
+    ],
+    "sample_30": [
+        ""
+    ],
+    "sample_31": [
+        "f(\"ABAB\")"
+    ],
+    "sample_32": [
+        ""
+    ],
+    "sample_33": [
+        "f([5, 2, 7, 5, 2, 7])"
+    ],
+    "sample_34": [
+        "f([5, 21, 2, 7, 7, 6, 8, 4, 2])"
+    ],
+    "sample_35": [
+        "f('xyz')"
+    ],
+    "sample_36": [
+        "f('ha')"
+    ],
+    "sample_37": [
+        "f(python\n'123')"
+    ],
+    "sample_38": [
+        "f('1Oe-Err Bzz-Bmm')"
+    ],
+    "sample_39": [
+        "f(python\n['a'])"
+    ],
+    "sample_40": [
+        "f('the cow goes moo')"
+    ],
+    "sample_41": [
+        "f(python\n[58, 92, 21])"
+    ],
+    "sample_42": [
+        "f(python\n[])"
+    ],
+    "sample_43": [
+        "f(-10)"
+    ],
+    "sample_44": [
+        "f('n')"
+    ],
+    "sample_45": [
+        "f(python\n'aa')"
+    ],
+    "sample_46": [
+        ""
+    ],
+    "sample_47": [
+        ""
+    ],
+    "sample_48": [
+        "f(python [])"
+    ],
+    "sample_49": [
+        "f(python\n'8')"
+    ],
+    "sample_50": [
+        "f([1])"
+    ],
+    "sample_51": [
+        "f(python\n21)"
+    ],
+    "sample_52": [
+        ""
+    ],
+    "sample_53": [
+        "f(?? = 'abcdef')"
+    ],
+    "sample_54": [
+        "f('bac')"
+    ],
+    "sample_55": [
+        "f([89, 43, 17, 14, 8, 4, 0, 0, 0, 0])"
+    ],
+    "sample_56": [
+        "f(\"A\")"
+    ],
+    "sample_57": [
+        "f('A')"
+    ],
+    "sample_58": [
+        ""
+    ],
+    "sample_59": [
+        ""
+    ],
+    "sample_60": [
+        "f('ar')"
+    ],
+    "sample_61": [
+        "f(assert f('nada \u00e1rv\u00edzt\u0171r\u0151') == 'nada')"
+    ],
+    "sample_62": [
+        "f({'ja': 'value', 'nee': 'value', 'coke': 'value', 'zoo': 'value'})"
+    ],
+    "sample_63": [
+        ""
+    ],
+    "sample_64": [
+        "f(python\n7)"
+    ],
+    "sample_65": [
+        "f([1, 2, 7])"
+    ],
+    "sample_66": [
+        "f(def f(text, prefix):\n    prefix_length = len(prefix)\n    if text.startswith(prefix):\n        return text[(prefix_length - 1) // 2:\n                    (prefix_length + 1) // 2 * -1:-1]\n    else:\n        return text\n\nassert f('abc', 'a') == '')"
+    ],
+    "sample_67": [
+        "f(f(6, 8, 8))"
+    ],
+    "sample_68": [
+        ""
+    ],
+    "sample_69": [
+        "f({})"
+    ],
+    "sample_70": [
+        ""
+    ],
+    "sample_71": [
+        ""
+    ],
+    "sample_72": [
+        "f(\"1\")"
+    ],
+    "sample_73": [
+        "f('000000111')"
+    ],
+    "sample_74": [
+        "f(def f(lst, i, n):\n    lst.insert(i, n)\n    return lst\nassert f([]) == [44, 34, 23, 82, 15, 24, 11, 63, 99])"
+    ],
+    "sample_75": [
+        ""
+    ],
+    "sample_76": [
+        ""
+    ],
+    "sample_77": [
+        ""
+    ],
+    "sample_78": [
+        "f('MTY')"
+    ],
+    "sample_79": [
+        ""
+    ],
+    "sample_80": [
+        "f('ab')"
+    ],
+    "sample_81": [
+        "f(0)"
+    ],
+    "sample_82": [
+        "f((1, 1, 0, 0))"
+    ],
+    "sample_83": [
+        ""
+    ],
+    "sample_84": [
+        "f('nwv mef ofm bdr')"
+    ],
+    "sample_85": [
+        "f(python\n2)"
+    ],
+    "sample_86": [
+        ""
+    ],
+    "sample_87": [
+        "f([-2139, -1, 13, 21])"
+    ],
+    "sample_88": [
+        "f('hello')"
+    ],
+    "sample_89": [
+        "f('o')"
+    ],
+    "sample_90": [
+        ""
+    ],
+    "sample_91": [
+        "f(python\nf('123abxy'))"
+    ],
+    "sample_92": [
+        "f('\u20ac')"
+    ],
+    "sample_93": [
+        "f('iq')"
+    ],
+    "sample_94": [
+        "f({'w': 3, 'wi': 10})"
+    ],
+    "sample_95": [
+        "f({'AAA': 'fr'})"
+    ],
+    "sample_96": [
+        "f('hello')"
+    ],
+    "sample_97": [
+        ""
+    ],
+    "sample_98": [
+        "f(python\nf(\"Hello\"))"
+    ],
+    "sample_99": [
+        "f(('aa++bb', '++', 2))"
+    ],
+    "sample_100": [
+        ""
+    ],
+    "sample_101": [
+        "f([4, 1, 0])"
+    ],
+    "sample_102": [
+        "f([])"
+    ],
+    "sample_103": [
+        "f('ABCDEFGHIJ')"
+    ],
+    "sample_104": [
+        "f('a')"
+    ],
+    "sample_105": [
+        "f(python\n'permission is granted')"
+    ],
+    "sample_106": [
+        "f([2, 4, 9, 3, 3])"
+    ],
+    "sample_107": [
+        ""
+    ],
+    "sample_108": [
+        "f(assert f(5) == 0)"
+    ],
+    "sample_109": [
+        ""
+    ],
+    "sample_110": [
+        "f('')"
+    ],
+    "sample_111": [
+        "f({1: 89, 2: 4})"
+    ],
+    "sample_112": [
+        ""
+    ],
+    "sample_113": [
+        "f('98yhnsshashd93275yrgsgbgsshfbsfb')"
+    ],
+    "sample_114": [
+        "f('ab')"
+    ],
+    "sample_115": [
+        "f('STAR5')"
+    ],
+    "sample_116": [
+        "f(1)"
+    ],
+    "sample_117": [
+        "f(def f(numbers):\n    for i in range(len(numbers)):\n        if numbers.count('3') > 1:\n            return i\n    return -1\nassert f([1, 2, 4]) == -1)"
+    ],
+    "sample_118": [
+        ""
+    ],
+    "sample_119": [
+        ""
+    ],
+    "sample_120": [
+        "f({})"
+    ],
+    "sample_121": [
+        "f('1001,1000')"
+    ],
+    "sample_122": [
+        "f(assert f('Nuva?dlfuyjys\\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n\\r\\b\\f\\v\\t \\n') == 'Nuva?dlfuyjys')"
+    ],
+    "sample_123": [
+        "f(4)"
+    ],
+    "sample_124": [
+        ""
+    ],
+    "sample_125": [
+        "f(python\n3)"
+    ],
+    "sample_126": [
+        "f('okofcko')"
+    ],
+    "sample_127": [
+        "f(\"a\\nb\\nc\")"
+    ],
+    "sample_128": [
+        ""
+    ],
+    "sample_129": [
+        "f('abcabcabcabcabc')"
+    ],
+    "sample_130": [
+        ""
+    ],
+    "sample_131": [
+        "f('a ')"
+    ],
+    "sample_132": [
+        ""
+    ],
+    "sample_133": [
+        "f([7, 1, 2])"
+    ],
+    "sample_134": [
+        ""
+    ],
+    "sample_135": [
+        ""
+    ],
+    "sample_136": [
+        "f('  a  \\n  bc \\n \\n  d  \\n  ef ')"
+    ],
+    "sample_137": [
+        "f([])"
+    ],
+    "sample_138": [
+        ""
+    ],
+    "sample_139": [
+        "f([1], [])"
+    ],
+    "sample_140": [
+        "f('ih')"
+    ],
+    "sample_141": [
+        "f([1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3])"
+    ],
+    "sample_142": [
+        "f(python\n'PHDFYK')"
+    ],
+    "sample_143": [
+        "f('hello')"
+    ],
+    "sample_144": [
+        "f([])"
+    ],
+    "sample_145": [
+        "f(python\n10)"
+    ],
+    "sample_146": [
+        "f(python\n5)"
+    ],
+    "sample_147": [
+        "f([1, 1, 1])"
+    ],
+    "sample_148": [
+        "f('forest')"
+    ],
+    "sample_149": [
+        "f((2, 4, 2, 0))"
+    ],
+    "sample_150": [
+        ""
+    ],
+    "sample_151": [
+        ""
+    ],
+    "sample_152": [
+        "f(def f(text):\n    n = 0\n    for char in text:\n        if char.isupper():\n            n += 1\n    return n\n\nassert f('A' * 20) == 20)"
+    ],
+    "sample_153": [
+        "f('abcX')"
+    ],
+    "sample_154": [
+        "f('Hello There')"
+    ],
+    "sample_155": [
+        ""
+    ],
+    "sample_156": [
+        "f('tqzy')"
+    ],
+    "sample_157": [
+        ""
+    ],
+    "sample_158": [
+        "f([6, 4, -2, 0])"
+    ],
+    "sample_159": [
+        "f('GnitR')"
+    ],
+    "sample_160": [
+        ""
+    ],
+    "sample_161": [
+        "f('px')"
+    ],
+    "sample_162": [
+        "f('bishopsift')"
+    ],
+    "sample_163": [
+        "f('w', ')', 9)"
+    ],
+    "sample_164": [
+        "f([0, 1, 3])"
+    ],
+    "sample_165": [
+        "f('Hello')"
+    ],
+    "sample_166": [
+        "f({})"
+    ],
+    "sample_167": [
+        "f('aaaaaaabbbbbbccccccdddddd')"
+    ],
+    "sample_168": [
+        ""
+    ],
+    "sample_169": [
+        ""
+    ],
+    "sample_170": [
+        "f([1, 1])"
+    ],
+    "sample_171": [
+        ""
+    ],
+    "sample_172": [
+        "f(f([-1, -2, -3])  # Removes all elements, returns [])"
+    ],
+    "sample_173": [
+        "f([5, 8, 6, 8, 4])"
+    ],
+    "sample_174": [
+        ""
+    ],
+    "sample_175": [
+        ""
+    ],
+    "sample_176": [
+        "f(def f(text, to_place):\n    after_place = text[:text.find(to_place, 0) + 1]\n    before_place = text[text.find(to_place, 0) + 1:]\n    return after_place + before_place\n\nassert f('some text', 'some') == 'some text')"
+    ],
+    "sample_177": [
+        ""
+    ],
+    "sample_178": [
+        "f([2, 2, 2, 3, 4, 5])"
+    ],
+    "sample_179": [
+        "f(python\n[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2])"
+    ],
+    "sample_180": [
+        "f([-1, -2, -3, -4, -5])"
+    ],
+    "sample_181": [
+        ""
+    ],
+    "sample_182": [
+        "f({'a': 2, 'b': 1})"
+    ],
+    "sample_183": [
+        ""
+    ],
+    "sample_184": [
+        "f([2, 1])"
+    ],
+    "sample_185": [
+        ""
+    ],
+    "sample_186": [
+        ""
+    ],
+    "sample_187": [
+        ""
+    ],
+    "sample_188": [
+        ""
+    ],
+    "sample_189": [
+        "f(python\n'{{{{}}}}')"
+    ],
+    "sample_190": [
+        "f(assert f('jiojickldl') == 'jiojickldl')"
+    ],
+    "sample_191": [
+        "f(python\nf(\"hello\"))"
+    ],
+    "sample_192": [
+        "f('!klcd!ma:ri')"
+    ],
+    "sample_193": [
+        ""
+    ],
+    "sample_194": [
+        "f(python\n[[5, 6, 2, 3], [1, 9, 5, 6]], 0)"
+    ],
+    "sample_195": [
+        "f('acs asp ilfdoirwirmtoibsac asp scn acs')"
+    ],
+    "sample_196": [
+        "f(' Xa')"
+    ],
+    "sample_197": [
+        "f(python\n1234567890)"
+    ],
+    "sample_198": [
+        "f('fbmsct')"
+    ],
+    "sample_199": [
+        ""
+    ],
+    "sample_200": [
+        "f(python\n'esuoh')"
+    ],
+    "sample_201": [
+        "f('425146')"
+    ],
+    "sample_202": [
+        ""
+    ],
+    "sample_203": [
+        "f({'a': 1})"
+    ],
+    "sample_204": [
+        "f(python\nf('mm'))"
+    ],
+    "sample_205": [
+        ""
+    ],
+    "sample_206": [
+        ""
+    ],
+    "sample_207": [
+        "f(({'brown': 2}, {'blue': 5}, {'bright': 4},))"
+    ],
+    "sample_208": [
+        "f('catde d e')"
+    ],
+    "sample_209": [
+        "f('hym')"
+    ],
+    "sample_210": [
+        "f(python\n46)"
+    ],
+    "sample_211": [
+        ""
+    ],
+    "sample_212": [
+        ""
+    ],
+    "sample_213": [
+        ""
+    ],
+    "sample_214": [
+        ""
+    ],
+    "sample_215": [
+        "f(')(')"
+    ],
+    "sample_216": [
+        "f('a1b2')"
+    ],
+    "sample_217": [
+        "f(' ')"
+    ],
+    "sample_218": [
+        ""
+    ],
+    "sample_219": [
+        ""
+    ],
+    "sample_220": [
+        ""
+    ],
+    "sample_221": [
+        ""
+    ],
+    "sample_222": [
+        "f('0aabbaa0b')"
+    ],
+    "sample_223": [
+        "f([1, 2])"
+    ],
+    "sample_224": [
+        "f([])"
+    ],
+    "sample_225": [
+        "f(python\n'A')"
+    ],
+    "sample_226": [
+        "f([1, 3])"
+    ],
+    "sample_227": [
+        ""
+    ],
+    "sample_228": [
+        ""
+    ],
+    "sample_229": [
+        "f({'9': 'm', 'm': 'm', 'A': '1', '0': 'L', 'L': 'k'})"
+    ],
+    "sample_230": [
+        "f('qxzo')"
+    ],
+    "sample_231": [
+        ""
+    ],
+    "sample_232": [
+        ""
+    ],
+    "sample_233": [
+        "f([3, 2, 1])"
+    ],
+    "sample_234": [
+        "f('ab')"
+    ],
+    "sample_235": [
+        ""
+    ],
+    "sample_236": [
+        "f(assert f(('a', 'c', '8', 'q', 'k', '6')) == 'ac8qk6qk6')"
+    ],
+    "sample_237": [
+        ""
+    ],
+    "sample_238": [
+        "f([1, 9, 4])"
+    ],
+    "sample_239": [
+        "f('1coo')"
+    ],
+    "sample_240": [
+        "f(3.12)"
+    ],
+    "sample_241": [
+        ""
+    ],
+    "sample_242": [
+        ""
+    ],
+    "sample_243": [
+        "f(def f(text, char):\n    return char.islower() and text.islower()\nassert f('a', 'a') == True)"
+    ],
+    "sample_244": [
+        ""
+    ],
+    "sample_245": [
+        "f('ABC')"
+    ],
+    "sample_246": [
+        "f(assert f(\"!\") == -1)"
+    ],
+    "sample_247": [
+        "f(assert f('a') == 'yes')"
+    ],
+    "sample_248": [
+        "f([0, 1])"
+    ],
+    "sample_249": [
+        "f('fasA')"
+    ],
+    "sample_250": [
+        ""
+    ],
+    "sample_251": [
+        "f(['Marie', 'Nelson', 'Oscar', '+', '3', '5', '3'])"
+    ],
+    "sample_252": [
+        ""
+    ],
+    "sample_253": [
+        ""
+    ],
+    "sample_254": [
+        "f('Lower Case')"
+    ],
+    "sample_255": [
+        "f('w')"
+    ],
+    "sample_256": [
+        "f(assert f('a') == 0)"
+    ],
+    "sample_257": [
+        "f(['Hello World\"', '\"I am String\"'])"
+    ],
+    "sample_258": [
+        "f([1, 2, 7, 3, 9])"
+    ],
+    "sample_259": [
+        ""
+    ],
+    "sample_260": [
+        "f([1, 2, 3, 4, 5, 5])"
+    ],
+    "sample_261": [
+        "f([0, 12, 516, 5, 214, 51])"
+    ],
+    "sample_262": [
+        "f(assert f(4) == 'BA')"
+    ],
+    "sample_263": [
+        ""
+    ],
+    "sample_264": [
+        "f('papara')"
+    ],
+    "sample_265": [
+        "f({1: 2, 2: 4})"
+    ],
+    "sample_266": [
+        ""
+    ],
+    "sample_267": [
+        "f(python\n'sowpf')"
+    ],
+    "sample_268": [
+        ""
+    ],
+    "sample_269": [
+        ""
+    ],
+    "sample_270": [
+        "f({})"
+    ],
+    "sample_271": [
+        "f('huufh')"
+    ],
+    "sample_272": [
+        "f([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])"
+    ],
+    "sample_273": [
+        ""
+    ],
+    "sample_274": [
+        ""
+    ],
+    "sample_275": [
+        "f({'a': -1, 'b': 0, 'c': 1})"
+    ],
+    "sample_276": [
+        "f([0])"
+    ],
+    "sample_277": [
+        "f([1, 2, 3, 4])"
+    ],
+    "sample_278": [
+        "f([0, 132])"
+    ],
+    "sample_279": [
+        ""
+    ],
+    "sample_280": [
+        ""
+    ],
+    "sample_281": [
+        "f({1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 2})"
+    ],
+    "sample_282": [
+        "f('aba')"
+    ],
+    "sample_283": [
+        "f(f({'Iron Man': 1, 'Captain America': 2, 'Thor': 1}, 'Thor'))"
+    ],
+    "sample_284": [
+        "f(f('hello', 'hello'))"
+    ],
+    "sample_285": [
+        "f(python\n'aaaaa')"
+    ],
+    "sample_286": [
+        "f([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])"
+    ],
+    "sample_287": [
+        "f('PineAple')"
+    ],
+    "sample_288": [
+        ""
+    ],
+    "sample_289": [
+        "f('148')"
+    ],
+    "sample_290": [
+        "f('ABIXAAAILY'.upper())"
+    ],
+    "sample_291": [
+        "f({})"
+    ],
+    "sample_292": [
+        ""
+    ],
+    "sample_293": [
+        "f(def f(text):\n    s = text.lower()\n    for i in range(len(s)):\n        if s[i] == 'x':\n            return 'no'\n    return text.isupper()\nassert f('a') == 'no')"
+    ],
+    "sample_294": [
+        "f(python\n's')"
+    ],
+    "sample_295": [
+        ""
+    ],
+    "sample_296": [
+        "f('http://www.www.ekapusta.com/image/url')"
+    ],
+    "sample_297": [
+        "f(def f(num):\n    if 0 < num < 1000 and num != 6174:\n        return 'Half Life'\n    return 'Not found'\nassert f(6174) == 'Not found')"
+    ],
+    "sample_298": [
+        "f('dstvavfn dmvdfvm gamcudgcvb')"
+    ],
+    "sample_299": [
+        ""
+    ],
+    "sample_300": [
+        "f([1, 2, 3])"
+    ],
+    "sample_301": [
+        ""
+    ],
+    "sample_302": [
+        ""
+    ],
+    "sample_303": [
+        "f('MJKLBN')"
+    ],
+    "sample_304": [
+        "f({87: 6, 18: 7})"
+    ],
+    "sample_305": [
+        ""
+    ],
+    "sample_306": [
+        "f([\"0\", \"6\", \"1\", \"2\", \"0\"])"
+    ],
+    "sample_307": [
+        "f('pxcznyf')"
+    ],
+    "sample_308": [
+        ""
+    ],
+    "sample_309": [
+        ""
+    ],
+    "sample_310": [
+        "f(['j1.00r6'])"
+    ],
+    "sample_311": [
+        "f(def f(text):\n    text = text.replace('#', '1').replace('$', '5')\n    return 'yes' if text.isnumeric() else 'no'\nassert f('#') == 'no')"
+    ],
+    "sample_312": [
+        "f('a1')"
+    ],
+    "sample_313": [
+        ""
+    ],
+    "sample_314": [
+        "f('244')"
+    ],
+    "sample_315": [
+        "f('CZYWZ')"
+    ],
+    "sample_316": [
+        "f(python\n13)"
+    ],
+    "sample_317": [
+        "f(def f(text, a, b):\n    text = text.replace(a, b)\n    return text.replace(b, a)\nassert f('aeiou') == ' vap a zwwo oihee amawaaw! ')"
+    ],
+    "sample_318": [
+        "f('a')"
+    ],
+    "sample_319": [
+        ""
+    ],
+    "sample_320": [
+        ""
+    ],
+    "sample_321": [
+        ""
+    ],
+    "sample_322": [
+        "f(['d', 's', 't', 't', 'd'])"
+    ],
+    "sample_323": [
+        "f(def f(text):\n    return len(text.splitlines())\nassert f('a\\n') == 1)"
+    ],
+    "sample_324": [
+        ""
+    ],
+    "sample_325": [
+        "f(python\n'abc')"
+    ],
+    "sample_326": [
+        "f('')"
+    ],
+    "sample_327": [
+        "f([3, -1, -7, 1])"
+    ],
+    "sample_328": [
+        "f([1, 2, 3])"
+    ],
+    "sample_329": [
+        "f(python\n\"HeLlo\")"
+    ],
+    "sample_330": [
+        ""
+    ],
+    "sample_331": [
+        "f(assert f(\"\") == -1)"
+    ],
+    "sample_332": [
+        "f(2)"
+    ],
+    "sample_333": [
+        "f([1])"
+    ],
+    "sample_334": [
+        "f('00')"
+    ],
+    "sample_335": [
+        ""
+    ],
+    "sample_336": [
+        ""
+    ],
+    "sample_337": [
+        "f('Ll')"
+    ],
+    "sample_338": [
+        "f({'a': 1, 'd': 2, 'c': 3})"
+    ],
+    "sample_339": [
+        "f([1, 10, 100])"
+    ],
+    "sample_340": [
+        ""
+    ],
+    "sample_341": [
+        ""
+    ],
+    "sample_342": [
+        "f(def f(text):\n    return text.count('-') == len(text)\nassert f('a-') == False)"
+    ],
+    "sample_343": [
+        ""
+    ],
+    "sample_344": [
+        ""
+    ],
+    "sample_345": [
+        "f('lv')"
+    ],
+    "sample_346": [
+        ""
+    ],
+    "sample_347": [
+        "f('hcz')"
+    ],
+    "sample_348": [
+        "f({563: 555, 133: None})"
+    ],
+    "sample_349": [
+        ""
+    ],
+    "sample_350": [
+        "f(?? = {1: 1, 2: 2, 3: 3})"
+    ],
+    "sample_351": [
+        ""
+    ],
+    "sample_352": [
+        "f(python\n[1, 3, 5, 7, 13, 9, 11, 13])"
+    ],
+    "sample_353": [
+        "f(def f(x):\n    if x == []:\n        return -1\n    else:\n        cache = {}\n        for item in x:\n            if item in cache:\n                cache[item] += 1\n            else:\n                cache[item] = 1\n        return max(cache.values())\nassert f([1,1,1,1]) == 4)"
+    ],
+    "sample_354": [
+        ""
+    ],
+    "sample_355": [
+        "f('Hello 23x John z')"
+    ],
+    "sample_356": [
+        ""
+    ],
+    "sample_357": [
+        "f('cerw')"
+    ],
+    "sample_358": [
+        "f('tr')"
+    ],
+    "sample_359": [
+        "f([''])"
+    ],
+    "sample_360": [
+        ""
+    ],
+    "sample_361": [
+        ""
+    ],
+    "sample_362": [
+        "f('Razugizoernmgzu')"
+    ],
+    "sample_363": [
+        "f([1])"
+    ],
+    "sample_364": [
+        "f([3, 0, 1, 0])"
+    ],
+    "sample_365": [
+        "f(python\n'R')"
+    ],
+    "sample_366": [
+        ""
+    ],
+    "sample_367": [
+        ""
+    ],
+    "sample_368": [
+        "f([4, 5, 6, 4, 5, 4])"
+    ],
+    "sample_369": [
+        "f(assert f(\"ab\") == 'tuple')"
+    ],
+    "sample_370": [
+        "f(assert f('a') == False)"
+    ],
+    "sample_371": [
+        "f(def f(nums):\n    for odd in nums[:]:\n        if odd % 2 != 0:\n            nums.remove(odd)\n    sum_ = 0\n    for num in nums:\n        sum_ += num\n    return sum_\nassert f(0) == 0)"
+    ],
+    "sample_372": [
+        "f([0])"
+    ],
+    "sample_373": [
+        ""
+    ],
+    "sample_374": [
+        "f(['zz'])"
+    ],
+    "sample_375": [
+        "f(def f(a, b):\n    if b in a:\n        return b.join(a.partition(a[a.index(b) + 1]))\n    else:\n        return a\n\nprint(f('sierizizam', 'i'))  # Output: 'sieriizzizam')"
+    ],
+    "sample_376": [
+        "f('a')"
+    ],
+    "sample_377": [
+        "f('BYE\\nNO\\nWAY')"
+    ],
+    "sample_378": [
+        ""
+    ],
+    "sample_379": [
+        "f([0])"
+    ],
+    "sample_380": [
+        ""
+    ],
+    "sample_381": [
+        "f('1')"
+    ],
+    "sample_382": [
+        ""
+    ],
+    "sample_383": [
+        ""
+    ],
+    "sample_384": [
+        ""
+    ],
+    "sample_385": [
+        ""
+    ],
+    "sample_386": [
+        "f('abcde')"
+    ],
+    "sample_387": [
+        "f(def f(nums, pos, value):\n    nums.insert(pos, value)\n    return nums\n\nassert f([3, 1, 0], 3, 2) == [3, 1, 0, 2])"
+    ],
+    "sample_388": [
+        ""
+    ],
+    "sample_389": [
+        "f(python [])"
+    ],
+    "sample_390": [
+        "f(python \"\")"
+    ],
+    "sample_391": [
+        ""
+    ],
+    "sample_392": [
+        "f('HELLO IS IT MYCLASS')"
+    ],
+    "sample_393": [
+        ""
+    ],
+    "sample_394": [
+        "f(\"line1\\n\\n\")"
+    ],
+    "sample_395": [
+        "f('00')"
+    ],
+    "sample_396": [
+        ""
+    ],
+    "sample_397": [
+        "f(['x', 'u', 'w', 'j', 3, 6'])"
+    ],
+    "sample_398": [
+        "f({'2': 2, '0': 1, '1': 2})"
+    ],
+    "sample_399": [
+        "f('aaaaado')"
+    ],
+    "sample_400": [
+        "f(f('I, am, hungry!'))"
+    ],
+    "sample_401": [
+        "f('ematics')"
+    ],
+    "sample_402": [
+        "f(0)"
+    ],
+    "sample_403": [
+        "f(\"abab\")"
+    ],
+    "sample_404": [
+        "f([1, 2, 3, 4, 5, 6])"
+    ],
+    "sample_405": [
+        "f([6, 3, 4, 1, 2, 3, 5])"
+    ],
+    "sample_406": [
+        "f(assert f(\"Hello\") == False)"
+    ],
+    "sample_407": [
+        "f(def f(s):\n    while len(s) > 1:\n        s.clear()\n        s.append(len(s))\n    return s.pop()\nassert f([]) == 0)"
+    ],
+    "sample_408": [
+        "f(expected_output = [-1, 2, -7, 4, 0, 6, -4]\nreversed_expected_output = expected_output[::-1]\nprint(reversed_expected_output))"
+    ],
+    "sample_409": [
+        ""
+    ],
+    "sample_410": [
+        "f([1, 1, 1, 1, 1, 1, 3, -1, 1, -2, 6])"
+    ],
+    "sample_411": [
+        ""
+    ],
+    "sample_412": [
+        "f(2)"
+    ],
+    "sample_413": [
+        "f('cwcuuc')"
+    ],
+    "sample_414": [
+        "f({'X': ['x', 'y']})"
+    ],
+    "sample_415": [
+        "f([2, 3, 8, 5])"
+    ],
+    "sample_416": [
+        ""
+    ],
+    "sample_417": [
+        "f([2, 8, 8])"
+    ],
+    "sample_418": [
+        "f('qqqq')"
+    ],
+    "sample_419": [
+        "f('mmfbm')"
+    ],
+    "sample_420": [
+        "f('')"
+    ],
+    "sample_421": [
+        ""
+    ],
+    "sample_422": [
+        "f([1, 2, 1])"
+    ],
+    "sample_423": [
+        ""
+    ],
+    "sample_424": [
+        ""
+    ],
+    "sample_425": [
+        "f('CL44     ')"
+    ],
+    "sample_426": [
+        "f(def f(numbers, elem, idx):\n    numbers.insert(idx, elem)\n    return numbers\nassert f([1, 2, 3], 8, 3) == [1, 2, 3, 8])"
+    ],
+    "sample_427": [
+        "f('a  ')"
+    ],
+    "sample_428": [
+        "f(f([1, 2, 3, 4, 5, 6, 7])  # Even index 0, product is 1*2 = 2, which is appended\nf([1, 3, 2, 4, 5, 6, 7])  # Even index 0, product is 1*3 = 3, which is appended\nf([1, 4, 2, 3, 5, 6, 7])  # Even index 0, product is 1*4 = 4, which is appended\nf([2, 1, 3, 4, 5, 6, 7])  # Even index 0, product is 2*1 = 2, which is appended\nf([2, 3, 1, 4, 5, 6, 7])  # Even index 0, product is 2*3 = 6, which is appended\nf([2, 4, 1, 3, 5, 6, 7])  # Even index 0, product is 2*4 = 8, which is appended\nf([3, 1, 2, 4, 5, 6, 7])  # Even index 0, product is 3*1 = 3, which is appended\nf([3, 2, 1, 4, 5, 6, 7])  # Even index 0, product is 3*2 = 6, which is appended\nf([3, 4, 1, 2, 5, 6, 7])  # Even index 0, product is 3*4 = 12, which is appended\nf([4, 1, 2, 3, 5, 6, 7])  # Even index 0, product is 4*1 = 4, which is appended\nf([4, 2, 1, 3, 5, 6, 7])  # Even index 0, product is 4*2 = 8, which is appended\nf([4, 3, 1, 2, 5, 6, 7])  # Even index 0, product is 4*3 = 12, which is appended\nf([4, 3, 2, 1, 5, 6, 7])  # Even index 0, product is 4*3 = 12, which is appended\nf([4, 3, 2, 5, 1, 6, 7])  # Even index 0, product is 4*3 = 12, which is appended\nf([4, 3, 5, 1, 2, 6, 7])  # Even index 0, product is 4*3 = 12, which is appended\nf([4, 3, 5, 2, 1, 6, 7])  # Even index 0, product is 4*3 = 12, which is appended\nf([4, 5, 1, 2, 3, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([4, 5, 1, 3, 2, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([4, 5, 2, 1, 3, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([4, 5, 2, 3, 1, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([4, 5, 3, 1, 2, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([4, 5, 3, 2, 1, 6, 7])  # Even index 0, product is 4*5 = 20, which is appended\nf([5, 1, 2, 3, 4, 6, 7])  # Even index 0, product is 5*1 = 5, which is appended\nf([5, 2, 1, 3, 4, 6, 7])  # Even index 0, product is 5*2 = 10, which is appended\nf([5, 3, 1, 2, 4, 6, 7])  # Even index 0, product is 5*3 = 15, which is appended\nf([5, 3, 2, 1, 4, 6, 7])  # Even index 0, product is 5*3 = 15, which is appended\nf([5, 3, 2, 4, 1, 6, 7])  # Even index 0, product is 5*3 = 15, which is appended\nf([5, 3, 4, 1, 2, 6, 7])  # Even index 0, product is 5*3 = 15, which is appended\nf([5, 3, 4, 2, 1, 6, 7])  # Even index 0, product is 5*3 = 15, which is appended\nf([5, 4, 1, 2, 3, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([5, 4, 1, 3, 2, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([5, 4, 2, 1, 3, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([5, 4, 2, 3, 1, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([5, 4, 3, 1, 2, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([5, 4, 3, 2, 1, 6, 7])  # Even index 0, product is 5*4 = 20, which is appended\nf([6, 1, 2, 3, 4, 5, 7])  # Even index 0, product is 6*1 = 6, which is appended\nf([6, 2, 1, 3, 4, 5, 7])  # Even index 0, product is 6*2 = 12, which is appended\nf([6, 3, 1, 2, 4, 5, 7])  # Even index 0, product is 6*3 = 18, which is appended\nf([6, 3, 2, 1, 4, 5, 7])  # Even index 0, product is 6*3 = 18, which is appended\nf([6, 3, 2, 4, 1, 5, 7])  # Even index 0, product is 6*3 = 18, which is appended\nf([6, 3, 4, 1, 2, 5, 7])  # Even index 0, product is 6*3 = 18, which is appended\nf([6, 3, 4, 2, 1, 5, 7])  # Even index 0, product is 6*3 = 18, which is appended\nf([6, 4, 1, 2, 3, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 4, 1, 3, 2, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 4, 2, 1, 3, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 4, 2, 3, 1, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 4, 3, 1, 2, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 4, 3, 2, 1, 5, 7])  # Even index 0, product is 6*4 = 24, which is appended\nf([6, 5, 1, 2, 3, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 1, 3, 2, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 2, 1, 3, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 2, 3, 1, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 3, 1, 2, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 3, 2, 1, 4, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 3, 4, 1, 2, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 3, 4, 2, 1, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 1, 2, 3, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 1, 3, 2, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 2, 1, 3, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 2, 3, 1, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 3, 1, 2, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([6, 5, 4, 3, 2, 1, 7])  # Even index 0, product is 6*5 = 30, which is appended\nf([7, 1, 2, 3, 4, 5, 6])  # Even index 0, product is 7*1 = 7, which is appended\nf([7, 2, 1, 3, 4, 5, 6])  # Even index 0, product is 7*2 = 14, which is appended\nf([7, 3, 1, 2, 4, 5, 6])  # Even index 0, product is 7*3 = 21, which is appended\nf([7, 3, 2, 1, 4, 5, 6])  # Even index 0, product is 7*3 = 21, which is appended\nf([7, 3, 2, 4, 1, 5, 6])  # Even index 0, product is 7*3 = 21, which is appended\nf([7, 3, 4, 1, 2, 5, 6])  # Even index 0, product is 7*3 = 21, which is appended\nf([7, 3, 4, 2, 1, 5, 6])  # Even index 0, product is 7*3 = 21, which is appended\nf([7, 4, 1, 2, 3, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 4, 1, 3, 2, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 4, 2, 1, 3, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 4, 2, 3, 1, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 4, 3, 1, 2, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 4, 3, 2, 1, 5, 6])  # Even index 0, product is 7*4 = 28, which is appended\nf([7, 5, 1, 2, 3, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 1, 3, 2, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 2, 1, 3, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 2, 3, 1, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 3, 1, 2, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 3, 2, 1, 4, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 3, 4, 1, 2, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 3, 4, 2, 1, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 1, 2, 3, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 1, 3, 2, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 2, 1, 3, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 2, 3, 1, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 3, 1, 2, 6])  # Even index 0, product is 7*5 = 35, which is appended\nf([7, 5, 4, 3, 2, 1, 6])  # Even index 0, product is 7*5 = 35, which is appended)"
+    ],
+    "sample_429": [
+        "f({5: 1, 'abc': 2, 'defghi': 2, 87.29: 3})"
+    ],
+    "sample_430": [
+        "f([5, 1, 3, 7, 8, '', 0, -1, []])"
+    ],
+    "sample_431": [
+        "f(1)"
+    ],
+    "sample_432": [
+        "f(1)"
+    ],
+    "sample_433": [
+        "f('??' == 'T,Sspp,G, .tB,Vxk,Cct')"
+    ],
+    "sample_434": [
+        "f(result = 97 + 98 + 99 + 100 + 101 + 102 + 103 + 104 + 105 + 106\nprint(result))"
+    ],
+    "sample_435": [
+        "f([1, 1, 1, 1, 1])"
+    ],
+    "sample_436": [
+        "f('1234567 ')"
+    ],
+    "sample_437": [
+        "f(['d', 'o', 'e'])"
+    ],
+    "sample_438": [
+        "f('1\\t3')"
+    ],
+    "sample_439": [
+        "f('coscify su')"
+    ],
+    "sample_440": [
+        "f('abc')"
+    ],
+    "sample_441": [
+        "f({'23': 'what?', 37: 'forty-five'})"
+    ],
+    "sample_442": [
+        "f([1, 2, 3, 4])"
+    ],
+    "sample_443": [
+        "f('c')"
+    ],
+    "sample_444": [
+        ""
+    ],
+    "sample_445": [
+        ""
+    ],
+    "sample_446": [
+        "f([])"
+    ],
+    "sample_447": [
+        "f('   a')"
+    ],
+    "sample_448": [
+        "f('')"
+    ],
+    "sample_449": [
+        "f('5')"
+    ],
+    "sample_450": [
+        "f('K B K')"
+    ],
+    "sample_451": [
+        "f(python\n'an')"
+    ],
+    "sample_452": [
+        "f('a')"
+    ],
+    "sample_453": [
+        "f('')"
+    ],
+    "sample_454": [
+        "f(python {})"
+    ],
+    "sample_455": [
+        "f('A B C D E F XyZy')"
+    ],
+    "sample_456": [
+        "f('Join  us  in  Hunga  ry')"
+    ],
+    "sample_457": [
+        "f([0, 1, 2, 3])"
+    ],
+    "sample_458": [
+        "f('abcde')"
+    ],
+    "sample_459": [
+        ""
+    ],
+    "sample_460": [
+        "f('GENERAL NAGOOR')"
+    ],
+    "sample_461": [
+        "f('a')"
+    ],
+    "sample_462": [
+        "f(python\n'o')"
+    ],
+    "sample_463": [
+        "f({3: 6, 1: 1, 2: 2})"
+    ],
+    "sample_464": [
+        ""
+    ],
+    "sample_465": [
+        "f(['wise king', 'young king'])"
+    ],
+    "sample_466": [
+        ""
+    ],
+    "sample_467": [
+        "f([[]])"
+    ],
+    "sample_468": [
+        ""
+    ],
+    "sample_469": [
+        ""
+    ],
+    "sample_470": [
+        "f(python\n2)"
+    ],
+    "sample_471": [
+        "f('x')"
+    ],
+    "sample_472": [
+        "f('abcde')"
+    ],
+    "sample_473": [
+        ""
+    ],
+    "sample_474": [
+        ""
+    ],
+    "sample_475": [
+        "f([1], -1)"
+    ],
+    "sample_476": [
+        ""
+    ],
+    "sample_477": [
+        ""
+    ],
+    "sample_478": [
+        ""
+    ],
+    "sample_479": [
+        "f([1, 2, 3, 4])"
+    ],
+    "sample_480": [
+        ""
+    ],
+    "sample_481": [
+        ""
+    ],
+    "sample_482": [
+        ""
+    ],
+    "sample_483": [
+        ""
+    ],
+    "sample_484": [
+        "f([91, 16])"
+    ],
+    "sample_485": [
+        "f('avdrop gsd')"
+    ],
+    "sample_486": [
+        "f({1: 1, 2: 2, 3: 3})"
+    ],
+    "sample_487": [
+        "f({4: 'value'})"
+    ],
+    "sample_488": [
+        "f(python\nf('ezmgvn 651h', 'e'))"
+    ],
+    "sample_489": [
+        "f('hello' 'cifysu')"
+    ],
+    "sample_490": [
+        "f('\\n\\n\\r\\r \\x0c')"
+    ],
+    "sample_491": [
+        ""
+    ],
+    "sample_492": [
+        "f('abcdefghijkmnopqrstuvwxy')"
+    ],
+    "sample_493": [
+        "f({-4: 4, 1: 2, '-': -3})"
+    ],
+    "sample_494": [
+        "f('1')"
+    ],
+    "sample_495": [
+        ""
+    ],
+    "sample_496": [
+        "f(assert f('a') == 0)"
+    ],
+    "sample_497": [
+        "f(444)"
+    ],
+    "sample_498": [
+        "f([2, 2, 3, 2, 3])"
+    ],
+    "sample_499": [
+        "f('..........magazine..........')"
+    ],
+    "sample_500": [
+        "f('ddc')"
+    ],
+    "sample_501": [
+        "f('jqjfj zm')"
+    ],
+    "sample_502": [
+        "f('Fred Smith')"
+    ],
+    "sample_503": [
+        "f({})"
+    ],
+    "sample_504": [
+        "f([1, 1, 1, 1])"
+    ],
+    "sample_505": [
+        "f(assert f('1') == '')"
+    ],
+    "sample_506": [
+        "f(python\n3)"
+    ],
+    "sample_507": [
+        "f(def f(text, search):\n    result = text.lower()\n    return result.find(search.lower())\nassert f(\"Hello\") == 0)"
+    ],
+    "sample_508": [
+        ""
+    ],
+    "sample_509": [
+        "f(def f(value, width):\n    if value >= 0:\n        return str(value).zfill(width)\n\n    if value < 0:\n        return '-' + str(-value).zfill(width)\n    return ''\nassert f(5, 1) == '5')"
+    ],
+    "sample_510": [
+        ""
+    ],
+    "sample_511": [
+        "f(['ct', 'c', 'ca'])"
+    ],
+    "sample_512": [
+        "f(python\n'0')"
+    ],
+    "sample_513": [
+        "f([-1, 0, 1])"
+    ],
+    "sample_514": [
+        ""
+    ],
+    "sample_515": [
+        "f([5, 4, 3, 2, 1])"
+    ],
+    "sample_516": [
+        "f(['a', 'b', 'c'])"
+    ],
+    "sample_517": [
+        ""
+    ],
+    "sample_518": [
+        "f('a')"
+    ],
+    "sample_519": [
+        "f(d = {'luck': 42})"
+    ],
+    "sample_520": [
+        "f([1, 2, 3, 4, 5, 6])"
+    ],
+    "sample_521": [
+        "f([77, 9, 0, 2, 5, 77, 4, 0, 43])"
+    ],
+    "sample_522": [
+        "f([0])"
+    ],
+    "sample_523": [
+        "f('   ')"
+    ],
+    "sample_524": [
+        ""
+    ],
+    "sample_525": [
+        "f({'ST': 'TEXT', 'ED': 'CODE'})"
+    ],
+    "sample_526": [
+        ""
+    ],
+    "sample_527": [
+        "f('!')"
+    ],
+    "sample_528": [
+        "f(assert f(\"abcab\") == 2)"
+    ],
+    "sample_529": [
+        "f([1, 2, 3, 1])"
+    ],
+    "sample_530": [
+        ""
+    ],
+    "sample_531": [
+        "f('')"
+    ],
+    "sample_532": [
+        "f(2)"
+    ],
+    "sample_533": [
+        "f('a')"
+    ],
+    "sample_534": [
+        "f(f('hosu', 'o'))"
+    ],
+    "sample_535": [
+        ""
+    ],
+    "sample_536": [
+        "f(python\nf('12345'))"
+    ],
+    "sample_537": [
+        "f(assert f('abc') == '[4]')"
+    ],
+    "sample_538": [
+        "f('0574')"
+    ],
+    "sample_539": [
+        ""
+    ],
+    "sample_540": [
+        "f([5, 5, 5, 5, 5, 6, 4, 9, 5, 5])"
+    ],
+    "sample_541": [
+        "f(' ')"
+    ],
+    "sample_542": [
+        ""
+    ],
+    "sample_543": [
+        ""
+    ],
+    "sample_544": [
+        "f('            tab\\n            tab\\n            tabulates')"
+    ],
+    "sample_545": [
+        ""
+    ],
+    "sample_546": [
+        ""
+    ],
+    "sample_547": [
+        "f('hello world')"
+    ],
+    "sample_548": [
+        "f('pider')"
+    ],
+    "sample_549": [
+        "f([[1, 1, 1, 1]])"
+    ],
+    "sample_550": [
+        ""
+    ],
+    "sample_551": [
+        "f(data = {'a': {'a': {'inf'}, 'b': {'inf'}}, 'b': {'a': {'inf'}, 'b': {'inf'}}, 'c': {'a': {'inf'}, 'b': {'inf'}}})"
+    ],
+    "sample_552": [
+        "f({2: [0.76], 5: [3, 6, 9, 12]})"
+    ],
+    "sample_553": [
+        "f('4392m062hslw')"
+    ],
+    "sample_554": [
+        "f(expected_output = [-5, 3, 9999, 1, 0, 2]\ninput_array = expected_output[::-1]\nprint(input_array)  # [2, 0, 1, 9999, 3, -5])"
+    ],
+    "sample_555": [
+        "f(def f(text, tabstop):\n    text = text.replace('\\n', '_____')\n    text = text.replace('\\t', tabstop * ' ')\n    text = text.replace('_____', '\\n')\n    return text\nassert f('codes\\t\\t\\t', 3) == 'odes  code  well')"
+    ],
+    "sample_556": [
+        ""
+    ],
+    "sample_557": [
+        "f('xxxarmm ar xx')"
+    ],
+    "sample_558": [
+        "f([1, 2, 3])"
+    ],
+    "sample_559": [
+        "f(n = int('f1r2s3t4s5e6c7o8n9t10h11i12r13d14', 10))"
+    ],
+    "sample_560": [
+        ""
+    ],
+    "sample_561": [
+        "f('7')"
+    ],
+    "sample_562": [
+        "f(def f(text):\n    return text.upper() == str(text)\nassert f('HELLO') == True)"
+    ],
+    "sample_563": [
+        "f('aa')"
+    ],
+    "sample_564": [
+        "f(f([[], [], []]))"
+    ],
+    "sample_565": [
+        ""
+    ],
+    "sample_566": [
+        ""
+    ],
+    "sample_567": [
+        ""
+    ],
+    "sample_568": [
+        "f('hbmw')"
+    ],
+    "sample_569": [
+        "f('aaaaab')"
+    ],
+    "sample_570": [
+        "f([2, 1, 2])"
+    ],
+    "sample_571": [
+        "f(1)"
+    ],
+    "sample_572": [
+        ""
+    ],
+    "sample_573": [
+        ""
+    ],
+    "sample_574": [
+        ""
+    ],
+    "sample_575": [
+        ""
+    ],
+    "sample_576": [
+        "f([1, 0.5, 3])"
+    ],
+    "sample_577": [
+        ""
+    ],
+    "sample_578": [
+        "f({'R': {'R': {'R': {'R': {'R': {'R': {'R': {'R': {'R': 0, 'T': 3, 'F': 6, 'K': 0}}}}}}}}})"
+    ],
+    "sample_579": [
+        ""
+    ],
+    "sample_580": [
+        "f(python\nf('aa', 'a'))"
+    ],
+    "sample_581": [
+        ""
+    ],
+    "sample_582": [
+        "f(f(7, 5))"
+    ],
+    "sample_583": [
+        "f(f('t\\nZA\\nA', 'A'))"
+    ],
+    "sample_584": [
+        "f('0101020304050607080910111213141516171819')"
+    ],
+    "sample_585": [
+        ""
+    ],
+    "sample_586": [
+        "f(def f(text, char):\n    return text.rindex(char)\nassert f('abc', 'c') == 2)"
+    ],
+    "sample_587": [
+        "f([0, 1, 2])"
+    ],
+    "sample_588": [
+        "f([1, 2, 3, 4])"
+    ],
+    "sample_589": [
+        "f([-70, 20, 9, 1, 1])"
+    ],
+    "sample_590": [
+        "f(f('5000   $'))"
+    ],
+    "sample_591": [
+        "f([3, 4, 6, 7, 8, 9])"
+    ],
+    "sample_592": [
+        "f([11, 3])"
+    ],
+    "sample_593": [
+        "f([])"
+    ],
+    "sample_594": [
+        "f('a' * 33 + '\\n')"
+    ],
+    "sample_595": [
+        "f('qdhstudentamxupuihbuztn')"
+    ],
+    "sample_596": [
+        "f(['2', '3', '7', '8', '9', '4'])"
+    ],
+    "sample_597": [
+        "f('jaafodsfa sodojf aoafjis  jafasidfsa1')"
+    ],
+    "sample_598": [
+        "f(1)"
+    ],
+    "sample_599": [
+        "f(python\n'abc')"
+    ],
+    "sample_600": [
+        ""
+    ],
+    "sample_601": [
+        "f('cscssshhhhhAARRRppppp')"
+    ],
+    "sample_602": [
+        "f(def f(nums, target):\n    cnt = nums.count(target)\n    return cnt * 2\nassert f([2, 2]) == 4)"
+    ],
+    "sample_603": [
+        "f('123.abc')"
+    ],
+    "sample_604": [
+        "f(python\n\"a\")"
+    ],
+    "sample_605": [
+        "f(def f(nums):\n    nums.clear()\n    return \"quack\"\nassert f([]) == 'quack')"
+    ],
+    "sample_606": [
+        "f('ruam')"
+    ],
+    "sample_607": [
+        "f('.')"
+    ],
+    "sample_608": [
+        "f({1: 1, 2: 2, 3: 3})"
+    ],
+    "sample_609": [
+        "f({'a': 1, 'a': 2})"
+    ],
+    "sample_610": [
+        "f([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18])"
+    ],
+    "sample_611": [
+        "f(reversed_output = [-6, -2, -1, 1, -3, 0, 1]\nreversed_output = reversed_output[::-1]\nprint(reversed_output))"
+    ],
+    "sample_612": [
+        "f({'a': 42, 'b': 1337, 'c': -1, 'd': 5})"
+    ],
+    "sample_613": [
+        "f(def f(text):\n    result = ''\n    mid = (len(text) - 1) // 2\n    for i in range(mid):\n        result += text[i]\n    for i in range(mid, len(text)-1):\n        result += text[mid + len(text) - 1 - i]\n    return result.ljust(len(text), text[-1])\n\nassert f('et!') == 'e!t!')"
+    ],
+    "sample_614": [
+        "f('abc')"
+    ],
+    "sample_615": [
+        "f([1, 2])"
+    ],
+    "sample_616": [
+        ""
+    ],
+    "sample_617": [
+        "f(def f(text):\n    if text.isascii():\n        return 'ascii'\n    else:\n        return 'non ascii'\nassert f('Hello') == 'ascii')"
+    ],
+    "sample_618": [
+        ""
+    ],
+    "sample_619": [
+        "f('   ROCK   PAPER   SCISSORS  ')"
+    ],
+    "sample_620": [
+        "f('l e r t   d a n   d n a m o x h i 3')"
+    ],
+    "sample_621": [
+        "f('1:3456')"
+    ],
+    "sample_622": [
+        "f('g.g, a, l, g, u')"
+    ],
+    "sample_623": [
+        "f('hi~')"
+    ],
+    "sample_624": [
+        "f(python\n'xllomnrplomnrpc')"
+    ],
+    "sample_625": [
+        "f('.,?!')"
+    ],
+    "sample_626": [
+        ""
+    ],
+    "sample_627": [
+        "f(parts = [(-5, 7),])"
+    ],
+    "sample_628": [
+        ""
+    ],
+    "sample_629": [
+        ""
+    ],
+    "sample_630": [
+        "f({1: -9, 0: -7, 2: 1, 3: 0})"
+    ],
+    "sample_631": [
+        "f(python\nf('*', 2))"
+    ],
+    "sample_632": [
+        ""
+    ],
+    "sample_633": [
+        "f([0, 1, 2])"
+    ],
+    "sample_634": [
+        ""
+    ],
+    "sample_635": [
+        "f('!')"
+    ],
+    "sample_636": [
+        "f({3: 'A3', 2: 'A2', 1: 'A1'})"
+    ],
+    "sample_637": [
+        ""
+    ],
+    "sample_638": [
+        ""
+    ],
+    "sample_639": [
+        "f(assert f('a') == 'yes ')"
+    ],
+    "sample_640": [
+        "f(python\n'aaaaaaaabbbcc')"
+    ],
+    "sample_641": [
+        "f('a')"
+    ],
+    "sample_642": [
+        "f(' ')"
+    ],
+    "sample_643": [
+        ""
+    ],
+    "sample_644": [
+        "f([6, 1, 5])"
+    ],
+    "sample_645": [
+        "f(def f(nums, target):\n    if nums.count(0):\n        return 0\n    elif nums.count(target) < 3:\n        return 1\n    else:\n        return nums.index(target)\nassert f([1, 1, 1], 1) == 1)"
+    ],
+    "sample_646": [
+        ""
+    ],
+    "sample_647": [
+        "f('/alcm@ an)t//eprw)/e!/d an) ujv')"
+    ],
+    "sample_648": [
+        ""
+    ],
+    "sample_649": [
+        "f(' f\\t9\\n ld\\tf9\\n ad\\tf9!\\n f\\t9?')"
+    ],
+    "sample_650": [
+        "f('')"
+    ],
+    "sample_651": [
+        ""
+    ],
+    "sample_652": [
+        "f('3')"
+    ],
+    "sample_653": [
+        "f('ab')"
+    ],
+    "sample_654": [
+        "f(def f(s, from_c, to_c):\n    table = s.maketrans(from_c, to_c)\n    return s.translate(table)\n\nassert f('bechad', 'bechad', 'aph?d') == 'aph?d')"
+    ],
+    "sample_655": [
+        "f('par')"
+    ],
+    "sample_656": [
+        ""
+    ],
+    "sample_657": [
+        ""
+    ],
+    "sample_658": [
+        "f({'key1': 'swims like a bull'})"
+    ],
+    "sample_659": [
+        ""
+    ],
+    "sample_660": [
+        ""
+    ],
+    "sample_661": [
+        ""
+    ],
+    "sample_662": [
+        "f(['Dan', 'Dusty', 'Joe'])"
+    ],
+    "sample_663": [
+        "f([])"
+    ],
+    "sample_664": [
+        "f(['3', '4'])"
+    ],
+    "sample_665": [
+        "f('abcCed')"
+    ],
+    "sample_666": [
+        "f({'a': 'xx', 'b': 'yy'})"
+    ],
+    "sample_667": [
+        "f('C7')"
+    ],
+    "sample_668": [
+        "f('rhellomyfriendea')"
+    ],
+    "sample_669": [
+        "f('fubarbaz')"
+    ],
+    "sample_670": [
+        "f([2, 2])"
+    ],
+    "sample_671": [
+        ""
+    ],
+    "sample_672": [
+        ""
+    ],
+    "sample_673": [
+        ""
+    ],
+    "sample_674": [
+        ""
+    ],
+    "sample_675": [
+        "f([1])"
+    ],
+    "sample_676": [
+        "f('abc')"
+    ],
+    "sample_677": [
+        ""
+    ],
+    "sample_678": [
+        "f('hi')"
+    ],
+    "sample_679": [
+        "f('__')"
+    ],
+    "sample_680": [
+        ""
+    ],
+    "sample_681": [
+        ""
+    ],
+    "sample_682": [
+        ""
+    ],
+    "sample_683": [
+        "f({})"
+    ],
+    "sample_684": [
+        "f('Transform quotations\\nnot into numbers.')"
+    ],
+    "sample_685": [
+        "f(-1)"
+    ],
+    "sample_686": [
+        "f({'lorem ipsum': 12, 'dolor': 23})"
+    ],
+    "sample_687": [
+        ""
+    ],
+    "sample_688": [
+        ""
+    ],
+    "sample_689": [
+        ""
+    ],
+    "sample_690": [
+        "f(797.5)"
+    ],
+    "sample_691": [
+        ""
+    ],
+    "sample_692": [
+        "f([])"
+    ],
+    "sample_693": [
+        "f('x08')"
+    ],
+    "sample_694": [
+        "f({'a': 0, 'b': 0, 'c': 0, 'd': 0, 'e': 0})"
+    ],
+    "sample_695": [
+        "f({'{}': []})"
+    ],
+    "sample_696": [
+        "f('abc')"
+    ],
+    "sample_697": [
+        "f('not it')"
+    ],
+    "sample_698": [
+        "f('((((((((((((((')"
+    ],
+    "sample_699": [
+        ""
+    ],
+    "sample_700": [
+        ""
+    ],
+    "sample_701": [
+        ""
+    ],
+    "sample_702": [
+        "f(f([0, -4, -5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) = [0, -5, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])"
+    ],
+    "sample_703": [
+        "f('zzv2sg')"
+    ],
+    "sample_704": [
+        ""
+    ],
+    "sample_705": [
+        "f('a')"
+    ],
+    "sample_706": [
+        "f('xy')"
+    ],
+    "sample_707": [
+        ""
+    ],
+    "sample_708": [
+        "f('    jcmfxv')"
+    ],
+    "sample_709": [
+        "f('loved a')"
+    ],
+    "sample_710": [
+        "f(assert f({'aki': []}, 'aki', '1') == {'aki': ['1']})"
+    ],
+    "sample_711": [
+        "f('apples\\n\\n\\npears\\n\\n\\nbananas')"
+    ],
+    "sample_712": [
+        "f('A')"
+    ],
+    "sample_713": [
+        "f(\"hello world\")"
+    ],
+    "sample_714": [
+        "f([])"
+    ],
+    "sample_715": [
+        "f(def f(text, char):\n    return text.count(char) % 2 != 0\nassert f(\"hello\", \"l\") == False)"
+    ],
+    "sample_716": [
+        "f([])"
+    ],
+    "sample_717": [
+        ""
+    ],
+    "sample_718": [
+        ""
+    ],
+    "sample_719": [
+        ""
+    ],
+    "sample_720": [
+        "f(python\n[1, 1])"
+    ],
+    "sample_721": [
+        ""
+    ],
+    "sample_722": [
+        "f('AaBbCcDdEe')"
+    ],
+    "sample_723": [
+        "f(\"d g a   n q d k\\nu l l   q c h a   k l\")"
+    ],
+    "sample_724": [
+        ""
+    ],
+    "sample_725": [
+        "f('hello')"
+    ],
+    "sample_726": [
+        ""
+    ],
+    "sample_727": [
+        ""
+    ],
+    "sample_728": [
+        "f(assert f('Af') == '')"
+    ],
+    "sample_729": [
+        "f('abababababab')"
+    ],
+    "sample_730": [
+        "f(assert f(\"hello world\") == 2)"
+    ],
+    "sample_731": [
+        "f('aeoy')"
+    ],
+    "sample_732": [
+        "f({'u': 20, 'v': 4, 'b': 6, 'w': 2, 'x': 2})"
+    ],
+    "sample_733": [
+        ""
+    ],
+    "sample_734": [
+        "f([5, 3, 3, 6, 7])"
+    ],
+    "sample_735": [
+        "f(def f(sentence):\n    if sentence == '':\n        return ''\n    sentence = sentence.replace('(', '')\n    sentence = sentence.replace(')', '')\n    return sentence.capitalize().replace(' ', '')\n\nprint(f('abb('))  # Output: 'Abb')"
+    ],
+    "sample_736": [
+        ""
+    ],
+    "sample_737": [
+        "f([10, 20, 30])"
+    ],
+    "sample_738": [
+        ""
+    ],
+    "sample_739": [
+        ""
+    ],
+    "sample_740": [
+        "f([1, 2, 3, 4])"
+    ],
+    "sample_741": [
+        "f([1, 1])"
+    ],
+    "sample_742": [
+        "f(\"a\")"
+    ],
+    "sample_743": [
+        "f(python\n'abc,abc')"
+    ],
+    "sample_744": [
+        "f('j')"
+    ],
+    "sample_745": [
+        ""
+    ],
+    "sample_746": [
+        "f({1: 1, 2: 2, 3: 3})"
+    ],
+    "sample_747": [
+        ""
+    ],
+    "sample_748": [
+        "f({'b': 456, 'a': 123})"
+    ],
+    "sample_749": [
+        ""
+    ],
+    "sample_750": [
+        "f(char_map = {'h': 'h', 'b': 'b', 'd': 'd'}\nfor ch in 'acefgijklmnopqstuvwx':\n    char_map[ch] = 'h'\nfor ch in 'yz':\n    char_map[ch] = 'b'\nfor ch in 'ei':\n    char_map[ch] = 'd'\nfor ch in 'fo':\n    char_map[ch] = 'h'\nfor ch in 'gk':\n    char_map[ch] = 'h'\nfor ch in 'lmn':\n    char_map[ch] = 'h'\nfor ch in 'op':\n    char_map[ch] = 'h'\nfor ch in 'qr':\n    char_map[ch] = 'h'\nfor ch in 'su':\n    char_map[ch] = 'h'\nfor ch in 'tv':\n    char_map[ch] = 'h'\nfor ch in 'w':\n    char_map[ch] = 'h'\nfor ch in 'x':\n    char_map[ch] = 'h'\nfor ch in 'y':\n    char_map[ch] = 'h'\nfor ch in 'z':\n    char_map[ch] = 'h'\nfor ch in 'a':\n    char_map[ch] = 'h'\nfor ch in 'c':\n    char_map[ch] = 'b'\nfor ch in 'e':\n    char_map[ch] = 'd'\nfor ch in 'p':\n    char_map[ch] = 'h'\nfor ch in 'r':\n    char_map[ch] = 'h'\nfor ch in 's':\n    char_map[ch] = 'h'\nfor ch in 't':\n    char_map[ch] = 'h'\nfor ch in 'u':\n    char_map[ch] = 'h'\nfor ch in 'v':\n    char_map[ch] = 'h'\nfor ch in 'w':\n    char_map[ch] = 'h'\nfor ch in 'x':\n    char_map[ch] = 'h'\nfor ch in 'y':\n    char_map[ch] = 'h'\nfor ch in 'a':\n    char_map[ch] = 'h'\nfor ch in 'c':\n    char_map[ch] = 'b')"
+    ],
+    "sample_751": [
+        ""
+    ],
+    "sample_752": [
+        "f('abc')"
+    ],
+    "sample_753": [
+        "f(bag = {0: [0]*5})"
+    ],
+    "sample_754": [
+        "f([2, 2, 4, 0, 7, 20257])"
+    ],
+    "sample_755": [
+        ""
+    ],
+    "sample_756": [
+        "f('a')"
+    ],
+    "sample_757": [
+        ""
+    ],
+    "sample_758": [
+        "f(def f(nums):\n    if nums[::-1] == nums:\n        return True\n    return False\nassert f([1, 2, 3]) == False)"
+    ],
+    "sample_759": [
+        "f('')"
+    ],
+    "sample_760": [
+        "f(d = {'k':0,'j':0,'h':0,'f':0})"
+    ],
+    "sample_761": [
+        "f([])"
+    ],
+    "sample_762": [
+        ""
+    ],
+    "sample_763": [
+        ""
+    ],
+    "sample_764": [
+        ""
+    ],
+    "sample_765": [
+        "f(def f(text):\n    return sum(1 for c in text if c.isdigit())\nassert f('123') == 3)"
+    ],
+    "sample_766": [
+        "f([0, 3])"
+    ],
+    "sample_767": [
+        "f('1 2 three')"
+    ],
+    "sample_768": [
+        ""
+    ],
+    "sample_769": [
+        "f('akar?iu')"
+    ],
+    "sample_770": [
+        ""
+    ],
+    "sample_771": [
+        ""
+    ],
+    "sample_772": [
+        "f(' DFA.')"
+    ],
+    "sample_773": [
+        "f(python\n[4, 2, 3])"
+    ],
+    "sample_774": [
+        "f(python\n23)"
+    ],
+    "sample_775": [
+        ""
+    ],
+    "sample_776": [
+        "f({1: 1})"
+    ],
+    "sample_777": [
+        ""
+    ],
+    "sample_778": [
+        ""
+    ],
+    "sample_779": [
+        "f('first second third fourth')"
+    ],
+    "sample_780": [
+        "f([2, 2, 2])"
+    ],
+    "sample_781": [
+        ""
+    ],
+    "sample_782": [
+        "f(def f(input):\n    for char in input:\n        if char.isupper():\n            return False\n    return True\nassert f('A') == False)"
+    ],
+    "sample_783": [
+        "f(def f(text, comparison):\n    length = len(comparison)\n    if length <= len(text):\n        for i in range(length):\n            if comparison[length - i - 1] != text[len(text) - i - 1]:\n                return i\n    return length\nassert f('a', 'a') == 0)"
+    ],
+    "sample_784": [
+        "f('read')"
+    ],
+    "sample_785": [
+        ""
+    ],
+    "sample_786": [
+        "f('p719kef')"
+    ],
+    "sample_787": [
+        ""
+    ],
+    "sample_788": [
+        "f('hello.txt')"
+    ],
+    "sample_789": [
+        ""
+    ],
+    "sample_790": [
+        "f(d = {'a': 'a'})"
+    ],
+    "sample_791": [
+        ""
+    ],
+    "sample_792": [
+        "f(['a', 'b'])"
+    ],
+    "sample_793": [
+        ""
+    ],
+    "sample_794": [
+        ""
+    ],
+    "sample_795": [
+        ""
+    ],
+    "sample_796": [
+        "f('fnuiyh')"
+    ],
+    "sample_797": [
+        "f({'a': 1, 'b': 2, 'c': 3})"
+    ],
+    "sample_798": [
+        ""
+    ],
+    "sample_799": [
+        ""
+    ]
+}

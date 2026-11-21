@@ -1,0 +1,2402 @@
+{
+    "sample_0": [
+        "[(6, 1), (2, 3), (1, 3), (1, 1)]"
+    ],
+    "sample_1": [
+        "{1: 1, 2: 1}"
+    ],
+    "sample_2": [
+        "'hello'"
+    ],
+    "sample_3": [
+        "'bcqksrut'"
+    ],
+    "sample_4": [
+        "'  '"
+    ],
+    "sample_5": [
+        "2"
+    ],
+    "sample_6": [
+        "[('a', 12), ('4', 52), ('11', 52), ('65', 34), ('74', 31)]"
+    ],
+    "sample_7": [
+        "[]"
+    ],
+    "sample_8": [
+        "'UPPER'"
+    ],
+    "sample_9": [
+        "True"
+    ],
+    "sample_10": [
+        "''"
+    ],
+    "sample_11": [
+        "{'foo': 'bar'}"
+    ],
+    "sample_12": [
+        "'If you want to live a happy life!'"
+    ],
+    "sample_13": [
+        "3"
+    ],
+    "sample_14": [
+        "'POOOP'"
+    ],
+    "sample_15": [
+        "'ZNU KGD JW LNT'"
+    ],
+    "sample_16": [
+        "'zejroh'"
+    ],
+    "sample_17": [
+        "-1"
+    ],
+    "sample_18": [
+        "[3, 4, 5, 2, 1, 0]"
+    ],
+    "sample_19": [
+        "\"sdasdnakjsda80\""
+    ],
+    "sample_20": [
+        "',swa'"
+    ],
+    "sample_21": [
+        "[1, 1, 2, 2, 2, 2]"
+    ],
+    "sample_22": [
+        "0"
+    ],
+    "sample_23": [
+        "'new-medium-performing-application - XQuery 2'"
+    ],
+    "sample_24": [
+        "[35, 45, 3, 61, 39, 47]"
+    ],
+    "sample_25": [
+        "{\"l\": 1, \"t\": 2}"
+    ],
+    "sample_26": [
+        "1"
+    ],
+    "sample_27": [
+        "True"
+    ],
+    "sample_28": [
+        "True"
+    ],
+    "sample_29": [
+        "'123314'"
+    ],
+    "sample_30": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"array\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": null, \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"List\", \"elts\": [], \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"elem\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"array\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"If\", \"test\": {\"node_type\": \"BoolOp\", \"op\": {\"node_type\": \"Or\", \"fields\": []}, \"values\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"elem\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"isascii\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}, {\"node_type\": \"BoolOp\", \"op\": {\"node_type\": \"And\", \"fields\": []}, \"values\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"isinstance\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"elem\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, {\"node_type\": \"Name\", \"id\": \"int\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}, {\"node_type\": \"UnaryOp\", \"op\": {\"node_type\": \"Not\", \"fields\": []}, \"operand\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"str\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"abs\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"elem\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"keywords\": []}, \"attr\": \"isascii\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}}]}}]}}, \"body\": [{\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"append\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"elem\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"orelse\": []}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nTracing execution:\n- The function iterates over each element in the input array.\n- For each element, it checks if the element is ASCII or if it's an integer and its absolute value's string representation is not ASCII.\n- If the condition is true, it appends the element to the result list.\n- The function returns the result list.\n\nGiven the input [\"a\", \"b\", \"c\"], all elements are ASCII, so the result list will contain all elements: [\"a\", \"b\", \"c\"]."
+    ],
+    "sample_31": [
+        "3"
+    ],
+    "sample_32": [
+        "'volume;l'"
+    ],
+    "sample_33": [
+        "'{{5: [5], 2: [2, 2], 7: [7], 3: [3]}}'"
+    ],
+    "sample_34": [
+        "[1, 2, 5, 6, 7, 8, 21]"
+    ],
+    "sample_35": [
+        "items = [\" bBb \", \" BaB \", \" bB\", \" bBbB \", \" bbb\"]\npattern = \" B \"\n\nresult = []\nfor text in items:\n    pos = text.rfind(pattern)\n    if pos >= 0:\n        result.append(pos)\n\n# After first iteration:\ntext = \" bBb \"\npos = text.rfind(\" B \")\nif pos >= 0:\n    result.append(pos)\n# pos = 0, append 0\n\n# After second iteration:\ntext = \" BaB \"\npos = text.rfind(\" B \")\nif pos >= 0:\n    result.append(pos)\n# pos = 3, append 3\n\n# After third iteration:\ntext = \" bB\"\npos = text.rfind(\" B \")\nif pos >= 0:\n    result.append(pos)\n# pos = 1, append 1\n\n# After fourth iteration:\ntext = \" bBbB \"\npos = text.rfind(\" B \")\nif pos >= 0:\n    result.append(pos)\n# pos = 4, append 4\n\n# After fifth iteration:\ntext = \" bbb\"\npos = text.rfind(\" B \")\nif pos >= 0:\n    result.append(pos)\n# pos = -1, do not append\n\nreturn result"
+    ],
+    "sample_36": [
+        "''"
+    ],
+    "sample_37": [
+        "['123', '23', '3', '']"
+    ],
+    "sample_38": [
+        "'OneErrorBuzzBmm'"
+    ],
+    "sample_39": [
+        "0"
+    ],
+    "sample_40": [
+        "\"the cow goes moo##\""
+    ],
+    "sample_41": [
+        "[92, 58, 21]"
+    ],
+    "sample_42": [
+        "[8, 6, 4, 2, 4, -2, 8, 4]"
+    ],
+    "sample_43": [
+        "-1"
+    ],
+    "sample_44": [
+        "'z*n+o*h'"
+    ],
+    "sample_45": [
+        "2"
+    ],
+    "sample_46": [
+        "'hello'"
+    ],
+    "sample_47": [
+        "True"
+    ],
+    "sample_48": [
+        "\"\""
+    ],
+    "sample_49": [
+        "'816'"
+    ],
+    "sample_50": [
+        "[1, 1, 1, 1]"
+    ],
+    "sample_51": [
+        "20"
+    ],
+    "sample_52": [
+        "'iq9d27'"
+    ],
+    "sample_53": [
+        "['b', 'c', 'd', 'e', 'f']"
+    ],
+    "sample_54": [
+        "1"
+    ],
+    "sample_55": [
+        "[89, 43, 17, 14, 8, 4]"
+    ],
+    "sample_56": [
+        "True"
+    ],
+    "sample_57": [
+        "0"
+    ],
+    "sample_58": [
+        ""
+    ],
+    "sample_59": [
+        "'hi'"
+    ],
+    "sample_60": [
+        "'W'"
+    ],
+    "sample_61": [
+        "'nada'"
+    ],
+    "sample_62": [
+        "('books', 'eating', 'excitement', 'piano')"
+    ],
+    "sample_63": [
+        "'dbtdabdahesyehu'"
+    ],
+    "sample_64": [
+        "' 7 7 7 7 7'"
+    ],
+    "sample_65": [
+        "3"
+    ],
+    "sample_66": [
+        "'ppy'"
+    ],
+    "sample_67": [
+        "'6,6,8'"
+    ],
+    "sample_68": [
+        "'omeunhwpvr.dq'"
+    ],
+    "sample_69": [
+        "'Name unknown'"
+    ],
+    "sample_70": [
+        "96"
+    ],
+    "sample_71": [
+        "{1: 2, 3: 4, 5: 6, 7: 8, 9: 10}"
+    ],
+    "sample_72": [
+        "True"
+    ],
+    "sample_73": [
+        "(3, 4)"
+    ],
+    "sample_74": [
+        "[44, 34, 23, 82, 15, 24, 11, 63, 99]"
+    ],
+    "sample_75": [
+        "5"
+    ],
+    "sample_76": [
+        "[10, 3, 2, 2, 0, 0, 0, 0, 0, 0]"
+    ],
+    "sample_77": [
+        "'ohh,u'"
+    ],
+    "sample_78": [
+        "'lowercase'"
+    ],
+    "sample_79": [
+        "'1,2,3,4'"
+    ],
+    "sample_80": [
+        "'ba'"
+    ],
+    "sample_81": [
+        "[('Bulls', 23), ('White Sox', 45)]"
+    ],
+    "sample_82": [
+        "True"
+    ],
+    "sample_83": [
+        "1:1"
+    ],
+    "sample_84": [
+        "'new mef ofme bdrily'"
+    ],
+    "sample_85": [
+        "[3, 4.5, 4.5]"
+    ],
+    "sample_86": [
+        "'sdfs'"
+    ],
+    "sample_87": [
+        "'3219-1-2'"
+    ],
+    "sample_88": [
+        "\"ll\""
+    ],
+    "sample_89": [
+        "'o'"
+    ],
+    "sample_90": [
+        "[[1, 2, 3], [], [1, 2, 3]]"
+    ],
+    "sample_91": [
+        "['1', '2', 'a', 'b', 'x', 'y']"
+    ],
+    "sample_92": [
+        "True"
+    ],
+    "sample_93": [
+        "'qiiq!'"
+    ],
+    "sample_94": [
+        "{'w': 5, 'wi': 10, 'b': 3}"
+    ],
+    "sample_95": [
+        "{'fr': 'AAA'}"
+    ],
+    "sample_96": [
+        "False"
+    ],
+    "sample_97": [
+        "True"
+    ],
+    "sample_98": [
+        "3"
+    ],
+    "sample_99": [
+        "'aa___bb'"
+    ],
+    "sample_100": [
+        "{'1': 'a', '1': 'b'}"
+    ],
+    "sample_101": [
+        "[-4, 4, 1, 0]"
+    ],
+    "sample_102": [
+        "[0, 1, 2, 3, 4, 5]"
+    ],
+    "sample_103": [
+        "'abcdefghij'"
+    ],
+    "sample_104": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"text\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"keywords\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Dict\", \"keys\": [], \"values\": []}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"char\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"text\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"char\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"get\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"char\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, {\"node_type\": \"Constant\", \"value\": 0, \"kind\": null}}], \"op\": {\"node_type\": \"Add\", \"fields\": []}}, \"type_comment\": null}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"key\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"If\", \"test\": {\"node_type\": \"Compare\", \"left\": {\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"key\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ops\": [{\"node_type\": \"Gt\", \"fields\": []}}, {\"node_type\": \"Gt\", \"fields\": []}}], \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"key\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Constant\", \"value\": 1, \"kind\": null}, \"type_comment\": null}}], \"orelse\": []}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}}"
+    ],
+    "sample_105": [
+        "\"Permission Is Granted\""
+    ],
+    "sample_106": [
+        ""
+    ],
+    "sample_107": [
+        "'UA6HAJQ'"
+    ],
+    "sample_108": [
+        "0"
+    ],
+    "sample_109": [
+        "[9, 1, 0, 1, 1]"
+    ],
+    "sample_110": [
+        "1"
+    ],
+    "sample_111": [
+        "(83, 4)"
+    ],
+    "sample_112": [
+        "'LittleRedRidingHood'"
+    ],
+    "sample_113": [
+        "'987YhnsHAsHd 93275YrgSbGbSshFbsfB'"
+    ],
+    "sample_114": [
+        "['a', '.', 'b']"
+    ],
+    "sample_115": [
+        "b'os; agx5;'"
+    ],
+    "sample_116": [
+        "{}"
+    ],
+    "sample_117": [
+        "1"
+    ],
+    "sample_118": [
+        "''"
+    ],
+    "sample_119": [
+        "\"VsNlYgLtAw\""
+    ],
+    "sample_120": [
+        "{}"
+    ],
+    "sample_121": [
+        "'1'"
+    ],
+    "sample_122": [
+        "'Nuva'"
+    ],
+    "sample_123": [
+        "[1, 2, 3, 5, 6, 8]"
+    ],
+    "sample_124": [
+        "''"
+    ],
+    "sample_125": [
+        "'Leap and the net will appear'"
+    ],
+    "sample_126": [
+        "'kkxkxxfck'"
+    ],
+    "sample_127": [
+        "3"
+    ],
+    "sample_128": [
+        "'ammotH'"
+    ],
+    "sample_129": [
+        ""
+    ],
+    "sample_130": [
+        "'{}={}', '{1}={0}'[1].format('l', 4, 'h', 6, 'o', 9)"
+    ],
+    "sample_131": [
+        "3"
+    ],
+    "sample_132": [
+        "'abc'"
+    ],
+    "sample_133": [
+        "[0, 2, 6, 0]"
+    ],
+    "sample_134": [
+        "'11040' + '372359'"
+    ],
+    "sample_135": [
+        "['Russia', 'Kazakhstan']"
+    ],
+    "sample_136": [
+        "' a \\nbc\\n \\nd\\n ef '"
+    ],
+    "sample_137": [
+        "[3, 2]"
+    ],
+    "sample_138": [
+        "'omn rtt'"
+    ],
+    "sample_139": [
+        "[1, 2, 1, 1, 1, 2]"
+    ],
+    "sample_140": [
+        "'Hey'"
+    ],
+    "sample_141": [
+        "[1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1]"
+    ],
+    "sample_142": [
+        "'hyfpdk'"
+    ],
+    "sample_143": [
+        "True"
+    ],
+    "sample_144": [
+        "[]"
+    ],
+    "sample_145": [
+        "8.5"
+    ],
+    "sample_146": [
+        "[1, 2, 3, 4, 6, 7, 8, 9, 10]"
+    ],
+    "sample_147": [
+        "[1, 1]"
+    ],
+    "sample_148": [
+        "'2io 12 tfiqr.'"
+    ],
+    "sample_149": [
+        ""
+    ],
+    "sample_150": [
+        "[-2, 4, -4, 4, -4]"
+    ],
+    "sample_151": [
+        ""
+    ],
+    "sample_152": [
+        "20"
+    ],
+    "sample_153": [
+        "True"
+    ],
+    "sample_154": [
+        "'Here *  There  Hello'"
+    ],
+    "sample_155": [
+        "'dskjs\\nhjcdjnxhjicnn'"
+    ],
+    "sample_156": [
+        "'tqzy'"
+    ],
+    "sample_157": [
+        "3"
+    ],
+    "sample_158": [
+        "[3, 4, 6, -2, 5]"
+    ],
+    "sample_159": [
+        "'GIMTR'"
+    ],
+    "sample_160": [
+        "{}"
+    ],
+    "sample_161": [
+        "'rinpxdifj'"
+    ],
+    "sample_162": [
+        "'BSWIFT'"
+    ],
+    "sample_163": [
+        "'w)))))'"
+    ],
+    "sample_164": [
+        "[0, 1, 3]"
+    ],
+    "sample_165": [
+        "True"
+    ],
+    "sample_166": [
+        "{}"
+    ],
+    "sample_167": [
+        "'aaQWbbQWccQWde'"
+    ],
+    "sample_168": [
+        "'painb'"
+    ],
+    "sample_169": [
+        "'++taole++'"
+    ],
+    "sample_170": [
+        "2"
+    ],
+    "sample_171": [
+        "[3, 4]"
+    ],
+    "sample_172": [
+        ""
+    ],
+    "sample_173": [
+        "[4, 6, 8, 8, 5]"
+    ],
+    "sample_174": [
+        "[1, 3, 2]"
+    ],
+    "sample_175": [
+        "'\\n '"
+    ],
+    "sample_176": [
+        "'some text'"
+    ],
+    "sample_177": [
+        "'HeY dUdE tHiS nD^ &*&ThIs@#'"
+    ],
+    "sample_178": [
+        "[2, 2, 2, 2]"
+    ],
+    "sample_179": [
+        "[7, 1, 2, 6, 0, 2, 2, 1, 7, 6, 0]"
+    ],
+    "sample_180": [
+        "[5, 3, 8, 8]"
+    ],
+    "sample_181": [
+        "['329kn12a23', 6]"
+    ],
+    "sample_182": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"dic\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"keywords\": []}}, \"body\": [{\"node_type\": \"Return\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"sorted\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"dic\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"items\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}}], \"keywords\": []}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_183": [
+        "['echo', 'hello!!!', 'nice!']"
+    ],
+    "sample_184": [
+        "[1, 2]"
+    ],
+    "sample_185": [
+        "[7, 9, 11, 12, 14, 16]"
+    ],
+    "sample_186": [
+        "'pvtso'"
+    ],
+    "sample_187": [
+        "39"
+    ],
+    "sample_188": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"strings\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": null, \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"new_strings\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"List\", \"elts\": [], \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"strings\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"first_two\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Slice\", \"lower\": null, \"upper\": {\"node_type\": \"Constant\", \"value\": 2, \"kind\": null}, \"step\": null}}, \"type_comment\": null}}, {\"node_type\": \"If\", \"test\": {\"node_type\": \"BoolOp\", \"op\": {\"node_type\": \"Or\", \"kind\": null}, \"values\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"first_two\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"startswith\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Constant\", \"value\": \"a\", \"kind\": null}}], {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"first_two\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"startswith\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Constant\", \"value\": \"p\", \"kind\": null}}]}}, \"body\": [{\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"new_strings\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"append\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"first_two\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"orelse\": []}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"new_strings\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nTracing execution:\n- For each string in [\"a\", \"b\", \"car\", \"d\"]:\n  - \"a\": first_two = \"a\", starts with \"a\" or \"p\", append \"a\" to new_strings\n  - \"b\": first_two = \"b\", does not start with \"a\" or \"p\", skip\n  - \"car\": first_two = \"ca\", does not start with \"a\" or \"p\", skip\n  - \"d\": first_two = \"d\", does not start with \"a\" or \"p\", skip\n\nResult: new_strings = ['a']"
+    ],
+    "sample_189": [
+        "\"{{{{}}}}}\""
+    ],
+    "sample_190": [
+        "'jioic'"
+    ],
+    "sample_191": [
+        "False"
+    ],
+    "sample_192": [
+        "'klcdma:ri'"
+    ],
+    "sample_193": [
+        "'1:1'"
+    ],
+    "sample_194": [
+        "[[[]], [5, 6, 2, 3], [1, 9, 5, 6]]"
+    ],
+    "sample_195": [
+        "'ilfdoirwirmtoibsac '"
+    ],
+    "sample_196": [
+        "'mixed'"
+    ],
+    "sample_197": [
+        "'1 0'"
+    ],
+    "sample_198": [
+        "'fsmjsmt'"
+    ],
+    "sample_199": [
+        "'!@#!@#$$@##'"
+    ],
+    "sample_200": [
+        "'housejao'"
+    ],
+    "sample_201": [
+        "'4251'"
+    ],
+    "sample_202": [
+        "[15, 15, 1, 2]"
+    ],
+    "sample_203": [
+        "set()"
+    ],
+    "sample_204": [
+        "['m', '.']"
+    ],
+    "sample_205": [
+        "\"fiu\""
+    ],
+    "sample_206": [
+        "'hello world!'"
+    ],
+    "sample_207": [
+        "{'brown': 2, 'blue': 5, 'bright': 4}"
+    ],
+    "sample_208": [
+        "['1', '2', '3', 'c', 'a', 't', 'd', 'd', 'e', 'e']"
+    ],
+    "sample_209": [
+        "'fulhxhzpnyif'"
+    ],
+    "sample_210": [
+        "48"
+    ],
+    "sample_211": [
+        "3"
+    ],
+    "sample_212": [
+        "[3, 6, 2, 7, -9, -3, 1]"
+    ],
+    "sample_213": [
+        "'[ac]'"
+    ],
+    "sample_214": [
+        "7"
+    ],
+    "sample_215": [
+        "')'"
+    ],
+    "sample_216": [
+        "2"
+    ],
+    "sample_217": [
+        "\"ascii encoded is allowed for this language\""
+    ],
+    "sample_218": [
+        "'abcaabababcaabab'"
+    ],
+    "sample_219": [
+        "True"
+    ],
+    "sample_220": [
+        "'c'"
+    ],
+    "sample_221": [
+        "'5.fc24bpxa'"
+    ],
+    "sample_222": [
+        "'0b'"
+    ],
+    "sample_223": [
+        "3"
+    ],
+    "sample_224": [
+        "{'23': 123}"
+    ],
+    "sample_225": [
+        "False"
+    ],
+    "sample_226": [
+        "[1, 3, 3]"
+    ],
+    "sample_227": [
+        "'MANOLO'"
+    ],
+    "sample_228": [
+        "'##llthhh##saflapkphthswp'"
+    ],
+    "sample_229": [
+        "['9', 'm', 'mA', 'Lk', '10K', '2', '2', '2']"
+    ],
+    "sample_230": [
+        "'qzo0x1'"
+    ],
+    "sample_231": [
+        "2"
+    ],
+    "sample_232": [
+        "'fseynvd'"
+    ],
+    "sample_233": [
+        "[3, 2, 1]"
+    ],
+    "sample_234": [
+        "1"
+    ],
+    "sample_235": [
+        "[]"
+    ],
+    "sample_236": [
+        "'ac8ac8qk6qk69wg9wg'"
+    ],
+    "sample_237": [
+        "'uzlwaqiaj'"
+    ],
+    "sample_238": [
+        "[1, 9, 4]"
+    ],
+    "sample_239": [
+        "'1cos '"
+    ],
+    "sample_240": [
+        "'3.21'"
+    ],
+    "sample_241": [
+        "' CW'"
+    ],
+    "sample_242": [
+        "\"udhv zcvi nhtnfyd :erwuyawa\""
+    ],
+    "sample_243": [
+        "False"
+    ],
+    "sample_244": [
+        "'BC1tyBC1ty'"
+    ],
+    "sample_245": [
+        "python\n['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'all_uppercased']"
+    ],
+    "sample_246": [
+        "3"
+    ],
+    "sample_247": [
+        "\"yes\""
+    ],
+    "sample_248": [
+        "[666, 666]"
+    ],
+    "sample_249": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"arg\": \"f\", \"posonlyargs\": [], \"vararg\": null, \"kwonlyargs\": [], \"kw_defaults\": [], \"kwarg\": null, \"defaults\": []}, \"body\": [{\"type\": \"Assign\", \"targets\": [{\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Store\", \"value\": null}}], \"value\": {\"type\": \"Dict\", \"keys\": [], \"values\": []}, \"type_comment\": null}, {\"type\": \"For\", \"target\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}}}, \"iter\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}, \"body\": [{\"type\": \"If\", \"test\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\":_type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"attr\": \"islower\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"body\": [{\"type\": \"Assign\", \"targets\": [{\"type\": \"Subscript\", \"id\": \"count\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"BinOp\", \"left\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}}, \"attr\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}}, \"ops\": [{\"type\": \"Add\", \"fields\": {}}], \"right\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": {}, \"kind\": null}}}}, \"attr\": \"get\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"args\": [{\"type\": \"Constant\", \"value\": 0, \"kind\": null}}}}}}, {\"type\": \"Assign\", \"targets\": [{\"type\": \"Subscript\", \"id\": \"count\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"BinOp\", \"left\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}}, \"attr\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}}, \"ops\": [{\"type\": \"Add\", \"fields\": {}}], \"right\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": {}, \"kind\": null}}}}, \"attr\": \"get\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"F\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"args\": [{\"type\": \"Constant\", \"value\": 0, \"kind\": null}}}}}}], \"orelse\": [{\"type\": \"Assign\", \"targets\": [{\"type\": \"Subscript\", \"id\": \"count\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"lower\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"BinOp\", \"left\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}}, \"attr\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"lower\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}}, \"ops\": [{\"type\": \"Add\", \"fields\": {}}], \"right\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": {}, \"kind\": null}}}}, \"attr\": \"get\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"lower\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"args\": [{\"type\": \"Constant\", \"value\": 0, \"kind\": null}}}}}}, {\"type\": \"Assign\", \"targets\": [{\"type\": \"Subscript\", \"id\": \"count\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"BinOp\", \"left\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"s\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"FSA\", \"kind\": null}}}}, \"attr\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}}, \"ops\": [{\"type\": \"Add\", \"fields\": {}}], \"right\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": {}, \"kind\": null}}}}, \"attr\": \"get\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Name\", \"id\": \"i\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"A\", \"kind\": null}}}}, \"attr\": \"upper\", \"ctx\": {\"type\": \"Load\", \"value\": {\"type\": \"Constant\", \"value\": \"\", \"kind\": null}}}}, \"args\": [{\"type\": \"Constant\", \"value\": 0, \"kind\": null}}}}}}]}}], \"orelse\": [], \"type_comment\": null}}, {\"type\": \"Return\", \"value\": {\"type\": \"Name\", \"id\": \"count\", \"ctx\": {\"type\": \"Load\", \"value\": null}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}}"
+    ],
+    "sample_250": [
+        "'laceAwwlA'"
+    ],
+    "sample_251": [
+        "'+353Marie;+353Nelson;+353Oscar'"
+    ],
+    "sample_252": [
+        "'\\\\foo'"
+    ],
+    "sample_253": [
+        "'umwwfv'"
+    ],
+    "sample_254": [
+        "'lower case'"
+    ],
+    "sample_255": [
+        "'j'"
+    ],
+    "sample_256": [
+        "1"
+    ],
+    "sample_257": [
+        "[['Hello', 'World'], ['I', 'am', 'String']]"
+    ],
+    "sample_258": [
+        "[1, 2, 3, 7, 9, 8, 2, 1]"
+    ],
+    "sample_259": [
+        ""
+    ],
+    "sample_260": [
+        "[1, 2, 3, 6, 4, 5, 6]"
+    ],
+    "sample_261": [
+        "[2, 3]"
+    ],
+    "sample_262": [
+        "\"BB\""
+    ],
+    "sample_263": [
+        "['gloss', 'banana', 'barn', 'lawn']"
+    ],
+    "sample_264": [
+        "'pAperA'"
+    ],
+    "sample_265": [
+        "{1: 2}"
+    ],
+    "sample_266": [
+        "[2, 3, 3, 4, 6, -2]"
+    ],
+    "sample_267": [
+        "'sowpf'"
+    ],
+    "sample_268": [
+        "' h grateful/ k'"
+    ],
+    "sample_269": [
+        "['0', '0', '0', '0', '0', '0']"
+    ],
+    "sample_270": [
+        "{}"
+    ],
+    "sample_271": [
+        "'ufh'"
+    ],
+    "sample_272": [
+        "[9, 7, 5, 3, 1, 2, 4, 6, 8, 0, 9, 7, 5, 3, 1, 2, 4, 6, 8, 0, 9, 7, 5, 3, 1, 2, 4, 6, 8, 0]"
+    ],
+    "sample_273": [
+        "'NET'"
+    ],
+    "sample_274": [
+        "6"
+    ],
+    "sample_275": [
+        "{'a': -1, 'b': 0, 'c': 1}"
+    ],
+    "sample_276": [
+        "[0]"
+    ],
+    "sample_277": [
+        "[4, 3, 2, 1]"
+    ],
+    "sample_278": [
+        "{0: [], 132: [5, 32, 997]}"
+    ],
+    "sample_279": [
+        "''"
+    ],
+    "sample_280": [
+        "'00000000 00000000 01101100 01100101 01101110'"
+    ],
+    "sample_281": [
+        "{1: 2, 3: 4, 5: 6}"
+    ],
+    "sample_282": [
+        "7"
+    ],
+    "sample_283": [
+        "'Black Panther'"
+    ],
+    "sample_284": [
+        "'estest'"
+    ],
+    "sample_285": [
+        "1"
+    ],
+    "sample_286": [
+        "[1, 2, 11, 4, 3, 5, 6, 7, 8, 9, 10]"
+    ],
+    "sample_287": [
+        "'pineapple'"
+    ],
+    "sample_288": [
+        "[(1, 3), (4, 555), (12, 6), (55, 4), (71, 7), (99, 21)]"
+    ],
+    "sample_289": [
+        "'148: b'148''"
+    ],
+    "sample_290": [
+        "'ixaaaby'"
+    ],
+    "sample_291": [
+        "{'a': 'a'}"
+    ],
+    "sample_292": [
+        "'5***23***'"
+    ],
+    "sample_293": [
+        "True"
+    ],
+    "sample_294": [
+        "'x$2xz&5H3*1a@#a*1hris'"
+    ],
+    "sample_295": [
+        "['pear', 'banana', 'orange']"
+    ],
+    "sample_296": [
+        "'https://www.ekapusta.com/image/url'"
+    ],
+    "sample_297": [
+        "'Not found'"
+    ],
+    "sample_298": [
+        "'hello world is fun.'"
+    ],
+    "sample_299": [
+        "'kstaov'"
+    ],
+    "sample_300": [
+        "[1, 3, 3]"
+    ],
+    "sample_301": [
+        "python\n[0, 0, 2, 2, 2, 2, 6, 6, 6, 6, 6, 6, -1, -1, -2, -2, -2, -2]"
+    ],
+    "sample_302": [
+        ""
+    ],
+    "sample_303": [
+        "'jklbmn'"
+    ],
+    "sample_304": [
+        "{16: 6, 18: 6}"
+    ],
+    "sample_305": [
+        "'ohseto'"
+    ],
+    "sample_306": [
+        "[0, 1, 2, 6]"
+    ],
+    "sample_307": [
+        "'p|xc|z|ny|f'"
+    ],
+    "sample_308": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"strings\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": null, \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"occurances\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Dict\", \"keys\": [], \"values\": []}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"strings\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"If\", \"test\": {\"node_type\": \"Compare\", \"left\": {\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ops\": [{\"node_type\": \"NotIn\", \"fields\": {}}], \"comparators\": [{\"node_type\": \"Name\", \"id\": \"occurances\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}]}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"id\": {\"node_type\": \"Name\", \"id\": \"occurances\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, {\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}]} \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"strings\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"count\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"string\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}, \"type_comment\": null}}], \"orelse\": []}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"occurances\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nGiven input: [\"La\", \"Q\", \"9\", \"La\", \"La\"]\nExecution:\n1. Initialize occurances: {}\n2. Iterate over strings:\n   - \"La\" not in occurances, count in strings: [\"La\", \"Q\", \"9\", \"La\", \"La\"] = 3, occurances = {\"La\": 3}\n   - \"Q\" not in occurances, count in strings: [\"La\", \"Q\", \"9\", \"La\", \"La\"] = 1, occurances = {\"La\": 3, \"Q\": 1}\n   - \"9\" not in occurances, count in strings: [\"La\", \"Q\", \"9\", \"La\", \"La\"] = 1, occurances = {\"La\": 3, \"Q\": 1, \"9\": 1}\n3. Return occurances = {\"La\": 3, \"Q\": 1, \"9\": 1}"
+    ],
+    "sample_309": [
+        "'osax osax'"
+    ],
+    "sample_310": [
+        "'__1.0r0a_j6__6'"
+    ],
+    "sample_311": [
+        "'no'"
+    ],
+    "sample_312": [
+        "True"
+    ],
+    "sample_313": [
+        "'urecord======'"
+    ],
+    "sample_314": [
+        "'105 -90 244'"
+    ],
+    "sample_315": [
+        "czy,z"
+    ],
+    "sample_316": [
+        "'| i | am | your | father |'"
+    ],
+    "sample_317": [
+        "' vup u zwwo oihee amuwuuw! '"
+    ],
+    "sample_318": [
+        "3"
+    ],
+    "sample_319": [
+        "5"
+    ],
+    "sample_320": [
+        "'USArs'"
+    ],
+    "sample_321": [
+        "{'desciduous': 2}"
+    ],
+    "sample_322": [
+        "['lsi', 's', 't', 't', 'd']"
+    ],
+    "sample_323": [
+        "3"
+    ],
+    "sample_324": [
+        "[]"
+    ],
+    "sample_325": [
+        "True"
+    ],
+    "sample_326": [
+        "4"
+    ],
+    "sample_327": [
+        "[3, -7, 1, 3]"
+    ],
+    "sample_328": [
+        "[1, 2, 3, 1, 2, 3]"
+    ],
+    "sample_329": [
+        "True"
+    ],
+    "sample_330": [
+        "'1 2 4'"
+    ],
+    "sample_331": [
+        "-1"
+    ],
+    "sample_332": [
+        "[0, 0, 0, 0, 0, 0]"
+    ],
+    "sample_333": [
+        "3"
+    ],
+    "sample_334": [
+        "'00nU 9 rCSAzw lpA5BOsizLi7rlVr'"
+    ],
+    "sample_335": [
+        "'sjbrfqmw'"
+    ],
+    "sample_336": [
+        "'234dsfssdfs3333'"
+    ],
+    "sample_337": [
+        "\"5LL6\""
+    ],
+    "sample_338": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"my_dict\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"keywords\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Dict\", \"keys\": [], \"values\": []}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Tuple\", \"elts\": [{\"node_type\": \"Name\", \"id\": \"k\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, {\"node_type\": \"Name\", \"id\": \"v\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"my_dict\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"items\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"v\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Name\", \"id\": \"k\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_339": [
+        "3"
+    ],
+    "sample_340": [
+        "'ejHkDpVG'"
+    ],
+    "sample_341": [
+        "{}"
+    ],
+    "sample_342": [
+        "True"
+    ],
+    "sample_343": [
+        "python\n[[1, 2, 3], [1, 2], 1, [1, 2, 3], 3, [2, 1]]"
+    ],
+    "sample_344": [
+        "[2, 4, 6, 8, 15]"
+    ],
+    "sample_345": [
+        "'ml', 'mv'"
+    ],
+    "sample_346": [
+        "True"
+    ],
+    "sample_347": [
+        "'hhzccwwzz'"
+    ],
+    "sample_348": [
+        "{563: 555, 133: None}"
+    ],
+    "sample_349": [
+        "{'noeohqhk': 623}"
+    ],
+    "sample_350": [
+        "[1, 2, 3]"
+    ],
+    "sample_351": [
+        "'a_A_b_BL3 '"
+    ],
+    "sample_352": [
+        "-5"
+    ],
+    "sample_353": [
+        "3"
+    ],
+    "sample_354": [
+        "'!!!'"
+    ],
+    "sample_355": [
+        "'John '"
+    ],
+    "sample_356": [
+        "[1, 2]"
+    ],
+    "sample_357": [
+        "'werc'"
+    ],
+    "sample_358": [
+        "'burger'"
+    ],
+    "sample_359": [
+        "['dZwbSSS', 'wijHeee', 'qluVoooo', 'dxjxbFFFF']"
+    ],
+    "sample_360": [
+        "'ggggggggggggggggggg'"
+    ],
+    "sample_361": [
+        "2"
+    ],
+    "sample_362": [
+        "'razugizoernmg'"
+    ],
+    "sample_363": [
+        "[1]"
+    ],
+    "sample_364": [
+        "[[3, True], [1, False]]"
+    ],
+    "sample_365": [
+        "def f(n, s):\n    if s.endswith(n):\n        pre, _ = s.rsplit(n, 1)\n        return pre + n + s[len(n):]\n    return s"
+    ],
+    "sample_366": [
+        "''"
+    ],
+    "sample_367": [
+        "[6, 2, 1, 4]"
+    ],
+    "sample_368": [
+        "'4 43 432 4327 4327 4327'"
+    ],
+    "sample_369": [
+        "\"str\""
+    ],
+    "sample_370": [
+        "True"
+    ],
+    "sample_371": [
+        "21"
+    ],
+    "sample_372": [
+        "['v,']"
+    ],
+    "sample_373": [
+        "[1, 2, 100]"
+    ],
+    "sample_374": [
+        "['eezz', 'zzzz']"
+    ],
+    "sample_375": [
+        "'sierizam'"
+    ],
+    "sample_376": [
+        "' programmers'"
+    ],
+    "sample_377": [
+        "\"BYE, NO, WAY\""
+    ],
+    "sample_378": [
+        "'No such key!'"
+    ],
+    "sample_379": [
+        "True"
+    ],
+    "sample_380": [
+        "'xxarczx'"
+    ],
+    "sample_381": [
+        "'00119'"
+    ],
+    "sample_382": [
+        "'12 Rwrepny 15 Qltuf'"
+    ],
+    "sample_383": [
+        "'hello'"
+    ],
+    "sample_384": [
+        "'los'"
+    ],
+    "sample_385": [
+        "[0, 2, 2]"
+    ],
+    "sample_386": [
+        "\"Done!\""
+    ],
+    "sample_387": [
+        "[3, 0, 1, 2]"
+    ],
+    "sample_388": [
+        "'28in'"
+    ],
+    "sample_389": [
+        "['1', 'a', 'm', 'm', 'o', 'n']"
+    ],
+    "sample_390": [
+        "0"
+    ],
+    "sample_391": [
+        "['+', '9', '+', 'r', '+']"
+    ],
+    "sample_392": [
+        "'ALL UPPERCASE'"
+    ],
+    "sample_393": [
+        "'---a---l---c------s---a------'"
+    ],
+    "sample_394": [
+        "1"
+    ],
+    "sample_395": [
+        "0"
+    ],
+    "sample_396": [
+        "{}"
+    ],
+    "sample_397": [
+        "{'x': 0, 'u': 0, 'w': 0, 'j': 0, 3: 0, 6: 0}"
+    ],
+    "sample_398": [
+        "{'2': ['0', '1'], '0': ['2'], '1': ['0', '1']}"
+    ],
+    "sample_399": [
+        "'adddo'"
+    ],
+    "sample_400": [
+        "''"
+    ],
+    "sample_401": [
+        "'math'"
+    ],
+    "sample_402": [
+        "{}"
+    ],
+    "sample_403": [
+        "3"
+    ],
+    "sample_404": [
+        "6"
+    ],
+    "sample_405": [
+        "[1, 2, 3, 4, 5, 6]"
+    ],
+    "sample_406": [
+        "True"
+    ],
+    "sample_407": [
+        "3"
+    ],
+    "sample_408": [
+        "[-1, 2, -7, 4, 0, 6, -4]"
+    ],
+    "sample_409": [
+        "'Querist'"
+    ],
+    "sample_410": [
+        "[1, 1, 3, -1, 1, -2, 6, 6]"
+    ],
+    "sample_411": [
+        "True"
+    ],
+    "sample_412": [
+        "5"
+    ],
+    "sample_413": [
+        "'bcw'"
+    ],
+    "sample_414": [
+        "{'X': ['Y', 'X']}"
+    ],
+    "sample_415": [
+        "None"
+    ],
+    "sample_416": [
+        "'1y1r1f 1w1s1f 1g1dy1r 1l1u1l 1y1b1a 1p1q'"
+    ],
+    "sample_417": [
+        "[7, 8]"
+    ],
+    "sample_418": [
+        "'qqqq#qqq#qqqq'"
+    ],
+    "sample_419": [
+        "'mmf'"
+    ],
+    "sample_420": [
+        "True"
+    ],
+    "sample_421": [
+        "\"try.\""
+    ],
+    "sample_422": [
+        "[1, 4, 1]"
+    ],
+    "sample_423": [
+        "[4, 2, 5, 1, 3, 2]"
+    ],
+    "sample_424": [
+        "\"akers of a Statement\""
+    ],
+    "sample_425": [
+        "['/', 'CL44', '     ']"
+    ],
+    "sample_426": [
+        "[1, 2, 3, 8]"
+    ],
+    "sample_427": [
+        "'as'"
+    ],
+    "sample_428": [
+        "[]"
+    ],
+    "sample_429": [
+        "[('5', 1), ('abc', 2), ('defghi', 2), ('87.29', 3)]"
+    ],
+    "sample_430": [
+        "[5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, [], 5, 1, 3, 7, 8, '', 0, -1, []]"
+    ],
+    "sample_431": [
+        "[]"
+    ],
+    "sample_432": [
+        "False"
+    ],
+    "sample_433": [
+        "'G,.tB,Vxk,Cct,T,Sspp,Dmreh'"
+    ],
+    "sample_434": [
+        "4"
+    ],
+    "sample_435": [
+        "'1'"
+    ],
+    "sample_436": [
+        "['s', '6', 's', '1', 's']"
+    ],
+    "sample_437": [
+        "{}"
+    ],
+    "sample_438": [
+        "'1  \\t\\t\\t3'"
+    ],
+    "sample_439": [
+        "'coscisu'"
+    ],
+    "sample_440": [
+        "'no'"
+    ],
+    "sample_441": [
+        "{37: 'what?'}"
+    ],
+    "sample_442": [
+        "[1, 2, 3, 4]"
+    ],
+    "sample_443": [
+        "'lorem cd ipsum'"
+    ],
+    "sample_444": [
+        "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    ],
+    "sample_445": [
+        "\"Carrot + Banana and Strawberry\""
+    ],
+    "sample_446": [
+        "[]"
+    ],
+    "sample_447": [
+        "'|a|'"
+    ],
+    "sample_448": [
+        "True"
+    ],
+    "sample_449": [
+        "True"
+    ],
+    "sample_450": [
+        "'K z KB'"
+    ],
+    "sample_451": [
+        "'nm'"
+    ],
+    "sample_452": [
+        "3"
+    ],
+    "sample_453": [
+        "True"
+    ],
+    "sample_454": [
+        "{}"
+    ],
+    "sample_455": [
+        "'XYZ'"
+    ],
+    "sample_456": [
+        "'Join us in Hunga  ry'  ''"
+    ],
+    "sample_457": [
+        "[3, 1, 7, 5]"
+    ],
+    "sample_458": [
+        "'34,poIm'"
+    ],
+    "sample_459": [
+        "{'vzjmc': 'b', 'f': 'ae', '0': '0'}"
+    ],
+    "sample_460": [
+        "'|GENERAL NAGOOR|'"
+    ],
+    "sample_461": [
+        "True"
+    ],
+    "sample_462": [
+        ""
+    ],
+    "sample_463": [
+        "{3: 6, -4: -4}"
+    ],
+    "sample_464": [
+        "-50"
+    ],
+    "sample_465": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"seq\", \"annotation\": null, \"type_comment\": null}, {\"node_type\": \"arg\", \"arg\": \"value\", \"annotation\": null, \"type_comment\": null}}, \"vararg\": null, \"kwonlyargs\": [], \"kw_defaults\": [], \"kwarg\": null, \"defaults\": []}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"roles\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"dict.fromkeys\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"seq\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"If\", \"test\": {\"node_type\": \"Name\", \"id\": \"value\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"keys\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"value\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"split\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Constant\", \"value\": \", \", \"kind\": null}}, \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"key\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"keys\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"roles\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"key\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"strip\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Constant\", \"value\": \"south\", \"kind\": null}, \"type_comment\": null}}], \"orelse\": [], \"type_comment\": null}}], \"orelse\": []}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"roles\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_466": [
+        "'three'"
+    ],
+    "sample_467": [
+        "{}"
+    ],
+    "sample_468": [
+        "'q'"
+    ],
+    "sample_469": [
+        "'sduyay'"
+    ],
+    "sample_470": [
+        "['A', 'B', 'C', 'D', 'E']"
+    ],
+    "sample_471": [
+        "1"
+    ],
+    "sample_472": [
+        ""
+    ],
+    "sample_473": [
+        "'csdvtkvqfqnwq'"
+    ],
+    "sample_474": [
+        ""
+    ],
+    "sample_475": [
+        "1"
+    ],
+    "sample_476": [
+        "True"
+    ],
+    "sample_477": [
+        "('xduaisf', 'xduaisf')"
+    ],
+    "sample_478": [
+        "{'m': 2, 'e': 2, 'o': 2, 'w': 2}"
+    ],
+    "sample_479": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"nums\", \"annotation\": null, \"type_comment\": null}, {\"node_type\": \"arg\", \"arg\": \"pop1\", \"annotation\": null, \"type_comment\": null}, {\"node_type\": \"arg\", \"arg\": \"pop2\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"keywords\": []}}, \"body\": [{\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"nums\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"pop\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Name\", \"id\": \"pop1\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Sub\", \"fields\": []}, \"right\": {\"node_type\": \"Constant\", \"value\": 1, \"kind\": null}}], \"keywords\": []}}}, {\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"nums\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"pop\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Name\", \"id\": \"pop2\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Sub\", \"fields\": []}, \"right\": {\"node_type\": \"Constant\", \"value\": 1, \"kind\": null}}], \"keywords\": []}}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"nums\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nTracing execution:\n1. `nums` is `[1, 5, 2, 3, 6]`\n2. `pop1 - 1 = 2 - 1 = 1`, `nums.pop(1)` removes `5`, `nums` becomes `[1, 2, 3, 6]`\n3. `pop2 - 1 = 4 - 1 = 3`, `nums.pop(3)` removes `3`, `nums` becomes `[1, 2, 6]`\n4. Return `[1, 2, 6]`"
+    ],
+    "sample_480": [
+        "''"
+    ],
+    "sample_481": [
+        "[1, 1, 1]"
+    ],
+    "sample_482": [
+        "'Because it \"intrigues\" them'"
+    ],
+    "sample_483": [
+        "'a'"
+    ],
+    "sample_484": [
+        "['182', '32', '6r', '10', 'reg', '', 'f', 'fq1', '-4']"
+    ],
+    "sample_485": [
+        "'jdrop av  '"
+    ],
+    "sample_486": [
+        "{1: 1, 2: 4, 3: 9}"
+    ],
+    "sample_487": [
+        "[4]"
+    ],
+    "sample_488": [
+        "'zmgvn 651h'"
+    ],
+    "sample_489": [
+        "'cifysu'"
+    ],
+    "sample_490": [
+        "' \\n\\r'"
+    ],
+    "sample_491": [
+        ""
+    ],
+    "sample_492": [
+        "''"
+    ],
+    "sample_493": [
+        "['-4 => 4', '1 => 2', '- => -3']"
+    ],
+    "sample_494": [
+        "\"100\""
+    ],
+    "sample_495": [
+        "'a1234', '\u00e5r'"
+    ],
+    "sample_496": [
+        "2"
+    ],
+    "sample_497": [
+        "['4', '4+', '+']"
+    ],
+    "sample_498": [
+        "[2, 2, 3, 2, 3, 3]"
+    ],
+    "sample_499": [
+        "'............magazine............'"
+    ],
+    "sample_500": [
+        "'w wi osq dsj'"
+    ],
+    "sample_501": [
+        "'jzmf jz'"
+    ],
+    "sample_502": [
+        "'Fred*Smith'"
+    ],
+    "sample_503": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"d\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": \"a\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": \"b\", \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"List\", \"elts\": [{\"node_type\": \"Constant\", \"value\": null, \"kind\": null}}, {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"len\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"d\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"type_comment\": null}}, {\"node_type\": \"While\", \"test\": {\"node_type\": \"Name\", \"id\": \"d\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, {\"node_type\": \"Name\", \"id\": \"a\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"d\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"popitem\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"a\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}, \"type_comment\": null}}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Tuple\", \"elts\": [{\"node_type\": \"Name\", \"id\": \"a\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, {\"node_type\": \"Name\", \"id\": \"b\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Tuple\", \"elts\": [{\"node_type\": \"Name\", \"id\": \"b\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"BinOp\", \"op\": {\"node_type\": \"Add\", \"op\": null}, \"left\": {\"node_type\": \"Name\", \"id\": \"b\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Constant\", \"value\": 1, \"kind\": null}}, \"op\": {\"node_type\": \"Mod\", \"op\": null}, \"right\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"len\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}}}, \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}}], \"orelse\": []}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nFor an empty dictionary, the while loop body is not executed. The list result is initialized with len(d) nulls, which is 0 for an empty dictionary. So the result is [None]."
+    ],
+    "sample_504": [
+        "[1, 1, 1, 1]"
+    ],
+    "sample_505": [
+        "'4'"
+    ],
+    "sample_506": [
+        "'sn'"
+    ],
+    "sample_507": [
+        "2"
+    ],
+    "sample_508": [
+        "'ewiubt'"
+    ],
+    "sample_509": [
+        "'5'"
+    ],
+    "sample_510": [
+        "'Wy'"
+    ],
+    "sample_511": [
+        "{'ct': '', 'c': '', 'ca': 'cx'}"
+    ],
+    "sample_512": [
+        "True"
+    ],
+    "sample_513": [
+        "[0, 2]"
+    ],
+    "sample_514": [
+        "'--stew--corn-and-beans-in soup-.-'"
+    ],
+    "sample_515": [
+        "[10, 8, 6, 4, 2]"
+    ],
+    "sample_516": [
+        "['condor', 'gay']"
+    ],
+    "sample_517": [
+        "'ifnzog'"
+    ],
+    "sample_518": [
+        "True"
+    ],
+    "sample_519": [
+        "{1: False, 2: 0}"
+    ],
+    "sample_520": [
+        "6"
+    ],
+    "sample_521": [
+        "[0, 0, 2, 4, 5, 9, 43, 77, 77]"
+    ],
+    "sample_522": [
+        ""
+    ],
+    "sample_523": [
+        "'&nbsp;&nbsp;&nbsp;'"
+    ],
+    "sample_524": [
+        "{1: 3, 2: 5, 3: 5, 4: 1, 5: 1}"
+    ],
+    "sample_525": [
+        "('TEXT', 7)"
+    ],
+    "sample_526": [
+        "'ekrpg'"
+    ],
+    "sample_527": [
+        "\"!!\""
+    ],
+    "sample_528": [
+        "7"
+    ],
+    "sample_529": [
+        "[1, 2]"
+    ],
+    "sample_530": [
+        "'ff!?'"
+    ],
+    "sample_531": [
+        "' asdl '"
+    ],
+    "sample_532": [
+        "[[1, 2, 3], [1, 2, 3, 1, 2, 3]]"
+    ],
+    "sample_533": [
+        "0"
+    ],
+    "sample_534": [
+        "'huo'"
+    ],
+    "sample_535": [
+        "True"
+    ],
+    "sample_536": [
+        "3"
+    ],
+    "sample_537": [
+        "'[' + str(3) + ']'"
+    ],
+    "sample_538": [
+        "'0574z   '"
+    ],
+    "sample_539": [
+        "''"
+    ],
+    "sample_540": [
+        "[5, 5, 5, 5, 5, 5, 6, 4, 9, 5]"
+    ],
+    "sample_541": [
+        "True"
+    ],
+    "sample_542": [
+        "['ab', 'cd']"
+    ],
+    "sample_543": [
+        "'\u0645\u0646\u0628\u062a'"
+    ],
+    "sample_544": [
+        "'tab tab tabulates'"
+    ],
+    "sample_545": [
+        "[8, 8, -4, 2, -1]"
+    ],
+    "sample_546": [
+        "'Do you know who the other was? [NEGMENDS]'"
+    ],
+    "sample_547": [
+        "\"hello world\""
+    ],
+    "sample_548": [
+        "'spider'"
+    ],
+    "sample_549": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"matrix\", \"annotation\": null, \"type_comment\": null}, {\"node_type\": \"arg\", \"arg\": \"primary\", \"annotation\": null, \"type_comment\": null}], \"vararg\": null, \"kwonlyargs\": [], \"kw_defaults\": [], \"kwarg\": null, \"defaults\": []}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"matrix\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"matrix\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"copy\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"List\", \"elts\": [], \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"row\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"matrix\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"max_val\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"max\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"row\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"row\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"ListComp\", \"elt\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Name\", \"id\": \"x\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Mult\", \"fields\": []}, \"right\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Constant\", \"value\": 100, \"kind\": null}, \"op\": {\"node_type\": \"Div\", \"fields\": []}, \"right\": {\"node_type\": \"Name\", \"id\": \"max_val\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}}, \"generators\": [{\"node_type\": \"comprehension\", \"target\": {\"node_type\": \"Name\", \"id\": \"x\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"row\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ifs\": [], \"is_async\": 0}]}}, \"type_comment\": null}, {\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"row\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"sort\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": [{\"node_type\": \"keyword\", \"arg\": \"reverse\", \"value\": {\"node_type\": \"Constant\", \"value\": true, \"kind\": null}}]}}], \"orelse\": [], \"type_comment\": null}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"result\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_550": [
+        "[1, 1, 4, 4, 16, 16, 64]"
+    ],
+    "sample_551": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"data\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": \"members\", \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"members\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"List\", \"elts\": [], \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"item\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Name\", \"id\": \"data\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"member\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"data\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"item\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"body\": [{\"node_type\": \"If\", \"test\": {\"node_type\": \"Compare\", \"left\": {\"node_type\": \"Name\", \"id\": \"member\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ops\": [{\"node_type\": \"NotIn\", \"fields\": {}}], \"comparators\": [{\"node_type\": \"Name\", \"id\": \"members\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}]}}, \"body\": [{\"node_type\": \"Expr\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"members\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"append\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"member\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"orelse\": []}}], \"orelse\": [], \"type_comment\": null}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"sorted\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"members\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_552": [
+        "{2.0: 3, 2.0: 6, 2.0: 9, 2.0: 12, 5: 0.76}"
+    ],
+    "sample_553": [
+        "'0m76dlahwsg'"
+    ],
+    "sample_554": [
+        "[9999, 3, 2, 1, 0, -5]"
+    ],
+    "sample_555": [
+        "'odes\\tcode\\twell'"
+    ],
+    "sample_556": [
+        "'\\n\\t\\tz\\t\\td\\n\\t\\t\\te'"
+    ],
+    "sample_557": [
+        "'xxx arm marxx'"
+    ],
+    "sample_558": [
+        "True"
+    ],
+    "sample_559": [
+        "'f.'"
+    ],
+    "sample_560": [
+        "3"
+    ],
+    "sample_561": [
+        "14"
+    ],
+    "sample_562": [
+        "True"
+    ],
+    "sample_563": [
+        "3"
+    ],
+    "sample_564": [
+        "[395, 666, 7, 4]"
+    ],
+    "sample_565": [
+        "7"
+    ],
+    "sample_566": [
+        "'towar\\u0142'"
+    ],
+    "sample_567": [
+        "'four five three two one'"
+    ],
+    "sample_568": [
+        "'bwmmh'"
+    ],
+    "sample_569": [
+        "6"
+    ],
+    "sample_570": [
+        "[1, 2, 3]"
+    ],
+    "sample_571": [
+        "'ab '"
+    ],
+    "sample_572": [
+        "python\n{1: 9, 2: 10, 3: 1, (1, None), (2, None), (3, None)}"
+    ],
+    "sample_573": [
+        "\"pra\""
+    ],
+    "sample_574": [
+        "'George'"
+    ],
+    "sample_575": [
+        "54"
+    ],
+    "sample_576": [
+        "['x', 3, -6, -1, -9]"
+    ],
+    "sample_577": [
+        "{1: 'pos'}"
+    ],
+    "sample_578": [
+        "{'R': 6, 'T': 3, 'F': 6, 'K': 0}"
+    ],
+    "sample_579": [
+        "''"
+    ],
+    "sample_580": [
+        "[0, 1, 2]"
+    ],
+    "sample_581": [
+        "'aksooXns'"
+    ],
+    "sample_582": [
+        "[5, 5, 5, 5, 5, 5, 5]"
+    ],
+    "sample_583": [
+        "\"t\\nZA\\nA\""
+    ],
+    "sample_584": [
+        ""
+    ],
+    "sample_585": [
+        "'?,;'"
+    ],
+    "sample_586": [
+        "5"
+    ],
+    "sample_587": [
+        "{'a': 'a', 'b': 'b', 'c': 'c', 'a': 'a', 'b': 'b', 'c': 'c', 'a': 'a', 'b': 'b', 'c': 'c'}"
+    ],
+    "sample_588": [
+        "2"
+    ],
+    "sample_589": [
+        "[-70, 20, 9, 1, 1]"
+    ],
+    "sample_590": [
+        "'$'"
+    ],
+    "sample_591": [
+        "[0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8]"
+    ],
+    "sample_592": [
+        "[3, 11]"
+    ],
+    "sample_593": [
+        "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    ],
+    "sample_594": [
+        "3"
+    ],
+    "sample_595": [
+        "'QStudentAmxUpuiHbUzTn'"
+    ],
+    "sample_596": [
+        "'234789'"
+    ],
+    "sample_597": [
+        "'JAADOFSFA SODOFJ AOAFJIS  JAFASIDFSA1'"
+    ],
+    "sample_598": [
+        "'c'"
+    ],
+    "sample_599": [
+        "[['a', 'b'], ['b', 'c'], ['c', ' '], [' ', ' '], [' ', 'a'], [' ', 'b'], [' ', 'c']]"
+    ],
+    "sample_600": [
+        "[]"
+    ],
+    "sample_601": [
+        ""
+    ],
+    "sample_602": [
+        "4"
+    ],
+    "sample_603": [
+        "'not oscillating'"
+    ],
+    "sample_604": [
+        "True"
+    ],
+    "sample_605": [
+        "\"quack\""
+    ],
+    "sample_606": [
+        "'ruamNHIB'"
+    ],
+    "sample_607": [
+        "True"
+    ],
+    "sample_608": [
+        "{1: 1, 2: 2, 3: 3}"
+    ],
+    "sample_609": [
+        "{}"
+    ],
+    "sample_610": [
+        "def f(keys, value):\n    d = dict.fromkeys(keys, value)\n    for i in range(1, 4):\n        k = i + 1\n        if i == k:\n            del d[i]\n    return d"
+    ],
+    "sample_611": [
+        "[0, 1, 1, -3, 2, -6]"
+    ],
+    "sample_612": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"d\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"keywords\": []}}, \"body\": [{\"node_type\": \"Return\", \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"dict\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Name\", \"id\": \"d\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"attr\": \"items\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [], \"keywords\": []}}], \"keywords\": []}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_613": [
+        "'eat!e'"
+    ],
+    "sample_614": [
+        "3"
+    ],
+    "sample_615": [
+        "2"
+    ],
+    "sample_616": [
+        "'    [y]\\n    [y]\\n'"
+    ],
+    "sample_617": [
+        "'ascii'"
+    ],
+    "sample_618": [
+        "'98'"
+    ],
+    "sample_619": [
+        "'scissors'"
+    ],
+    "sample_620": [
+        "'3 i h o x m q d n a n d a r e t l'"
+    ],
+    "sample_621": [
+        "b'\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d\\x8d'"
+    ],
+    "sample_622": [
+        "'gal, gu'"
+    ],
+    "sample_623": [
+        "'hi'"
+    ],
+    "sample_624": [
+        "'lo'"
+    ],
+    "sample_625": [
+        "4"
+    ],
+    "sample_626": [
+        "'baab'"
+    ],
+    "sample_627": [
+        "[-5, 7]"
+    ],
+    "sample_628": [
+        "[4, 3, 6, 1]"
+    ],
+    "sample_629": [
+        "'cat'"
+    ],
+    "sample_630": [
+        "{2: 1, 3: 0}"
+    ],
+    "sample_631": [
+        "'***a***a***'"
+    ],
+    "sample_632": [
+        "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]"
+    ],
+    "sample_633": [
+        "2"
+    ],
+    "sample_634": [
+        "'biec'"
+    ],
+    "sample_635": [
+        "True"
+    ],
+    "sample_636": [
+        "{'A1': 1, 'A2': 2, 'A3': 3}"
+    ],
+    "sample_637": [
+        "'no'"
+    ],
+    "sample_638": [
+        "'ba'"
+    ],
+    "sample_639": [
+        ""
+    ],
+    "sample_640": [
+        "3"
+    ],
+    "sample_641": [
+        "False"
+    ],
+    "sample_642": [
+        "'space'"
+    ],
+    "sample_643": [
+        "'adDROdD'"
+    ],
+    "sample_644": [
+        "[1, 6]"
+    ],
+    "sample_645": [
+        "-1"
+    ],
+    "sample_646": [
+        "'YzS ,cBa'"
+    ],
+    "sample_647": [
+        "python\n['/alcm@ an)t//eprw)/e!/d\\nujv']"
+    ],
+    "sample_648": [
+        "5"
+    ],
+    "sample_649": [
+        "'\\tf9\\n\\tldf9\\n\\tadf9!\\n\\tf9?'"
+    ],
+    "sample_650": [
+        "''"
+    ],
+    "sample_651": [
+        "Upperfeat"
+    ],
+    "sample_652": [
+        "'3'"
+    ],
+    "sample_653": [
+        "3"
+    ],
+    "sample_654": [
+        "'ap?ad'"
+    ],
+    "sample_655": [
+        "'pp'"
+    ],
+    "sample_656": [
+        "'yes'"
+    ],
+    "sample_657": [
+        "'djhasghasgdha'"
+    ],
+    "sample_658": [
+        "python\n['swims like a bull', null, null, null, 'swims like a bull']"
+    ],
+    "sample_659": [
+        "3"
+    ],
+    "sample_660": [
+        "10"
+    ],
+    "sample_661": [
+        "'eeelrts,SS ee'"
+    ],
+    "sample_662": [
+        "['Angela', 'Dan', 'Dusty', 'Joe', 'Linda', 'Pete']"
+    ],
+    "sample_663": [
+        "[]"
+    ],
+    "sample_664": [
+        "'3 4 '"
+    ],
+    "sample_665": [
+        "\"AcBcEd\""
+    ],
+    "sample_666": [
+        "4"
+    ],
+    "sample_667": [
+        "['< C7 level=0 >', '< 7 level=1 >', '< 7 level=2 >']"
+    ],
+    "sample_668": [
+        "'friendearhellomy'"
+    ],
+    "sample_669": [
+        "'fubabaz'"
+    ],
+    "sample_670": [
+        "['ab', '12']"
+    ],
+    "sample_671": [
+        "\"ewryiat emf rwo segya\""
+    ],
+    "sample_672": [
+        "'m1d'"
+    ],
+    "sample_673": [
+        "'Ca'"
+    ],
+    "sample_674": [
+        "'q'"
+    ],
+    "sample_675": [
+        "[1]"
+    ],
+    "sample_676": [
+        "' a'"
+    ],
+    "sample_677": [
+        "'got'"
+    ],
+    "sample_678": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"arg\": \"f\", \"vararg\": null, \"kwonlyargs\": [], \"kw_defaults\": [], \"kwarg\": null, \"defaults\": []}, \"body\": [{\"type\": \"Assign\", \"targets\": [{\"type\": \"Name\", \"id\": \"freq\", \"ctx\": {\"type\": \"Store\", \"value\": null}}], \"value\": {\"type\": \"Dict\", \"keys\": [], \"values\": []}, \"type_comment\": null}, {\"type\": \"For\", \"target\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Store\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Attribute\", \"value\": {\"type\": \"Call\", \"func\": {\"type\": \"Name\", \"id\": \"input\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"args\": [], \"keywords\": []}, \"attr\": \"lower\", \"ctx\": {\"type\": \"Load\", \"value\": null}}}}}, {\"type\": \"If\", \"test\": {\"type\": \"Compare\", \"left\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"ops\": [{\"type\": \"In\", \"value\": {\"type\": \"Name\", \"id\": \"freq\", \"ctx\": {\"type\": \"Load\", \"value\": null}}}}], \"body\": [{\"type\": \"AugAssign\", \"target\": {\"type\": \"Subscript\", \"value\": {\"type\": \"Name\", \"id\": \"freq\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"slice\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"ctx\": {\"type\": \"Store\", \"value\": null}}, \"op\": {\"type\": \"Add\", \"value\": null}}, {\"type\": \"AugAssign\", \"target\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Store\", \"value\": null}}, \"op\": {\"type\": \"Add\", \"value\": null}}], \"orelse\": [{\"type\": \"Assign\", \"targets\": [{\"type\": \"Subscript\", \"value\": {\"type\": \"Name\", \"id\": \"freq\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"slice\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Load\", \"value\": null}}, \"ctx\": {\"type\": \"Store\", \"value\": null}}], \"value\": {\"type\": \"Constant\", \"value\": 1, \"kind\": null}}, {\"type\": \"AugAssign\", \"target\": {\"type\": \"Name\", \"id\": \"c\", \"ctx\": {\"type\": \"Store\", \"value\": null}}, \"op\": {\"type\": \"Add\", \"value\": null}}]}}], \"orelse\": [], \"type_comment\": null}, {\"type\": \"Return\", \"value\": {\"type\": \"Name\", \"id\": \"freq\", \"ctx\": {\"type\": \"Load\", \"value\": null}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_679": [
+        "True"
+    ],
+    "sample_680": [
+        "'we3214672ug94=823658*!324'"
+    ],
+    "sample_681": [
+        "[1, 5, 7, 8, 2, 0, 3]"
+    ],
+    "sample_682": [
+        "'hy_per'"
+    ],
+    "sample_683": [
+        "{'disface': 9, 'cam': 7, 'mforce': 5}"
+    ],
+    "sample_684": [
+        ""
+    ],
+    "sample_685": [
+        "3"
+    ],
+    "sample_686": [
+        "{'lorem ipsum': 12, 'dolor': 23}"
+    ],
+    "sample_687": [
+        "'j:ugef'"
+    ],
+    "sample_688": [
+        "[0, 1, 2, 3, 8, 9]"
+    ],
+    "sample_689": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"arr\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": \"count\", \"annotation\": null, \"type_comment\": null}}, {\"node_type\": \"arg\", \"arg\": \"sub\", \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"count\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"len\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"arr\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}, \"type_comment\": null}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"sub\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"list\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"arr\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}, \"type_comment\": null}}, {\"node_type\": \"For\", \"target\": {\"node_type\": \"Name\", \"id\": \"i\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}, \"iter\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"range\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Constant\", \"value\": 0, \"kind\": null}, {\"node_type\": \"Name\", \"id\": \"count\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, {\"node_type\": \"Constant\", \"value\": 2, \"kind\": null}}], \"keywords\": []}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"id\": {\"node_type\": \"Name\", \"id\": \"sub\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"i\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Subscript\", \"id\": {\"node_type\": \"Name\", \"id\": \"sub\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Name\", \"id\": \"i\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Mult\", \"fields\": []}}, \"right\": {\"node_type\": \"Constant\", \"value\": 5, \"kind\": null}}, \"type_comment\": null}}], \"orelse\": [], \"type_comment\": null}}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"sub\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}\n\nTracing execution:\n- The function takes an array `arr`.\n- `count` is set to the length of `arr`, which is 4.\n- `sub` is initialized as a copy of `arr`, which is `[-3, -6, 2, 7]`.\n- The loop iterates over indices 0, 2 (since `range(0, 4, 2)`).\n- At index 0, `sub[0]` is multiplied by 5, resulting in `sub[0] = -15`.\n- At index 2, `sub[2]` is multiplied by 5, resulting in `sub[2] = 10`.\n- The modified `sub` array is returned: `[-15, -6, 10, 7]`."
+    ],
+    "sample_690": [
+        "'802.5'"
+    ],
+    "sample_691": [
+        "'rp'"
+    ],
+    "sample_692": [
+        ""
+    ],
+    "sample_693": [
+        "'x0' * 3"
+    ],
+    "sample_694": [
+        "'c'"
+    ],
+    "sample_695": [
+        "{}"
+    ],
+    "sample_696": [
+        "3"
+    ],
+    "sample_697": [
+        "'not', '', 'it'"
+    ],
+    "sample_698": [
+        ""
+    ],
+    "sample_699": [
+        "['1', 'ome']"
+    ],
+    "sample_700": [
+        "15"
+    ],
+    "sample_701": [
+        "'31849 let it! pass!'"
+    ],
+    "sample_702": [
+        "[0, -5, -4, -4, 0]"
+    ],
+    "sample_703": [
+        "'v2sg'"
+    ],
+    "sample_704": [
+        "'99'"
+    ],
+    "sample_705": [
+        "['Somewhere Sydney', 'Somewhere Hong Kong', 'Somewhere Melbourne', 'Somewhere Sao Paolo', 'Somewhere Istanbul', 'Somewhere Boston']"
+    ],
+    "sample_706": [
+        "['xy', 'ab']"
+    ],
+    "sample_707": [
+        "'dbs l'"
+    ],
+    "sample_708": [
+        "'jcmfxv'"
+    ],
+    "sample_709": [
+        "def f(text):\n    my_list = text.split()\n    my_list.sort(reverse=True)\n    return ' '.join(my_list)"
+    ],
+    "sample_710": [
+        "{'aki': ['1', '5', '2']}"
+    ],
+    "sample_711": [
+        "'apples\\t\\tpears\\t\\tbananas'"
+    ],
+    "sample_712": [
+        "[['A', 'h', 'i', 'c', 'c', 'u', 'p'], ['A']]"
+    ],
+    "sample_713": [
+        "True"
+    ],
+    "sample_714": [
+        "['x', 'x', 'x']"
+    ],
+    "sample_715": [
+        "True"
+    ],
+    "sample_716": [
+        "[]"
+    ],
+    "sample_717": [
+        "\"tim\""
+    ],
+    "sample_718": [
+        "'1ThisIsSoAtrocious'"
+    ],
+    "sample_719": [
+        "'if  y = 1; else  z = 1;'"
+    ],
+    "sample_720": [
+        "7"
+    ],
+    "sample_721": [
+        "[-6, -5, -7, -8, -8]"
+    ],
+    "sample_722": [
+        "'pWzPpPdL/'"
+    ],
+    "sample_723": [
+        "['dga nqdk', 'ull qcha kl']"
+    ],
+    "sample_724": [
+        "[1, 4]"
+    ],
+    "sample_725": [
+        "4"
+    ],
+    "sample_726": [
+        "(7, 24)"
+    ],
+    "sample_727": [
+        "['dxh', 'ix', 'snegi', 'wiubvu']"
+    ],
+    "sample_728": [
+        "'ru'"
+    ],
+    "sample_729": [
+        "[3, 10]"
+    ],
+    "sample_730": [
+        "3"
+    ],
+    "sample_731": [
+        "'Chris requires  ride to the airport on Friday.'"
+    ],
+    "sample_732": [
+        "{'u': 10, 'v': 2, 'b': 3, 'w': 1, 'x': 1}"
+    ],
+    "sample_733": [
+        "'nn'"
+    ],
+    "sample_734": [
+        "[5, 3, 3]"
+    ],
+    "sample_735": [
+        "'A B'"
+    ],
+    "sample_736": [
+        "'pichi wachi'"
+    ],
+    "sample_737": [
+        "1"
+    ],
+    "sample_738": [
+        "\"r\""
+    ],
+    "sample_739": [
+        "True"
+    ],
+    "sample_740": [
+        "[1, 2, 4]"
+    ],
+    "sample_741": [
+        "7"
+    ],
+    "sample_742": [
+        "True"
+    ],
+    "sample_743": [
+        "-6"
+    ],
+    "sample_744": [
+        "'jwldprp'"
+    ],
+    "sample_745": [
+        "'minimc.io'"
+    ],
+    "sample_746": [
+        "{}"
+    ],
+    "sample_747": [
+        "False"
+    ],
+    "sample_748": [
+        "('a', 123)"
+    ],
+    "sample_749": [
+        "'  l  \\n  l  '"
+    ],
+    "sample_750": [
+        "'hbd'"
+    ],
+    "sample_751": [
+        "\"wwwwhhhtttpp\""
+    ],
+    "sample_752": [
+        "'zzzabc'"
+    ],
+    "sample_753": [
+        "python\n{0: 1, 1: 1, 2: 1, 3: 1, 4: 1}"
+    ],
+    "sample_754": [
+        ""
+    ],
+    "sample_755": [
+        "'ph>axt#A#BiaxDefW#ON#iiNCU'"
+    ],
+    "sample_756": [
+        "'integer'"
+    ],
+    "sample_757": [
+        "'ann2a8'"
+    ],
+    "sample_758": [
+        "True"
+    ],
+    "sample_759": [
+        "[0, 2, 4]"
+    ],
+    "sample_760": [
+        "['k', 'j', 'h', 'f']"
+    ],
+    "sample_761": [
+        ""
+    ],
+    "sample_762": [
+        "'This and cPanel'"
+    ],
+    "sample_763": [
+        "'ycxpgny'"
+    ],
+    "sample_764": [
+        "\"any test string\""
+    ],
+    "sample_765": [
+        "3"
+    ],
+    "sample_766": [
+        "{\"type\": \"FunctionDef\", \"args\": {\"node_type\": \"arguments\", \"args\": [{\"node_type\": \"arg\", \"arg\": \"values\", \"annotation\": null, \"type_comment\": null}, {\"node_type\": \"arg\", \"arg\": \"value\", \"annotation\": null, \"type_comment\": null}}, \"body\": [{\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"length\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"len\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"values\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Name\", \"id\": \"new_dict\", \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"dict.fromkeys\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"values\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}, \"type_comment\": null}, {\"node_type\": \"Assign\", \"targets\": [{\"node_type\": \"Subscript\", \"value\": {\"node_type\": \"Name\", \"id\": \"new_dict\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"slice\": {\"node_type\": \"Call\", \"func\": {\"node_type\": \"Attribute\", \"value\": {\"node_type\": \"Constant\", \"value\": \"\", \"kind\": null}, \"attr\": \"join\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Call\", \"func\": {\"node_type\": \"Name\", \"id\": \"sorted\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"args\": [{\"node_type\": \"Name\", \"id\": \"values\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}], \"keywords\": []}}], \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"ctx\": {\"node_type\": \"Store\", \"fields\": []}}], \"value\": {\"node_type\": \"BinOp\", \"left\": {\"node_type\": \"Name\", \"id\": \"value\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}, \"op\": {\"node_type\": \"Mult\", \"fields\": []}, \"right\": {\"node_type\": \"Constant\", \"value\": 3, \"kind\": null}}, \"type_comment\": null}, {\"node_type\": \"Return\", \"value\": {\"node_type\": \"Name\", \"id\": \"new_dict\", \"ctx\": {\"node_type\": \"Load\", \"fields\": []}}}}], \"decorator_list\": [], \"returns\": null, \"type_comment\": null, \"type_params\": []}"
+    ],
+    "sample_767": [
+        "'41'"
+    ],
+    "sample_768": [
+        "'abba'"
+    ],
+    "sample_769": [
+        "'AKa?RIU'"
+    ],
+    "sample_770": [
+        ""
+    ],
+    "sample_771": [
+        "[1, 3, 5, 7]"
+    ],
+    "sample_772": [
+        "'gpoDFbcA.'"
+    ],
+    "sample_773": [
+        "0"
+    ],
+    "sample_774": [
+        "'quiz leader = Cornareti, count = 23'"
+    ],
+    "sample_775": [
+        "[1, 1, 3, 6, 2]"
+    ],
+    "sample_776": [
+        "{}"
+    ],
+    "sample_777": [
+        "['avc  .d e']"
+    ],
+    "sample_778": [
+        "'mjqwmjsqjwisojqwiso'"
+    ],
+    "sample_779": [
+        "'pythony, rubyx, crr, javascriptp'"
+    ],
+    "sample_780": [
+        "'2 2 2 3 5 5'"
+    ],
+    "sample_781": [
+        "'6'"
+    ],
+    "sample_782": [
+        "True"
+    ],
+    "sample_783": [
+        "0"
+    ],
+    "sample_784": [
+        "('read', 'Is')"
+    ],
+    "sample_785": [
+        "'1'"
+    ],
+    "sample_786": [
+        "'kefp7'"
+    ],
+    "sample_787": [
+        "'Xzd'"
+    ],
+    "sample_788": [
+        "'hello.txt1'"
+    ],
+    "sample_789": [
+        "'b'"
+    ],
+    "sample_790": [
+        "(True, False)"
+    ],
+    "sample_791": [
+        "'09'"
+    ],
+    "sample_792": [
+        "{'a': 'car', 'b': 'dog'}"
+    ],
+    "sample_793": [
+        "6"
+    ],
+    "sample_794": [
+        "'normalcharsqwet42'"
+    ],
+    "sample_795": [
+        "'Fu,ux Zfujijabji Pfu.'"
+    ],
+    "sample_796": [
+        "'fnuiyh'"
+    ],
+    "sample_797": [
+        "[('a', 1), ('b', 2), ('c', 3)]"
+    ],
+    "sample_798": [
+        "'hu'"
+    ],
+    "sample_799": [
+        "'eqe-;ew22s'"
+    ]
+}

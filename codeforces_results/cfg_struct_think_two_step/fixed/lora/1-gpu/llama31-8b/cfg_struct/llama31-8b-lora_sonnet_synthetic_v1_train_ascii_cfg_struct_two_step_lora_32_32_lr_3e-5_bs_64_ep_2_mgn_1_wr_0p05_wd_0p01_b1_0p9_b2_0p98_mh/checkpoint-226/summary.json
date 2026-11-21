@@ -1,0 +1,9 @@
+{
+  "model": "l-cs_rank_32_a_32_lr_3e-5_ep_2_2s_mh",
+  "num_samples": 422,
+  "total_passed_tests": 40,
+  "total_tests": 374,
+  "problems_fully_solved": 11,
+  "pass_rate": 0.10695187165775401,
+  "solve_rate": 0.026066350710900472
+}

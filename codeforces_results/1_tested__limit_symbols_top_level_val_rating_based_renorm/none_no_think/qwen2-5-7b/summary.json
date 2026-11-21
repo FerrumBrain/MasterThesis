@@ -1,0 +1,9 @@
+{
+  "model": "qwen25-7b",
+  "num_samples": 1035,
+  "total_passed_tests": 3321,
+  "total_tests": 4232,
+  "problems_fully_solved": 119,
+  "pass_rate": 0.7847353497164461,
+  "solve_rate": 0.11497584541062802
+}

@@ -1,0 +1,9 @@
+{
+  "model": "qwen-wd-0-beta2-0p98",
+  "num_samples": 802,
+  "total_passed_tests": 2664,
+  "total_tests": 3320,
+  "problems_fully_solved": 103,
+  "pass_rate": 0.8024096385542169,
+  "solve_rate": 0.128428927680798
+}

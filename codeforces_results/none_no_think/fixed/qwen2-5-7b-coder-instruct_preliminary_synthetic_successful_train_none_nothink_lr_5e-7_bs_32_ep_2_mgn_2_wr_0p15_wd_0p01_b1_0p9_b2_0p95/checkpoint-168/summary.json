@@ -1,0 +1,9 @@
+{
+  "model": "qwen-synth-2ep",
+  "num_samples": 422,
+  "total_passed_tests": 105,
+  "total_tests": 470,
+  "problems_fully_solved": 30,
+  "pass_rate": 0.22340425531914893,
+  "solve_rate": 0.07109004739336493
+}

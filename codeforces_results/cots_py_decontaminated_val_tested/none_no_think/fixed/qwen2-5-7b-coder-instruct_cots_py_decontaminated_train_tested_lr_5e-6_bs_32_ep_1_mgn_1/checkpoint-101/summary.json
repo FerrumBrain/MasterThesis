@@ -1,0 +1,9 @@
+{
+  "model": "qwen-ft",
+  "num_samples": 802,
+  "total_passed_tests": 2549,
+  "total_tests": 3205,
+  "problems_fully_solved": 99,
+  "pass_rate": 0.7953198127925117,
+  "solve_rate": 0.12344139650872818
+}

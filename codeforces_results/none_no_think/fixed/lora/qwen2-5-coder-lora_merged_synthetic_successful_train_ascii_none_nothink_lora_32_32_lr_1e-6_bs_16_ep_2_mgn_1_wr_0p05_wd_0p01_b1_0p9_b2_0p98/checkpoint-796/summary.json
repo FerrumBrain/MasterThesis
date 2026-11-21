@@ -1,0 +1,9 @@
+{
+  "model": "lora-lr-1e-6-rank-32-a-32-2ep",
+  "num_samples": 422,
+  "total_passed_tests": 103,
+  "total_tests": 481,
+  "problems_fully_solved": 24,
+  "pass_rate": 0.21413721413721415,
+  "solve_rate": 0.05687203791469194
+}

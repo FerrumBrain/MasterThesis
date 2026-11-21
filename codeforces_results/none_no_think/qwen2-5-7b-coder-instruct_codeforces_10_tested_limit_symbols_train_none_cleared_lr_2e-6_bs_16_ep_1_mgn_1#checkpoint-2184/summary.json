@@ -1,0 +1,9 @@
+{
+  "model": "qwen25-7b-fft-2",
+  "num_samples": 422,
+  "total_passed_tests": 73,
+  "total_tests": 430,
+  "problems_fully_solved": 16,
+  "pass_rate": 0.1697674418604651,
+  "solve_rate": 0.037914691943127965
+}

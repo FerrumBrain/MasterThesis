@@ -1,0 +1,9 @@
+{
+  "model": "gepa-eval-cfg_struct",
+  "num_samples": 422,
+  "total_passed_tests": 51,
+  "total_tests": 446,
+  "problems_fully_solved": 14,
+  "pass_rate": 0.11434977578475336,
+  "solve_rate": 0.03317535545023697
+}

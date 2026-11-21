@@ -1,0 +1,9 @@
+{
+  "model": "olympiccoder-replica",
+  "num_samples": 422,
+  "total_passed_tests": 56,
+  "total_tests": 134,
+  "problems_fully_solved": 16,
+  "pass_rate": 0.417910447761194,
+  "solve_rate": 0.037914691943127965
+}

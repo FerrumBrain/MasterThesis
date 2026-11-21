@@ -1,0 +1,9 @@
+{
+  "model": "llama31_rc_rank_32_a_32_lr_3e-6_ep_5",
+  "num_samples": 422,
+  "total_passed_tests": 49,
+  "total_tests": 292,
+  "problems_fully_solved": 11,
+  "pass_rate": 0.1678082191780822,
+  "solve_rate": 0.026066350710900472
+}

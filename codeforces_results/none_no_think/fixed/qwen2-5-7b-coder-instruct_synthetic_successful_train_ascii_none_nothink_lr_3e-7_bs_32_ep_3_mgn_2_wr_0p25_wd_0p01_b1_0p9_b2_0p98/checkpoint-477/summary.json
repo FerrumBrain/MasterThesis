@@ -1,0 +1,9 @@
+{
+  "model": "full1itersynth-3e-7_025_3_3",
+  "num_samples": 422,
+  "total_passed_tests": 78,
+  "total_tests": 443,
+  "problems_fully_solved": 21,
+  "pass_rate": 0.17607223476297967,
+  "solve_rate": 0.04976303317535545
+}

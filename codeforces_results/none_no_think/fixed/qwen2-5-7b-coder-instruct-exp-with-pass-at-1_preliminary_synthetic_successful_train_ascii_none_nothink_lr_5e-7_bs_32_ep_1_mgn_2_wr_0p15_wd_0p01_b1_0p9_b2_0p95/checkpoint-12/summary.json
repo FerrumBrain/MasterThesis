@@ -1,0 +1,9 @@
+{
+  "model": "qwen-synth-chckpt-12",
+  "num_samples": 422,
+  "total_passed_tests": 112,
+  "total_tests": 499,
+  "problems_fully_solved": 31,
+  "pass_rate": 0.22444889779559118,
+  "solve_rate": 0.07345971563981042
+}

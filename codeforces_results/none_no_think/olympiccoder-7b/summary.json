@@ -1,0 +1,9 @@
+{
+  "model": "olympiccoder",
+  "num_samples": 422,
+  "total_passed_tests": 404,
+  "total_tests": 695,
+  "problems_fully_solved": 91,
+  "pass_rate": 0.581294964028777,
+  "solve_rate": 0.2156398104265403
+}

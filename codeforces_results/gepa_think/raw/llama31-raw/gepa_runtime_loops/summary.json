@@ -1,0 +1,9 @@
+{
+  "model": "gepa-eval-runtime_loops",
+  "num_samples": 422,
+  "total_passed_tests": 55,
+  "total_tests": 458,
+  "problems_fully_solved": 15,
+  "pass_rate": 0.12008733624454149,
+  "solve_rate": 0.035545023696682464
+}

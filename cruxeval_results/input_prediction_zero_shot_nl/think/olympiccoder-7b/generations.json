@@ -1,0 +1,2402 @@
+{
+    "sample_0": [
+        "f([1,1,1,1,3,3])"
+    ],
+    "sample_1": [
+        "f((1, 2), (1, 2), (1, 2))"
+    ],
+    "sample_2": [
+        "f(\"hbtofdeiequ\")"
+    ],
+    "sample_3": [
+        "f(('bcksru', 'q'))"
+    ],
+    "sample_4": [
+        "f([\"          \"])"
+    ],
+    "sample_5": [
+        "f(\"xxxxxxxxxxxxxxxxxx\", 'x', 'x')"
+    ],
+    "sample_6": [
+        "f({ '74': 31 })"
+    ],
+    "sample_7": [
+        "f([])"
+    ],
+    "sample_8": [
+        "f(\"UppEr\")"
+    ],
+    "sample_9": [
+        "f(\"a\")"
+    ],
+    "sample_10": [
+        "f('')"
+    ],
+    "sample_11": [
+        "f(( {}, {'foo': 'bar'} ))"
+    ],
+    "sample_12": [
+        ""
+    ],
+    "sample_13": [
+        "f([\"a\", \"b\"])"
+    ],
+    "sample_14": [
+        "f('OOP')"
+    ],
+    "sample_15": [
+        "f('ZN KGD JW LNT', 'x', 'y')"
+    ],
+    "sample_16": [
+        "f((\"zejrohaj\", \"a\" * 9))"
+    ],
+    "sample_17": [
+        "f(\"abcdefghi,\")"
+    ],
+    "sample_18": [
+        "f([3,5,4,3,2,1,0],5)"
+    ],
+    "sample_19": [
+        ""
+    ],
+    "sample_20": [
+        "f('was,')"
+    ],
+    "sample_21": [
+        "f([1,1,2,2])"
+    ],
+    "sample_22": [
+        "f(0)"
+    ],
+    "sample_23": [
+        "f(\"new-medium-performing-application - XQuery 2. \", \"a\")"
+    ],
+    "sample_24": [
+        "f([45,3,61,39,7,27,47], 4)"
+    ],
+    "sample_25": [
+        "f({'l': 1, 't': 2, 'a': 3})"
+    ],
+    "sample_26": [
+        "f(\".a .b\", \"c\")"
+    ],
+    "sample_27": [
+        "f(\"a\")"
+    ],
+    "sample_28": [
+        "f([])"
+    ],
+    "sample_29": [
+        "f('123314')"
+    ],
+    "sample_30": [
+        "f(['a', 'b', 'c'])"
+    ],
+    "sample_31": [
+        "f('AAAA')"
+    ],
+    "sample_32": [
+        "f(('vo,ume', ','))"
+    ],
+    "sample_33": [
+        ""
+    ],
+    "sample_34": [
+        "f(([2,7,7,6,8,4,2,5,21], 3, 9))"
+    ],
+    "sample_35": [
+        ""
+    ],
+    "sample_36": [
+        ""
+    ],
+    "sample_37": [
+        "f(\"123\")"
+    ],
+    "sample_38": [
+        "f('1oe- err  bzz  -  bmm')"
+    ],
+    "sample_39": [
+        "f(([42], 42))"
+    ],
+    "sample_40": [
+        ""
+    ],
+    "sample_41": [
+        "f([58], [21,92])"
+    ],
+    "sample_42": [
+        "f([])"
+    ],
+    "sample_43": [
+        "f(\"a\")"
+    ],
+    "sample_44": [
+        ""
+    ],
+    "sample_45": [
+        "f(\"hello\", 'l')"
+    ],
+    "sample_46": [
+        ""
+    ],
+    "sample_47": [
+        "f(\"abc??\")"
+    ],
+    "sample_48": [
+        "f([]``` \n\nYes. That's the right answer.\n</think>)"
+    ],
+    "sample_49": [
+        "f('816')"
+    ],
+    "sample_50": [
+        "f([1, 2])"
+    ],
+    "sample_51": [
+        "f(21)"
+    ],
+    "sample_52": [
+        "f('seiq d')"
+    ],
+    "sample_53": [
+        "f(\"abcdezy\")"
+    ],
+    "sample_54": [
+        "f((\"53\", 0, 2))"
+    ],
+    "sample_55": [
+        "f([89,43,17,14,8,4])"
+    ],
+    "sample_56": [
+        "f('')"
+    ],
+    "sample_57": [
+        "f(\"AAB\")"
+    ],
+    "sample_58": [
+        "f([-1, 0, 0, 1, 1])"
+    ],
+    "sample_59": [
+        "f(\"h i\")"
+    ],
+    "sample_60": [
+        "f(\"r\")"
+    ],
+    "sample_61": [
+        "f(\"  \u0361  \u0361  \")"
+    ],
+    "sample_62": [
+        ""
+    ],
+    "sample_63": [
+        ""
+    ],
+    "sample_64": [
+        "f('7',9)"
+    ],
+    "sample_65": [
+        "f([3], 0)"
+    ],
+    "sample_66": [
+        "f((\"x\", \"x\"))"
+    ],
+    "sample_67": [
+        "f(6,8,8)"
+    ],
+    "sample_68": [
+        "f((\"dq\", \"x\"))"
+    ],
+    "sample_69": [
+        ""
+    ],
+    "sample_70": [
+        "f(\"a\" * 15)"
+    ],
+    "sample_71": [
+        "f({1:2,3:4,5:6,7:8,9:10}, 1)"
+    ],
+    "sample_72": [
+        "f(\"0123\")"
+    ],
+    "sample_73": [
+        "f(\"111000000\")"
+    ],
+    "sample_74": [
+        "f([44, 34, 23, 82, 15, 11, 63, 99], 5, 24\n</think>)"
+    ],
+    "sample_75": [
+        "f([5,-8,3], -8)"
+    ],
+    "sample_76": [
+        "f([10,3,2,2,6])"
+    ],
+    "sample_77": [
+        "f(\"abc\", \"c\")"
+    ],
+    "sample_78": [
+        "f(\"mty\")"
+    ],
+    "sample_79": [
+        "f([])"
+    ],
+    "sample_80": [
+        "f(\"ab\")"
+    ],
+    "sample_81": [
+        "f({'Bulls': 'cow', 'White Sox':45}, 'Bulls')"
+    ],
+    "sample_82": [
+        "f((1, 'BFS', 0, 0))"
+    ],
+    "sample_83": [
+        "f(\"xx0y\")"
+    ],
+    "sample_84": [
+        "f(\"nwv mef ofme bdryl\")"
+    ],
+    "sample_85": [
+        "f(3)"
+    ],
+    "sample_86": [
+        ""
+    ],
+    "sample_87": [
+        "f([-1, -2139])"
+    ],
+    "sample_88": [
+        "f('o', 'helloo')"
+    ],
+    "sample_89": [
+        "f('o')"
+    ],
+    "sample_90": [
+        "f([[1, 2, 3], [], [1, 2, 3]])"
+    ],
+    "sample_91": [
+        "f(\"12ab3xy\")"
+    ],
+    "sample_92": [
+        "f('\u00ff')"
+    ],
+    "sample_93": [
+        "f(\"iq\")"
+    ],
+    "sample_94": [
+        "f({'w':3}, {'wi':10})"
+    ],
+    "sample_95": [
+        "f({'AAA': 'fr'})"
+    ],
+    "sample_96": [
+        ""
+    ],
+    "sample_97": [
+        "f([])"
+    ],
+    "sample_98": [
+        "f(\"Hello world\")"
+    ],
+    "sample_99": [
+        "f(\"aa++bb\", '+', 1)"
+    ],
+    "sample_100": [
+        "f(({'1': 'b'}, []))"
+    ],
+    "sample_101": [
+        "f([-4, 1, 0], 1, 4)"
+    ],
+    "sample_102": [
+        "f(([], []))"
+    ],
+    "sample_103": [
+        "f(\"ABCDEFGHIJ\")"
+    ],
+    "sample_104": [
+        "f(\"a\")"
+    ],
+    "sample_105": [
+        "f(\"permission is granted\")"
+    ],
+    "sample_106": [
+        "f(assert f([2,2,2,2,2,2,-1,4,-3,1.5,1.5]) == [4,4,4,4,4,4,2,8,-2,9,3,3])"
+    ],
+    "sample_107": [
+        "f(\"UA6HAJQ\")"
+    ],
+    "sample_108": [
+        "f([])"
+    ],
+    "sample_109": [
+        "f([9,1,1,1], 2, 0)"
+    ],
+    "sample_110": [
+        "f(\"\")"
+    ],
+    "sample_111": [
+        "f({'a': 89, 'b': 4})"
+    ],
+    "sample_112": [
+        ""
+    ],
+    "sample_113": [
+        "f('987YhnShAShD 93275yRgsgBgssHfBsFB')"
+    ],
+    "sample_114": [
+        "f(('a..b', '.'))"
+    ],
+    "sample_115": [
+        "f(\"os||agx5\")"
+    ],
+    "sample_116": [
+        "f(( {}, 5 ))"
+    ],
+    "sample_117": [
+        "f([])"
+    ],
+    "sample_118": [
+        "f('zbzquiuqnmfkx', 'qu')"
+    ],
+    "sample_119": [
+        "f(\"vsnlygtaw\")"
+    ],
+    "sample_120": [
+        "f({})"
+    ],
+    "sample_121": [
+        "f(\"1001\")"
+    ],
+    "sample_122": [
+        "f('Nuva?dlfuyjys')"
+    ],
+    "sample_123": [
+        "f([1,2,3,6,8], 5)"
+    ],
+    "sample_124": [
+        "f('i like you', ' ', 0)"
+    ],
+    "sample_125": [
+        "f((\"3Leap and the net will appear\", 3))"
+    ],
+    "sample_126": [
+        ""
+    ],
+    "sample_127": [
+        "f('\\n\\n\\n')"
+    ],
+    "sample_128": [
+        "f(\"MMohMT\")"
+    ],
+    "sample_129": [
+        ""
+    ],
+    "sample_130": [
+        "f({'h': 42, 'l': 42})"
+    ],
+    "sample_131": [
+        "f(\"a\\n\")"
+    ],
+    "sample_132": [
+        "f((\"abc\", \"ab\"))"
+    ],
+    "sample_133": [
+        "f(([7,1,2,3,4,5], (3,4,5)))"
+    ],
+    "sample_134": [
+        "f(372359)"
+    ],
+    "sample_135": [
+        ""
+    ],
+    "sample_136": [
+        "f(\"\\\"\\\"a\\\\nbc\\\\n\\\\nd\\\\nef\\\"\\\"\", 5)"
+    ],
+    "sample_137": [
+        "f([])"
+    ],
+    "sample_138": [
+        "f('tflb omn rtt', 'at')"
+    ],
+    "sample_139": [
+        "f(([1,2,3,4,5], []))"
+    ],
+    "sample_140": [
+        "f('iHhH')"
+    ],
+    "sample_141": [
+        "f([0,1,2,1,1,3,4,5,6,7,8])"
+    ],
+    "sample_142": [
+        "f(\"phfdky\")"
+    ],
+    "sample_143": [
+        "f((\"test\", \"test\"))"
+    ],
+    "sample_144": [
+        "f([])"
+    ],
+    "sample_145": [
+        "f((10, 'olives'))"
+    ],
+    "sample_146": [
+        "f(5)"
+    ],
+    "sample_147": [
+        "f([1,1,1])"
+    ],
+    "sample_148": [
+        "f((\"2io 12 tfiqr.\", 'q'))"
+    ],
+    "sample_149": [
+        ""
+    ],
+    "sample_150": [
+        "f([-2,4,-4], 0)"
+    ],
+    "sample_151": [
+        "f(\"697 this is the ultimate 7 address to attack\")"
+    ],
+    "sample_152": [
+        "f('A'*20)"
+    ],
+    "sample_153": [
+        "f(\"\", \"a\", 5)"
+    ],
+    "sample_154": [
+        ""
+    ],
+    "sample_155": [
+        "f('dskjs hjcdjnxhjicnn', 4)"
+    ],
+    "sample_156": [
+        "f(('tqzym', 5, 'a'))"
+    ],
+    "sample_157": [
+        "f(\"0\")"
+    ],
+    "sample_158": [
+        ""
+    ],
+    "sample_159": [
+        ""
+    ],
+    "sample_160": [
+        "f({1: 38381, 3: 83607})"
+    ],
+    "sample_161": [
+        "f('jhello rinpxdif', 'hello')"
+    ],
+    "sample_162": [
+        "f(\"\u0421BISHOPSWIFT\")"
+    ],
+    "sample_163": [
+        "f('w', ')', 15)"
+    ],
+    "sample_164": [
+        "f([0,1,3])"
+    ],
+    "sample_165": [
+        "f(\"a\", 0, 1)"
+    ],
+    "sample_166": [
+        "f({})"
+    ],
+    "sample_167": [
+        "f(\"aaXXXXbbXXXXccXXXXde\", \"qw\")"
+    ],
+    "sample_168": [
+        ""
+    ],
+    "sample_169": [
+        "f(\"taole\")"
+    ],
+    "sample_170": [
+        "f(([1, 1], 1))"
+    ],
+    "sample_171": [
+        ""
+    ],
+    "sample_172": [
+        "f([])"
+    ],
+    "sample_173": [
+        "f([5,8,6,8,4])"
+    ],
+    "sample_174": [
+        "f([1,2,3])"
+    ],
+    "sample_175": [
+        ""
+    ],
+    "sample_176": [
+        "f('some text', 'xyz')"
+    ],
+    "sample_177": [
+        "f(\"HEyDUDND^&*tHIs@#\")"
+    ],
+    "sample_178": [
+        "f([2,2,2], 0)"
+    ],
+    "sample_179": [
+        ""
+    ],
+    "sample_180": [
+        ""
+    ],
+    "sample_181": [
+        "f(\"3291223\")"
+    ],
+    "sample_182": [
+        "f({'a': 2, 'b': 1})"
+    ],
+    "sample_183": [
+        "f(\"echo\")"
+    ],
+    "sample_184": [
+        "f([1,2])"
+    ],
+    "sample_185": [
+        ""
+    ],
+    "sample_186": [
+        "f(\" pvtso \")"
+    ],
+    "sample_187": [
+        "f({'a': 39}, 0)"
+    ],
+    "sample_188": [
+        "f([\"abc\"])"
+    ],
+    "sample_189": [
+        ""
+    ],
+    "sample_190": [
+        "f('jiojickldl')"
+    ],
+    "sample_191": [
+        ""
+    ],
+    "sample_192": [
+        "f(\"!klcd!ma:rix\", \"x\")"
+    ],
+    "sample_193": [
+        "f(\"1:1\")"
+    ],
+    "sample_194": [
+        "f([[5, 6, 2, 3], [1, 9, 5, 6], 1])"
+    ],
+    "sample_195": [
+        "f('acs asp scnilfdoirwirmtoibsac ')"
+    ],
+    "sample_196": [
+        "f(\"X. Y\")"
+    ],
+    "sample_197": [
+        "f((1, 1234567890))"
+    ],
+    "sample_198": [
+        ""
+    ],
+    "sample_199": [
+        ""
+    ],
+    "sample_200": [
+        "f(' mt', 'oajhouse')"
+    ],
+    "sample_201": [
+        "f(\"425146\")"
+    ],
+    "sample_202": [
+        "f(([], [15,15]))"
+    ],
+    "sample_203": [
+        "f({})"
+    ],
+    "sample_204": [
+        "f(\"ma\")"
+    ],
+    "sample_205": [
+        ""
+    ],
+    "sample_206": [
+        "f(\"h e l l o w o r l d!\")"
+    ],
+    "sample_207": [
+        "f([{'blue':5, 'bright':4}, {'brown':2}])"
+    ],
+    "sample_208": [
+        "f([\"catd deee\"])"
+    ],
+    "sample_209": [
+        "f(('x', 'xhymi'))"
+    ],
+    "sample_210": [
+        "f((45,47,1))"
+    ],
+    "sample_211": [
+        "f(\"aaaaaaaaaa\")"
+    ],
+    "sample_212": [
+        "f([1, -9, 7, 2, 6, -3, 3])"
+    ],
+    "sample_213": [
+        ""
+    ],
+    "sample_214": [
+        "f(\"a/b/c/d/e/f/g/h/i\")"
+    ],
+    "sample_215": [
+        ""
+    ],
+    "sample_216": [
+        "f(\"12\")"
+    ],
+    "sample_217": [
+        "f('!')"
+    ],
+    "sample_218": [
+        ""
+    ],
+    "sample_219": [
+        "f(('a', 'ba'))"
+    ],
+    "sample_220": [
+        ""
+    ],
+    "sample_221": [
+        "f(\"bpxa24fc5.\", \".\"\n</think>)"
+    ],
+    "sample_222": [
+        "f(('0aabbaa0b', 'b'))"
+    ],
+    "sample_223": [
+        "f([1,3,2,4], 3)"
+    ],
+    "sample_224": [
+        "f(([], 5))"
+    ],
+    "sample_225": [
+        "f('A')"
+    ],
+    "sample_226": [
+        "f([1,3])"
+    ],
+    "sample_227": [
+        "f(\"Manolo\")"
+    ],
+    "sample_228": [
+        "f(('LLTHH   SAFLAPKPHTSWP', '#'))"
+    ],
+    "sample_229": [
+        ""
+    ],
+    "sample_230": [
+        "f(\"xozq\")"
+    ],
+    "sample_231": [
+        "f([1900, 1900, 1900])"
+    ],
+    "sample_232": [
+        "f(('yesyes', ['y', 's']))"
+    ],
+    "sample_233": [
+        "f([1,2,3])"
+    ],
+    "sample_234": [
+        "f(\"abc\", \"a\")"
+    ],
+    "sample_235": [
+        "f([1, 2, 3], [1, 2, 3])"
+    ],
+    "sample_236": [
+        ""
+    ],
+    "sample_237": [
+        ""
+    ],
+    "sample_238": [
+        "f(([ [1,5,2], [1,9,4], [7] ], 1))"
+    ],
+    "sample_239": [
+        "f(\"1co\", \"abc\")"
+    ],
+    "sample_240": [
+        "f(3.121)"
+    ],
+    "sample_241": [
+        "f(\"CW\")"
+    ],
+    "sample_242": [
+        "f(\"udhv zcvi nhtnfyd :erwuyawa pun\")"
+    ],
+    "sample_243": [
+        "f((\"hello\", 'a'))"
+    ],
+    "sample_244": [
+        ""
+    ],
+    "sample_245": [
+        "f((['A'], 'a'))"
+    ],
+    "sample_246": [
+        "f((\"ababa\", \"aba\"))"
+    ],
+    "sample_247": [
+        "f(\"Hello\")"
+    ],
+    "sample_248": [
+        ""
+    ],
+    "sample_249": [
+        "f(\"FSA\")"
+    ],
+    "sample_250": [
+        ""
+    ],
+    "sample_251": [
+        "f([[ 'Marie', 'Nelson', 'Oscar' ]])"
+    ],
+    "sample_252": [
+        "f('\\\\foo', 'a')"
+    ],
+    "sample_253": [
+        "f('umwwfv', '')"
+    ],
+    "sample_254": [
+        "f((\"Lwwer Case\", \"lwwer case\"))"
+    ],
+    "sample_255": [
+        "f(\"w\", 'x', 1)"
+    ],
+    "sample_256": [
+        "f(\"hello\", \"there\")"
+    ],
+    "sample_257": [
+        ""
+    ],
+    "sample_258": [
+        ""
+    ],
+    "sample_259": [
+        "f(\"SRE\")"
+    ],
+    "sample_260": [
+        "f(([1,2,3,4,5,6],4,2))"
+    ],
+    "sample_261": [
+        "f([12,516,5,214,51])"
+    ],
+    "sample_262": [
+        "f([4,5])"
+    ],
+    "sample_263": [
+        "f(['glory', 'banana', 'barn', 'lawn'], [('glory', 'gloss')])"
+    ],
+    "sample_264": [
+        ""
+    ],
+    "sample_265": [
+        "f({1: 2, 2:4}, 3)"
+    ],
+    "sample_266": [
+        "f([2,3,4,6,-2])"
+    ],
+    "sample_267": [
+        "f(('sowpf', -1))"
+    ],
+    "sample_268": [
+        "f(\"h@grateful@k\", '@')"
+    ],
+    "sample_269": [
+        "f([42, 2])"
+    ],
+    "sample_270": [
+        ""
+    ],
+    "sample_271": [
+        "f(uufhu', 'u)"
+    ],
+    "sample_272": [
+        "f([9,7,5,3,1,2,4,6,8,0,2,6,0,6,6])"
+    ],
+    "sample_273": [
+        "f(\"TEN\")"
+    ],
+    "sample_274": [
+        "f([1, 2, 2], 3)"
+    ],
+    "sample_275": [
+        ""
+    ],
+    "sample_276": [
+        "f([])"
+    ],
+    "sample_277": [
+        "f([1, 2, 3, 4], True)"
+    ],
+    "sample_278": [
+        "f([0,132], [5,32])"
+    ],
+    "sample_279": [
+        "f(\"\")"
+    ],
+    "sample_280": [
+        "f(\"00000000 00000000 01101100 01100100 011001110\")"
+    ],
+    "sample_281": [
+        "f({1: 2, 3: 4, 5: 6, 8: 7}, 8, 2)"
+    ],
+    "sample_282": [
+        "f((\"aaaa\", \"aa\"))"
+    ],
+    "sample_283": [
+        "f({'Iron Man': 42, 'a': 5}, 'Iron Man')"
+    ],
+    "sample_284": [
+        "f(('a', 'a'))"
+    ],
+    "sample_285": [
+        "f(\"aaaaa\", 'a')"
+    ],
+    "sample_286": [
+        "f([1,2,3,4,5,6,7,8,9,10], 11, 4)"
+    ],
+    "sample_287": [
+        "f(\"PINEAPLE\")"
+    ],
+    "sample_288": [
+        "f({1: 3, 4: 555})"
+    ],
+    "sample_289": [
+        "f(\"148\")"
+    ],
+    "sample_290": [
+        "f(('abixaaaily', 'X'))"
+    ],
+    "sample_291": [
+        "f(( {}, [ 'a', 2 ] ))"
+    ],
+    "sample_292": [
+        "f('5a83b23cdef')"
+    ],
+    "sample_293": [
+        "f(\"x\")"
+    ],
+    "sample_294": [
+        "f('t', 's', '2$z&5H3*1a@#a*1hrist')"
+    ],
+    "sample_295": [
+        "f(['apple', 'orange', 'pear', 'banana', 'pear', 'grape', 'mango'])"
+    ],
+    "sample_296": [
+        "f(\"http://www.https://www.www.ekapusta.com/image/url\")"
+    ],
+    "sample_297": [
+        "f(6174)"
+    ],
+    "sample_298": [
+        ""
+    ],
+    "sample_299": [
+        ""
+    ],
+    "sample_300": [
+        "f([1,2,3])"
+    ],
+    "sample_301": [
+        ""
+    ],
+    "sample_302": [
+        "f(\"wdeejjjzsjsjjsxjjneddaddddddefsfd\")"
+    ],
+    "sample_303": [
+        ""
+    ],
+    "sample_304": [
+        "f({87:7, 18:6})"
+    ],
+    "sample_305": [
+        "f(('o h o s e t o h', 'h'))"
+    ],
+    "sample_306": [
+        "f([0, \"6\", 1, 2, \"0\"])"
+    ],
+    "sample_307": [
+        "f(pxcznyf)"
+    ],
+    "sample_308": [
+        "f(['La', 'La', 'La', 'Q', '9'])"
+    ],
+    "sample_309": [
+        "f(\"faqo osax\", \"  \")"
+    ],
+    "sample_310": [
+        ""
+    ],
+    "sample_311": [
+        "f(\"a\")"
+    ],
+    "sample_312": [
+        "f(\"a\")"
+    ],
+    "sample_313": [
+        "f('urecord', 7)"
+    ],
+    "sample_314": [
+        ""
+    ],
+    "sample_315": [
+        "f(\"czywz\")"
+    ],
+    "sample_316": [
+        "f(\"i am your father\")"
+    ],
+    "sample_317": [
+        ""
+    ],
+    "sample_318": [
+        "f(\"a\", \"A\")"
+    ],
+    "sample_319": [
+        "f(('ab', 'abababab'))"
+    ],
+    "sample_320": [
+        ""
+    ],
+    "sample_321": [
+        "f({'desciduous':1}\n{'desciduous':1})"
+    ],
+    "sample_322": [
+        ""
+    ],
+    "sample_323": [
+        "f(\"a\")"
+    ],
+    "sample_324": [
+        "f([])"
+    ],
+    "sample_325": [
+        "f(\"42\")"
+    ],
+    "sample_326": [
+        "f(\"\")"
+    ],
+    "sample_327": [
+        "f([1,7,-1,-3])"
+    ],
+    "sample_328": [
+        "f(6)"
+    ],
+    "sample_329": [
+        "f(\"aA\")"
+    ],
+    "sample_330": [
+        "f(\"a4b2c\")"
+    ],
+    "sample_331": [
+        "f((\"\", \"\"))"
+    ],
+    "sample_332": [
+        "f([1, 2])"
+    ],
+    "sample_333": [
+        "f(([42], []))"
+    ],
+    "sample_334": [
+        "f(' ', ['nU00', '9', 'rCSAz00w00', 'lpA5BO00sizL00i7rlVr'])"
+    ],
+    "sample_335": [
+        "f('sjbrfqmw')"
+    ],
+    "sample_336": [
+        "f('234dsfssdfs333324314', '234')"
+    ],
+    "sample_337": [
+        "f(\"ll\")"
+    ],
+    "sample_338": [
+        "f({'a': 1, 'd': 2, 'c': 3})"
+    ],
+    "sample_339": [
+        "f([1,2,3,2], 2)"
+    ],
+    "sample_340": [
+        "f('   AaDEGHIVjkptx')"
+    ],
+    "sample_341": [
+        "f({})"
+    ],
+    "sample_342": [
+        "f(\"a\")"
+    ],
+    "sample_343": [
+        "f([[1,2,3], [1,2], 1, [1,2,3], 3], [[2,1]])"
+    ],
+    "sample_344": [
+        "f([6,4,2,8,15])"
+    ],
+    "sample_345": [
+        "f((\"ml\", \"mv\"))"
+    ],
+    "sample_346": [
+        "f(\"abc\")"
+    ],
+    "sample_347": [
+        ""
+    ],
+    "sample_348": [
+        "f({563: 555, 133: None})"
+    ],
+    "sample_349": [
+        "f({\"noeohqhk\": 623})"
+    ],
+    "sample_350": [
+        "f({'a': 1, 'b': 2, 'c': 3})"
+    ],
+    "sample_351": [
+        "f(\"a_A_b_B3 \")"
+    ],
+    "sample_352": [
+        "f([-5])"
+    ],
+    "sample_353": [
+        "f([1, 1, 1, 1])"
+    ],
+    "sample_354": [
+        "f(\"R, {}!!!\", (None, 'R', 'R'))"
+    ],
+    "sample_355": [
+        ""
+    ],
+    "sample_356": [
+        "f(def f(array, num):\n    reverse = False\n    if num < 0:\n        reverse = True\n        num *= -1\n    array = array[::-1] * num\n    l = len(array)\n    \n    if reverse:\n        array = array[::-1]\n    return array\nassert f(??) == [2,1])"
+    ],
+    "sample_357": [
+        "f(\"crew\")"
+    ],
+    "sample_358": [
+        "f(('tr', 'r'))"
+    ],
+    "sample_359": [
+        "f([\"dZwbSR\", \"wijHeq\", \"qluVok\", \"dxjxbF\"])"
+    ],
+    "sample_360": [
+        "f(('g', 3))"
+    ],
+    "sample_361": [
+        "f('#')"
+    ],
+    "sample_362": [
+        ""
+    ],
+    "sample_363": [
+        "f([1])"
+    ],
+    "sample_364": [
+        "f([0,3,1], lambda x: x ==1)"
+    ],
+    "sample_365": [
+        "f(42, \"mRcwVqXsRDRb\")"
+    ],
+    "sample_366": [
+        ""
+    ],
+    "sample_367": [
+        ""
+    ],
+    "sample_368": [
+        "f('4327', [4,8,9,4,7,4])"
+    ],
+    "sample_369": [
+        "f(\"ab\")"
+    ],
+    "sample_370": [
+        "f(\"a\")"
+    ],
+    "sample_371": [
+        "f([])"
+    ],
+    "sample_372": [
+        "f([0], 0)"
+    ],
+    "sample_373": [
+        "f([1, 2, 3])"
+    ],
+    "sample_374": [
+        "f((['zz'], 'z'))"
+    ],
+    "sample_375": [
+        "f('sieriizzizam', 'a')"
+    ],
+    "sample_376": [
+        ""
+    ],
+    "sample_377": [
+        "f('BYE\\nNO\\r\\nWAY')"
+    ],
+    "sample_378": [
+        "f(( {}, 'a' ))"
+    ],
+    "sample_379": [
+        "f([0])"
+    ],
+    "sample_380": [
+        "f(('xxjarcz', 'd'))"
+    ],
+    "sample_381": [
+        "f(('19',5))"
+    ],
+    "sample_382": [
+        "f({15: 'Qltuf', 12: 'Rwrepny'})"
+    ],
+    "sample_383": [
+        ""
+    ],
+    "sample_384": [
+        "f('sfdellos', 'af')"
+    ],
+    "sample_385": [
+        "f([0,2,2,2])"
+    ],
+    "sample_386": [
+        "f((\"hello\", {\"0\": \"hello\", \"1\": \"world\"}))"
+    ],
+    "sample_387": [
+        "f(([1,0,2], 0, 3))"
+    ],
+    "sample_388": [
+        "f(\"2nm_28in\", \"a\")"
+    ],
+    "sample_389": [
+        "f([1,2,3], ['nammo'])"
+    ],
+    "sample_390": [
+        ""
+    ],
+    "sample_391": [
+        ""
+    ],
+    "sample_392": [
+        "f('Hello Is It MyClass')"
+    ],
+    "sample_393": [
+        "f(\"scacasa\")"
+    ],
+    "sample_394": [
+        "f(\"a\\n\")"
+    ],
+    "sample_395": [
+        "f(\"1\")"
+    ],
+    "sample_396": [
+        "f({})"
+    ],
+    "sample_397": [
+        "f(['x', 'u', 'w', 'j', 3, 6])"
+    ],
+    "sample_398": [
+        "f({'0': 1, '1': 2, '2': 2})"
+    ],
+    "sample_399": [
+        "f(\"a--cado\", \"a\", \"a\")"
+    ],
+    "sample_400": [
+        "f(\"I am hungry! eat food.\"\n</think>)"
+    ],
+    "sample_401": [
+        "f(\"mathematicsm\", \"m\")"
+    ],
+    "sample_402": [
+        "f((0, []))"
+    ],
+    "sample_403": [
+        "f(('aaaaa', 'aa'))"
+    ],
+    "sample_404": [
+        "f([1,2,3,4,5,6])"
+    ],
+    "sample_405": [
+        "f([6,3,4,1,2,3,5])"
+    ],
+    "sample_406": [
+        "f(\"Ab\")"
+    ],
+    "sample_407": [
+        "f([0])"
+    ],
+    "sample_408": [
+        "f([-4, 6, 0, -7, 4, 2, -1])"
+    ],
+    "sample_409": [
+        "f('TquerisT', 'T')"
+    ],
+    "sample_410": [
+        ""
+    ],
+    "sample_411": [
+        "f('ab', 'b')"
+    ],
+    "sample_412": [
+        "f((1, 8, 1)\n</think>)"
+    ],
+    "sample_413": [
+        ""
+    ],
+    "sample_414": [
+        "f({'X': ['x', 'y']})"
+    ],
+    "sample_415": [
+        "f([(8, 2), (5, 3)])"
+    ],
+    "sample_416": [
+        "f('jysrhfm ojwesf xgwwdyr dlrul ymba bpq', 'o', 'a'\n</think>)"
+    ],
+    "sample_417": [
+        ""
+    ],
+    "sample_418": [
+        "f(('qqqqq', 'q'))"
+    ],
+    "sample_419": [
+        "f(\"mmfbmm\", 'm')"
+    ],
+    "sample_420": [
+        "f(\"a\")"
+    ],
+    "sample_421": [
+        "f((\"try.\", 0))"
+    ],
+    "sample_422": [
+        "f([1,2,1])"
+    ],
+    "sample_423": [
+        "f([4,2,5,1,3,2])"
+    ],
+    "sample_424": [
+        ""
+    ],
+    "sample_425": [
+        "f(\"/CL44     \")"
+    ],
+    "sample_426": [
+        "f(([1, 2, 3], 8, 3))"
+    ],
+    "sample_427": [
+        "f(\"seas\")"
+    ],
+    "sample_428": [
+        "f([])"
+    ],
+    "sample_429": [
+        "f({5: 1, 'abc': 2, 'defghi': 2, 87.29: 3})"
+    ],
+    "sample_430": [
+        "f([5,1,3], [7,8, '', 0, -1, []])"
+    ],
+    "sample_431": [
+        "f(3, 1)"
+    ],
+    "sample_432": [
+        "f((3, \"ab\"))"
+    ],
+    "sample_433": [
+        "f(\"X,T,Sspp,G ,.tB,Vxk,Cct\")"
+    ],
+    "sample_434": [
+        "f(\"abcdefghe\")"
+    ],
+    "sample_435": [
+        "f([], 0, 'a')"
+    ],
+    "sample_436": [
+        "f(\"7617 \", [0,1,2,3,4])"
+    ],
+    "sample_437": [
+        "f([[\"d\", \"o\", \"e\"]])"
+    ],
+    "sample_438": [
+        ""
+    ],
+    "sample_439": [
+        "f('c oscifysu')"
+    ],
+    "sample_440": [
+        "f(\"a\")"
+    ],
+    "sample_441": [
+        "f({37: 'forty-five'}, '23', 'what?')"
+    ],
+    "sample_442": [
+        "f([1,2,3,4])"
+    ],
+    "sample_443": [
+        "f(\"lorem ipsum\")"
+    ],
+    "sample_444": [
+        ""
+    ],
+    "sample_445": [
+        "f(\"carrot, banana,  and Strawberry\")"
+    ],
+    "sample_446": [
+        "f([])"
+    ],
+    "sample_447": [
+        "f(\"\\t\\t a\", 2)"
+    ],
+    "sample_448": [
+        "f((\"abc\", \"d\"))"
+    ],
+    "sample_449": [
+        "f(\"\")"
+    ],
+    "sample_450": [
+        "f('K zBK')"
+    ],
+    "sample_451": [
+        "f('an', 'a')"
+    ],
+    "sample_452": [
+        "f(\"a\")"
+    ],
+    "sample_453": [
+        "f((\"ab\", \"c\"))"
+    ],
+    "sample_454": [
+        "f(( {}, 0 ))"
+    ],
+    "sample_455": [
+        "f('?XyZ')"
+    ],
+    "sample_456": [
+        "f(('Join us in Hungary', 8))"
+    ],
+    "sample_457": [
+        "f([])"
+    ],
+    "sample_458": [
+        "f(('pppo4piP', 'i', 'I'))"
+    ],
+    "sample_459": [
+        "f([\"b\", \"vzjmc\", \"f\", \"ae\"], {})"
+    ],
+    "sample_460": [
+        ""
+    ],
+    "sample_461": [
+        "f(('a', 'a'))"
+    ],
+    "sample_462": [
+        "f('oooooooo', 'o')"
+    ],
+    "sample_463": [
+        "f({3:6})"
+    ],
+    "sample_464": [
+        "f(\"0\")"
+    ],
+    "sample_465": [
+        ""
+    ],
+    "sample_466": [
+        "f('-----')"
+    ],
+    "sample_467": [
+        "f({})"
+    ],
+    "sample_468": [
+        "f(\"unrndqafi\", \"a\", 0)"
+    ],
+    "sample_469": [
+        ""
+    ],
+    "sample_470": [
+        "f(2)"
+    ],
+    "sample_471": [
+        "f('a', 'test')"
+    ],
+    "sample_472": [
+        ""
+    ],
+    "sample_473": [
+        "f('scedvtvtkwqfqn', 'x')"
+    ],
+    "sample_474": [
+        ""
+    ],
+    "sample_475": [
+        "f(([1], 0))"
+    ],
+    "sample_476": [
+        "f((\"abc\", 'd'))"
+    ],
+    "sample_477": [
+        "f('|xduaisf')"
+    ],
+    "sample_478": [
+        "f([\"m\", \"m\", \"e\", \"e\", \"o\", \"o\", \"w\", \"w\", \" \"])"
+    ],
+    "sample_479": [
+        "f([1,4,2,5,3], 2, 3)"
+    ],
+    "sample_480": [
+        "f('')"
+    ],
+    "sample_481": [
+        "f([1], 1, 1)"
+    ],
+    "sample_482": [
+        "f('Because it intrigues them')"
+    ],
+    "sample_483": [
+        "f(' ', ' ')"
+    ],
+    "sample_484": [
+        "f([\"91\", \"16\"])"
+    ],
+    "sample_485": [
+        "f(\"gsd avdropj\")"
+    ],
+    "sample_486": [
+        "f({1:1, 2:2, 3:3})"
+    ],
+    "sample_487": [
+        "f({4: 5})"
+    ],
+    "sample_488": [
+        ""
+    ],
+    "sample_489": [
+        "f((\"testcifysu\", \"Test\"))"
+    ],
+    "sample_490": [
+        "f('\\n\\n\\r\\r \\x0c')"
+    ],
+    "sample_491": [
+        ""
+    ],
+    "sample_492": [
+        "f('abbkebaniuwurzvrxx', 'x')"
+    ],
+    "sample_493": [
+        "f({'-4':4, '1':2, '-':-3})"
+    ],
+    "sample_494": [
+        "f('1', 3)"
+    ],
+    "sample_495": [
+        ""
+    ],
+    "sample_496": [
+        "f(('a', 'B'))"
+    ],
+    "sample_497": [
+        "f(44)"
+    ],
+    "sample_498": [
+        "f(([2,3,2,3,3],1,2))"
+    ],
+    "sample_499": [
+        "f((\"magazine\", 26, \".\"))"
+    ],
+    "sample_500": [
+        "f(('dc', 'd'))"
+    ],
+    "sample_501": [
+        ""
+    ],
+    "sample_502": [
+        "f(\"Fred Smith\")"
+    ],
+    "sample_503": [
+        ""
+    ],
+    "sample_504": [
+        "f([1, 1, 1, 1])"
+    ],
+    "sample_505": [
+        ""
+    ],
+    "sample_506": [
+        "f(1)"
+    ],
+    "sample_507": [
+        "f((\"a\", \"a\"))"
+    ],
+    "sample_508": [
+        "f((\"ertubwi\", 'q', 0))"
+    ],
+    "sample_509": [
+        "f((5, 1))"
+    ],
+    "sample_510": [
+        "f({'d': 123}, 4, 'Wy', 'd', 42)"
+    ],
+    "sample_511": [
+        "f(['ct', 'c', 'ca'], {'ca': 'cx'})"
+    ],
+    "sample_512": [
+        "f(\"a\")"
+    ],
+    "sample_513": [
+        "f([-1, 0, 1])"
+    ],
+    "sample_514": [
+        "f(\"stew--- corn and beans in soup-.\")"
+    ],
+    "sample_515": [
+        "f([1,2,3,4,5])"
+    ],
+    "sample_516": [
+        ""
+    ],
+    "sample_517": [
+        ""
+    ],
+    "sample_518": [
+        ""
+    ],
+    "sample_519": [
+        "f({})"
+    ],
+    "sample_520": [
+        "f([6])"
+    ],
+    "sample_521": [
+        "f([43, 0, 4, 77, 5, 2, 0, 9, 77])"
+    ],
+    "sample_522": [
+        "f([])"
+    ],
+    "sample_523": [
+        "f(\"   \")"
+    ],
+    "sample_524": [
+        "f({2: 1, 4: 3, 3: 2, 1: 0, 5: 1})"
+    ],
+    "sample_525": [
+        "f({'TEXT': 'st_value', 'CODE': 'ed_value'}, 'st_value', 'ed_value')"
+    ],
+    "sample_526": [
+        "f(('xyz', 'z', 'rpg', 0))"
+    ],
+    "sample_527": [
+        "f('?', '!?')"
+    ],
+    "sample_528": [
+        "f(\"aab\")"
+    ],
+    "sample_529": [
+        "f([1, 2, 3])"
+    ],
+    "sample_530": [
+        "f(('xff', 'x'))"
+    ],
+    "sample_531": [
+        "f(\"djgblw asdl \")"
+    ],
+    "sample_532": [
+        "f((1, [1, 2, 3]))"
+    ],
+    "sample_533": [
+        ""
+    ],
+    "sample_534": [
+        "f(['h', 'o', 's', 'u'], 'h')"
+    ],
+    "sample_535": [
+        "f(5)"
+    ],
+    "sample_536": [
+        "f('00000')"
+    ],
+    "sample_537": [
+        ""
+    ],
+    "sample_538": [
+        "f('zzz0574zz', 9)"
+    ],
+    "sample_539": [
+        ""
+    ],
+    "sample_540": [
+        ""
+    ],
+    "sample_541": [
+        "f(\"    \")"
+    ],
+    "sample_542": [
+        "f(\"ab cd\", \"x\", 5)"
+    ],
+    "sample_543": [
+        ""
+    ],
+    "sample_544": [
+        "f(\"        \\ttab tab tab tabulates\")"
+    ],
+    "sample_545": [
+        ""
+    ],
+    "sample_546": [
+        "f(\"Do you know who the other was? [NEGMENDS]\", \"NEG\")"
+    ],
+    "sample_547": [
+        ""
+    ],
+    "sample_548": [
+        "f('spiderer', 'er')"
+    ],
+    "sample_549": [
+        "f([[1,1,1,1]])"
+    ],
+    "sample_550": [
+        ""
+    ],
+    "sample_551": [
+        "f({\n    'x': ['a', 'b'],\n    'y': ['c', 'inf']\n})"
+    ],
+    "sample_552": [
+        "f({0.76: [2], 5: [3, 6, 9, 12]})"
+    ],
+    "sample_553": [
+        "f(('m9342760hslw', 3))"
+    ],
+    "sample_554": [
+        "f([2, 0, 1, 9999, 3, -5])"
+    ],
+    "sample_555": [
+        "f('odes\\tcode\\twell', 2)"
+    ],
+    "sample_556": [
+        ""
+    ],
+    "sample_557": [
+        "f(\"xxxarmmarrx\")"
+    ],
+    "sample_558": [
+        "f([2, 1], [1])"
+    ],
+    "sample_559": [
+        ""
+    ],
+    "sample_560": [
+        ""
+    ],
+    "sample_561": [
+        "f((\"7\", \"7\"))"
+    ],
+    "sample_562": [
+        "f('')"
+    ],
+    "sample_563": [
+        "f((\"ab\", \"ba\"))"
+    ],
+    "sample_564": [
+        "f([[395, 666, 7, 4], [], []])"
+    ],
+    "sample_565": [
+        ""
+    ],
+    "sample_566": [
+        "f(\"towaru\", \"ascii\")"
+    ],
+    "sample_567": [
+        "f(\"one two three four five\")"
+    ],
+    "sample_568": [
+        ""
+    ],
+    "sample_569": [
+        "f(\"aaaaaa\")"
+    ],
+    "sample_570": [
+        "f([1,2], 1, 0)"
+    ],
+    "sample_571": [
+        "f('a\\\\tb', 3)"
+    ],
+    "sample_572": [
+        "f({2:10, 3:1}, 0)"
+    ],
+    "sample_573": [
+        "f(\"Vipra\", \"A\")"
+    ],
+    "sample_574": [
+        "f(['Costanza'])"
+    ],
+    "sample_575": [
+        "f([3,3],7)"
+    ],
+    "sample_576": [
+        "f([1,3,3], -1)"
+    ],
+    "sample_577": [
+        "f({42: 42})"
+    ],
+    "sample_578": [
+        "f({'R':0, 'T':3, 'F':6, 'K':0})"
+    ],
+    "sample_579": [
+        "f('')"
+    ],
+    "sample_580": [
+        "f(\"axa\")"
+    ],
+    "sample_581": [
+        ""
+    ],
+    "sample_582": [
+        "f(7,5)"
+    ],
+    "sample_583": [
+        "f('t\\nza\\n a'\n't')"
+    ],
+    "sample_584": [
+        "f('5123807309875480094949830')"
+    ],
+    "sample_585": [
+        ""
+    ],
+    "sample_586": [
+        "f((\"abc\", \"c\"))"
+    ],
+    "sample_587": [
+        "f(([0, 1, 2], 'abcca'))"
+    ],
+    "sample_588": [
+        "f([1, 2, 3, 4], 4)"
+    ],
+    "sample_589": [
+        "f([-70, 20, 9, 1])"
+    ],
+    "sample_590": [
+        ""
+    ],
+    "sample_591": [
+        "f([3,4,6,7,8,9])"
+    ],
+    "sample_592": [
+        "f([11,3])"
+    ],
+    "sample_593": [
+        "f(([], 0))"
+    ],
+    "sample_594": [
+        "f(\"               \\n\")"
+    ],
+    "sample_595": [
+        "f(('qdhstudentamxupuihbuztn', ''))"
+    ],
+    "sample_596": [
+        "f(['2', '3', '4', '7', '8', '9'], '7')"
+    ],
+    "sample_597": [
+        "f(\"jaafodsfaj aoidofj aofijis  jafaisdfsa1\")"
+    ],
+    "sample_598": [
+        "f(\"\", 42)"
+    ],
+    "sample_599": [
+        ""
+    ],
+    "sample_600": [
+        "f([])"
+    ],
+    "sample_601": [
+        "f(\"cshArp\")"
+    ],
+    "sample_602": [
+        "f(([1,1], 1))"
+    ],
+    "sample_603": [
+        "f(\"abc.def\")"
+    ],
+    "sample_604": [
+        ""
+    ],
+    "sample_605": [
+        "f([])"
+    ],
+    "sample_606": [
+        "f(\"ruam\")"
+    ],
+    "sample_607": [
+        "f(\"a.\")"
+    ],
+    "sample_608": [
+        "f({1: (1, 1), 2: (2, 2), 3: (3, 3)})"
+    ],
+    "sample_609": [
+        "f(({}, 0))"
+    ],
+    "sample_610": [
+        "f(([1, 2, 3], 'a'))"
+    ],
+    "sample_611": [
+        "f([-6, -2, 1, -3, 0, 1])"
+    ],
+    "sample_612": [
+        "f({'a': 42, 'b': 1337, 'c': -1, 'd': 5})"
+    ],
+    "sample_613": [
+        "f('e!t!')"
+    ],
+    "sample_614": [
+        "f(\"abc\", \"d\", 1)"
+    ],
+    "sample_615": [
+        "f([1,5], 3)"
+    ],
+    "sample_616": [
+        ""
+    ],
+    "sample_617": [
+        "f(assert f(??) == 'ascii')"
+    ],
+    "sample_618": [
+        "f(('89', '', 0))"
+    ],
+    "sample_619": [
+        "f('   rock   paper   scissors  ')"
+    ],
+    "sample_620": [
+        ""
+    ],
+    "sample_621": [
+        "f(\"13:45:56\", \"ascii\")"
+    ],
+    "sample_622": [
+        ""
+    ],
+    "sample_623": [
+        "f(['~'])"
+    ],
+    "sample_624": [
+        "f(\"xllomnrpc\", \"n\")"
+    ],
+    "sample_625": [
+        "f('....')"
+    ],
+    "sample_626": [
+        "f(\"baba\", [])"
+    ],
+    "sample_627": [
+        "f([ (0, -5), (1, 7) ])"
+    ],
+    "sample_628": [
+        "f([4,3,6,1,5])"
+    ],
+    "sample_629": [
+        "f('cat', 'd')"
+    ],
+    "sample_630": [
+        ""
+    ],
+    "sample_631": [
+        ""
+    ],
+    "sample_632": [
+        "f([0, 0, 1, 4, 5, 7, 9, 25, 63, 87])"
+    ],
+    "sample_633": [
+        "f([5,4,3,2,1], 1)"
+    ],
+    "sample_634": [
+        "f(\"biec\")"
+    ],
+    "sample_635": [
+        "f(\"@\")"
+    ],
+    "sample_636": [
+        "f({3: 'A3', 1: 'A1', 2: 'A2'})"
+    ],
+    "sample_637": [
+        "f(\"a\")"
+    ],
+    "sample_638": [
+        "f('ababax', 'x')"
+    ],
+    "sample_639": [
+        "f(\"a\", \"a\")"
+    ],
+    "sample_640": [
+        ""
+    ],
+    "sample_641": [
+        "f(\"a\")"
+    ],
+    "sample_642": [
+        "f(\"''\")"
+    ],
+    "sample_643": [
+        "f(('damdrodM', 'd'))"
+    ],
+    "sample_644": [
+        "f([1,6], 2)"
+    ],
+    "sample_645": [
+        "f(([1], 1))"
+    ],
+    "sample_646": [
+        "f('YzS , , , B a', 1)"
+    ],
+    "sample_647": [
+        ""
+    ],
+    "sample_648": [
+        "f(([6], []))"
+    ],
+    "sample_649": [
+        "f(('\\t f9\\n\\t ldf9\\nadf9!\\n\\t f9?', 1))"
+    ],
+    "sample_650": [
+        "f(('aaaa', 'aa'))"
+    ],
+    "sample_651": [
+        "f('Ewrestled evil until upperfeat', 'e')"
+    ],
+    "sample_652": [
+        ""
+    ],
+    "sample_653": [
+        "f((\"\", 'a'))"
+    ],
+    "sample_654": [
+        "f((\"ah?ed\", \"h?e\", \"ph?\"))"
+    ],
+    "sample_655": [
+        "f('p')"
+    ],
+    "sample_656": [
+        "f([])"
+    ],
+    "sample_657": [
+        "f(\"djhasghasgdha\")"
+    ],
+    "sample_658": [
+        "f({'a': 'swims like a bull'}, ['a', 'b', 'c', 'd', 'e'])"
+    ],
+    "sample_659": [
+        "f([\"a\", \"b\", \"c\", \"d\"])"
+    ],
+    "sample_660": [
+        "f(3)"
+    ],
+    "sample_661": [
+        "f(\"a elrts,SSee\")"
+    ],
+    "sample_662": [
+        "f([\"Dan\", \"Dusty\", \"Joe\"])"
+    ],
+    "sample_663": [
+        "f([])"
+    ],
+    "sample_664": [
+        "f({3: 1, 4: 1})"
+    ],
+    "sample_665": [
+        "f(\"aCbCed\")"
+    ],
+    "sample_666": [
+        "f({'a': [1, 2, 3, 4]}, {})"
+    ],
+    "sample_667": [
+        "f('C7')"
+    ],
+    "sample_668": [
+        "f(\"hellomyfriendear\")"
+    ],
+    "sample_669": [
+        "f(\"fubar-baz\")"
+    ],
+    "sample_670": [
+        "f(([3,1], [2,2]))"
+    ],
+    "sample_671": [
+        ""
+    ],
+    "sample_672": [
+        "f('1zd', 7, 'z')"
+    ],
+    "sample_673": [
+        "f(\"cA\")"
+    ],
+    "sample_674": [
+        "f(\"qq\")"
+    ],
+    "sample_675": [
+        "f([1], 1)"
+    ],
+    "sample_676": [
+        "f(('a', 8))"
+    ],
+    "sample_677": [
+        "f((\"I\", 1))"
+    ],
+    "sample_678": [
+        "f(\"Hi\")"
+    ],
+    "sample_679": [
+        "f(\"a\")"
+    ],
+    "sample_680": [
+        "f('we32r71g72ug94823658324')"
+    ],
+    "sample_681": [
+        "f([1,5,8,7,2,0],5,3\n</think>)"
+    ],
+    "sample_682": [
+        "f('hy')"
+    ],
+    "sample_683": [
+        "f({'disface':9}, {'cam':7, 'mforce':5})"
+    ],
+    "sample_684": [
+        ""
+    ],
+    "sample_685": [
+        "f(([], -2))"
+    ],
+    "sample_686": [
+        "f(({'lorem ipsum': 12, 'dolor': 23}, ['lorem ipsum', 'dolor']))"
+    ],
+    "sample_687": [
+        ""
+    ],
+    "sample_688": [
+        "f([3,1,9,0,2,8])"
+    ],
+    "sample_689": [
+        "f([-3, -6, 2,7])"
+    ],
+    "sample_690": [
+        "f(800)"
+    ],
+    "sample_691": [
+        "f(\"rpytt\", \"a\")"
+    ],
+    "sample_692": [
+        "f([0])"
+    ],
+    "sample_693": [
+        ""
+    ],
+    "sample_694": [
+        "f({'e': 1, 'd': 2, 'c': 3})"
+    ],
+    "sample_695": [
+        "f({})"
+    ],
+    "sample_696": [
+        "f(\"abc\")"
+    ],
+    "sample_697": [
+        "f('not it', '')"
+    ],
+    "sample_698": [
+        ""
+    ],
+    "sample_699": [
+        "f(('111some', '1'))"
+    ],
+    "sample_700": [
+        "f(\"a\"*30)"
+    ],
+    "sample_701": [
+        "f('31849 let it!31849 pass!', ['!'])"
+    ],
+    "sample_702": [
+        "f([0, -5, -4])"
+    ],
+    "sample_703": [
+        "f('zzv2sg', 'v')"
+    ],
+    "sample_704": [
+        "f(\"\", 1, \".\")"
+    ],
+    "sample_705": [
+        "f('')"
+    ],
+    "sample_706": [
+        "f('ab', 'xy')"
+    ],
+    "sample_707": [
+        ""
+    ],
+    "sample_708": [
+        "f(\"       jcmfxv \")"
+    ],
+    "sample_709": [
+        "f(\"loved a\")"
+    ],
+    "sample_710": [
+        "f({'aki': ['1', '5']}, 'aki', '2')"
+    ],
+    "sample_711": [
+        "f('apples\\n\\n\\npears\\n\\n\\nbananas')"
+    ],
+    "sample_712": [
+        "f(\"A\")"
+    ],
+    "sample_713": [
+        "f(('a x b', 'x'))"
+    ],
+    "sample_714": [
+        "f([])"
+    ],
+    "sample_715": [
+        "f(('hello', 'l'))"
+    ],
+    "sample_716": [
+        "f([])"
+    ],
+    "sample_717": [
+        "f(\"t\")"
+    ],
+    "sample_718": [
+        "f(\"ThisIsSoAtrocious\")"
+    ],
+    "sample_719": [
+        "f(\"i f (x) {y = 1;} else {z = 1;}\")"
+    ],
+    "sample_720": [
+        "f([2,3], 3)"
+    ],
+    "sample_721": [
+        "f([-8, -7, -6, -5, 2])"
+    ],
+    "sample_722": [
+        "f(\",wPzPpPdl/\")"
+    ],
+    "sample_723": [
+        "f('d g a   n q d k\\nu l l   q c h a   k l', True)"
+    ],
+    "sample_724": [
+        "f('function123', 'function')"
+    ],
+    "sample_725": [
+        "f(\"hello\")"
+    ],
+    "sample_726": [
+        ""
+    ],
+    "sample_727": [
+        "f(['pre' + 'dxh', 'pre' + 'ix', 'pre' + 'snegi', 'pre' + 'wiubvu'], 'pre')"
+    ],
+    "sample_728": [
+        ""
+    ],
+    "sample_729": [
+        ""
+    ],
+    "sample_730": [
+        "f(\"a ab a\")"
+    ],
+    "sample_731": [
+        ""
+    ],
+    "sample_732": [
+        "f({'u': 20, 'v':4, 'b':6, 'w':2, 'x':2})"
+    ],
+    "sample_733": [
+        "f('n')"
+    ],
+    "sample_734": [
+        ""
+    ],
+    "sample_735": [
+        ""
+    ],
+    "sample_736": [
+        ""
+    ],
+    "sample_737": [
+        "f([0])"
+    ],
+    "sample_738": [
+        "f(\"r;r;r;r;r;r;r;r;\", '')"
+    ],
+    "sample_739": [
+        "f(\"b\", [\"a\"])"
+    ],
+    "sample_740": [
+        "f(([1,2,4],5))"
+    ],
+    "sample_741": [
+        "f(([1], 0))"
+    ],
+    "sample_742": [
+        "f(\"a\")"
+    ],
+    "sample_743": [
+        "f(\"a,aaaaa\")"
+    ],
+    "sample_744": [
+        "f('jrow', 'dlp')"
+    ],
+    "sample_745": [
+        "f(\"minimc@minimc.io\")"
+    ],
+    "sample_746": [
+        "f({})"
+    ],
+    "sample_747": [
+        ""
+    ],
+    "sample_748": [
+        "f({'a': 123, 'b': 456})"
+    ],
+    "sample_749": [
+        "f('l\\nl', 2)"
+    ],
+    "sample_750": [
+        "f({'a': 'A'}, 'hbd')"
+    ],
+    "sample_751": [
+        "f('wwwwhhhtttpp', 'h', 3)"
+    ],
+    "sample_752": [
+        "f(('abc', 8))"
+    ],
+    "sample_753": [
+        "f({0:0, 1:0, 2:0, 3:0, 4:0})"
+    ],
+    "sample_754": [
+        ""
+    ],
+    "sample_755": [
+        "f('X')"
+    ],
+    "sample_756": [
+        "f('')"
+    ],
+    "sample_757": [
+        "f('an2a8', 'a', 'a')"
+    ],
+    "sample_758": [
+        "f([1, 2])"
+    ],
+    "sample_759": [
+        "f((\"abc\", \"def\"))"
+    ],
+    "sample_760": [
+        ""
+    ],
+    "sample_761": [
+        ""
+    ],
+    "sample_762": [
+        ""
+    ],
+    "sample_763": [
+        "f((), 'yCxpg2C2Pny', ())"
+    ],
+    "sample_764": [
+        "f(('any test string', 'any', 'any'))"
+    ],
+    "sample_765": [
+        "f(\"123\")"
+    ],
+    "sample_766": [
+        "f(['0', '3'], 117)"
+    ],
+    "sample_767": [
+        "f(def f(text):\n    a = text.strip().split(' ')\n    for i in range(len(a)):\n        if a[i].isdigit() is False:\n            return '-'\n    return \" \".join(a)\nassert f(??) == '-')"
+    ],
+    "sample_768": [
+        "f('bababba', 'b')"
+    ],
+    "sample_769": [
+        "f(\"aKRa?rUi\")"
+    ],
+    "sample_770": [
+        "f((\"$78\", \"$\"))"
+    ],
+    "sample_771": [
+        ""
+    ],
+    "sample_772": [
+        "f('DFA.')"
+    ],
+    "sample_773": [
+        "f(([4], 0))"
+    ],
+    "sample_774": [
+        "f((23, 'Cornareti'))"
+    ],
+    "sample_775": [
+        "f([2,6,1,3,1])"
+    ],
+    "sample_776": [
+        "f({})"
+    ],
+    "sample_777": [
+        "f(['avc  a .d e', 'x'])"
+    ],
+    "sample_778": [
+        ""
+    ],
+    "sample_779": [
+        "f(\"${first} ${second} ${third} fourthp\")"
+    ],
+    "sample_780": [
+        "f([2, 2, 2])"
+    ],
+    "sample_781": [
+        "f((\"hello\", 'z'))"
+    ],
+    "sample_782": [
+        "f(\"A\")"
+    ],
+    "sample_783": [
+        "f(('', ''))"
+    ],
+    "sample_784": [
+        "f(('read', 'Is'))"
+    ],
+    "sample_785": [
+        "f(1)"
+    ],
+    "sample_786": [
+        "f(('kefp719', '9'))"
+    ],
+    "sample_787": [
+        "f('XZD')"
+    ],
+    "sample_788": [
+        "f('hello', '/txt')"
+    ],
+    "sample_789": [
+        "f((\"bR\", 2))"
+    ],
+    "sample_790": [
+        "f({})"
+    ],
+    "sample_791": [
+        "f(8999, 5)"
+    ],
+    "sample_792": [
+        "f(['a', 'b'], ['car', 'dog'])"
+    ],
+    "sample_793": [
+        "f([1, 2, 3], 0, 3)"
+    ],
+    "sample_794": [
+        "f('normalcharsqwet42')"
+    ],
+    "sample_795": [
+        "f('Fu,Ux Zfujijabji Pfu.')"
+    ],
+    "sample_796": [
+        "f(('fnuiyh', 'a'))"
+    ],
+    "sample_797": [
+        ""
+    ],
+    "sample_798": [
+        ""
+    ],
+    "sample_799": [
+        "f(\"eqe-;ew22\")"
+    ]
+}

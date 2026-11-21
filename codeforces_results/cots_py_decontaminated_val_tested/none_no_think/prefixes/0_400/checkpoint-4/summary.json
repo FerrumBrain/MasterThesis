@@ -1,0 +1,9 @@
+{
+  "model": "qwen-0-400-4",
+  "num_samples": 802,
+  "total_passed_tests": 2868,
+  "total_tests": 3539,
+  "problems_fully_solved": 125,
+  "pass_rate": 0.8103984176320994,
+  "solve_rate": 0.15586034912718205
+}

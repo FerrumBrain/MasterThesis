@@ -1,0 +1,9 @@
+{
+  "model": "qwen25_ast_rank_32_a_64_lr_1e-6_ep_5",
+  "num_samples": 422,
+  "total_passed_tests": 18,
+  "total_tests": 307,
+  "problems_fully_solved": 5,
+  "pass_rate": 0.05863192182410423,
+  "solve_rate": 0.011848341232227487
+}

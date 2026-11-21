@@ -1,0 +1,9 @@
+{
+  "model": "qwen25_arina_rank_64_a_128_lr_1e-6_ep_5",
+  "num_samples": 422,
+  "total_passed_tests": 111,
+  "total_tests": 490,
+  "problems_fully_solved": 28,
+  "pass_rate": 0.22653061224489796,
+  "solve_rate": 0.06635071090047394
+}

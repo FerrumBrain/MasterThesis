@@ -1,0 +1,9 @@
+{
+  "model": "llama31-raw",
+  "num_samples": 422,
+  "total_passed_tests": 61,
+  "total_tests": 458,
+  "problems_fully_solved": 17,
+  "pass_rate": 0.1331877729257642,
+  "solve_rate": 0.04028436018957346
+}

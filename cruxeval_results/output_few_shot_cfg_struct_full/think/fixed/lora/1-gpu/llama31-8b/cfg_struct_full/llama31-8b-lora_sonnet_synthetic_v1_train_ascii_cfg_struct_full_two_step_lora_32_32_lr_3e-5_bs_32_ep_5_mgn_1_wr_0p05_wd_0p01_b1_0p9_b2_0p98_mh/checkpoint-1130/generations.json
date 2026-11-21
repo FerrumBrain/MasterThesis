@@ -1,0 +1,2402 @@
+{
+    "sample_0": [
+        "[(4, 1), (4, 1), (4, 1), (4, 1), (2, 3), (2, 3)]"
+    ],
+    "sample_1": [
+        "{1, 2}"
+    ],
+    "sample_2": [
+        "'hbtodefiequ'"
+    ],
+    "sample_3": [
+        "'btcksruq'"
+    ],
+    "sample_4": [
+        "'   '"
+    ],
+    "sample_5": [
+        "2"
+    ],
+    "sample_6": [
+        "{}"
+    ],
+    "sample_7": [
+        "[]"
+    ],
+    "sample_8": [
+        "'UppEr'"
+    ],
+    "sample_9": [
+        "False"
+    ],
+    "sample_10": [
+        ""
+    ],
+    "sample_11": [
+        "{'foo': ['bar']}"
+    ],
+    "sample_12": [
+        "'If you want to live a happy life! '"
+    ],
+    "sample_13": [
+        "3"
+    ],
+    "sample_14": [
+        "'POO'"
+    ],
+    "sample_15": [
+        "\"ZU KGD JW LNT\""
+    ],
+    "sample_16": [
+        "'zejrohaj'"
+    ],
+    "sample_17": [
+        "7"
+    ],
+    "sample_18": [
+        ""
+    ],
+    "sample_19": [
+        "\"\""
+    ],
+    "sample_20": [
+        ""
+    ],
+    "sample_21": [
+        "[1, 1, 2, 2]"
+    ],
+    "sample_22": [
+        "0"
+    ],
+    "sample_23": [
+        ""
+    ],
+    "sample_24": [
+        "[45, 3, 61, 39, 27, 47]"
+    ],
+    "sample_25": [
+        "{\"l\": 1, \"t\": 2}"
+    ],
+    "sample_26": [
+        "'error'"
+    ],
+    "sample_27": [
+        "True"
+    ],
+    "sample_28": [
+        "True"
+    ],
+    "sample_29": [
+        "'12314'"
+    ],
+    "sample_30": [
+        "[\"a\", \"b\", \"c\"]"
+    ],
+    "sample_31": [
+        "4"
+    ],
+    "sample_32": [
+        "'*volume'"
+    ],
+    "sample_33": [
+        "'{\"5\": [5], \"2\": [2, 2], \"3\": [3]}'"
+    ],
+    "sample_34": [
+        "[2, 7, 7, 6, 8, 4, 2, 3, 5, 3, 21, 3]"
+    ],
+    "sample_35": [
+        "[4, 2, -1, 4, -1]"
+    ],
+    "sample_36": [
+        "''"
+    ],
+    "sample_37": [
+        "['123', '23', '3', '']"
+    ],
+    "sample_38": [
+        "'1oE-ErrBzzBmm'"
+    ],
+    "sample_39": [
+        "0"
+    ],
+    "sample_40": [
+        "\"the cow goes moo####\""
+    ],
+    "sample_41": [
+        "[21, 58, 92]"
+    ],
+    "sample_42": [
+        "[]"
+    ],
+    "sample_43": [
+        "36"
+    ],
+    "sample_44": [
+        "'+*+nzoh'"
+    ],
+    "sample_45": [
+        "2"
+    ],
+    "sample_46": [
+        "\"\""
+    ],
+    "sample_47": [
+        "False"
+    ],
+    "sample_48": [
+        ""
+    ],
+    "sample_49": [
+        "'816'"
+    ],
+    "sample_50": [
+        "[1,1,1,1]"
+    ],
+    "sample_51": [
+        "20"
+    ],
+    "sample_52": [
+        ""
+    ],
+    "sample_53": [
+        "[2, 2, 1, 1]"
+    ],
+    "sample_54": [
+        "0"
+    ],
+    "sample_55": [
+        "[89, 43, 17, 14, 8, 4]"
+    ],
+    "sample_56": [
+        "False"
+    ],
+    "sample_57": [
+        "1"
+    ],
+    "sample_58": [
+        ""
+    ],
+    "sample_59": [
+        "'ih'"
+    ],
+    "sample_60": [
+        "'R'"
+    ],
+    "sample_61": [
+        "'nada'"
+    ],
+    "sample_62": [
+        "(\"ja\", \"nee\", \"coke\", \"zoo\")"
+    ],
+    "sample_63": [
+        "{\"entry_id\": 0, \"exit_id\": 4, \"functions\": {},\n \"nodes\": [\n   {\"id\": 0, \"type\": \"entry\", \"stmts\": [], \"succs\": [{\"to\": 1, \"label\": \"\"}]},\n   {\"id\": 1, \"type\": \"basic\", \"stmts\": [], \"succs\": [{\"to\": 2, \"label\": \"\"}]},\n   {\"id\": 2, \"type\": \"loop\", \"stmts\": [], \"succs\": [{\"to\": 3, \"label\": \"\"}]},\n   {\"id\": 3, \"type\": \"basic\", \"stmts\": [{\"to\": 4, \"label\": \"\"}]},\n   {\"id\": 4, \"type\": \"exit\", \"stmts\": [{\"to\": 5, \"label\": \"\"}]},\n   {\"id\": 5, \"type\": \"exit\", \"sts\": [{\"to\": 6, \"label\": \"\"}]},\n   {\"id\": 6, \"type\": \"basic\", \"sts\": [{\"to\": 7, \"label\": \"\"}]},\n   {\"id\": 7, \"type\": \"exit\", \"sts\": [{\"to\": 8, \"label\": \"\"}]},\n   {\"id\": 8, \"type\": \"basic\", \"sts\": [{\"to\": 9, \"label\": \"\"}]},\n   {\"id\": 9, \"type\": \"exit\", \"sts\": [{\"to\": 10, \"label\": \"\"}]},\n   {\"id\": 10, \"type\": \"basic\", \"sts\": [{\"to\": 11, \"label\": \"\"}]},\n   {\"id\": 11, \"type\": \"exit\", \"sts\": [{\"to\": 12, \"label\": \"\"}]},\n   {\"id\": 12, \"type\": \"basic\", \"sts\": [{\"to\": 13, \"label\": \"\"}]},\n   {\"id\": 13, \"type\": \"exit\", \"sts\": [{\"to\": 14, \"label\": \"\"}]},\n   {\"id\": 14, \"type\": \"basic\", \"sts\": [{\"to\": 15, \"label\": \"\"}]},\n   {\"id\": 15, \"type\": \"exit\", \"sts\": [{\"to\": 16, \"label\": \"\"}]},\n   {\"id\": 16, \"type\": \"basic\", \"sts\": [{\"to\": 17, \"label\": \"\"}]},\n   {\"id\": 17, \"type\": \"exit\", \"sts\": [{\"to\": 18, \"label\": \"\"}]},\n   {\"id\": 18, \"type\": \"basic\", \"sts\": [{\"to\": 19, \"label\": \"\"}]},\n   {\"id\": 19, \"type\": \"exit\", \"sts\": [{\"to\": 20, \"label\": \"\"}]},\n   {\"id\": 20, \"type\": \"basic\", \"sts\": [{\"to\": 21, \"label\": \"\"}]},\n   {\"id\": 21, \"type\": \"exit\", \"sts\": [{\"to\": 22, \"label\": \"\"}]},\n   {\"id\": 22, \"type\": \"basic\", \"sts\": [{\"to\": 23, \"label\": \"\"}]},\n   {\"id\": 23, \"type\": \"exit\", \"sts\": [{\"to\": 24, \"label\": \"\"}]},\n   {\"id\": 24, \"type\": \"basic\", \"sts\": [{\"to\": 25, \"label\": \"\"}]},\n   {\"id\": 25, \"type\": \"exit\", \"sts\": [{\"to\": 26, \"label\": \"\"}]},\n   {\"id\": 26, \"type\": \"basic\", \"sts\": [{\"to\": 27, \"label\": \"\"}]},\n   {\"id\": 27, \"type\": \"exit\", \"sts\": [{\"to\": 28, \"label\": \"\"}]},\n   {\"id\": 28, \"type\": \"basic\", \"sts\": [{\"to\": 29, \"label\": \"\"}]},\n   {\"id\": 29, \"type\": \"exit\", \"sts\": [{\"to\": 30, \"label\": \"\"}]},\n   {\"id\": 30, \"type\": \"basic\", \"sts\": [{\"to\": 31, \"label\": \"\"}]},\n   {\"id\": 31, \"type\": \"exit\", \"sts\": [{\"to\": 32, \"label\": \"\"}]},\n   {\"id\": 32, \"type\": \"basic\", \"sts\": [{\"to\": 33, \"label\": \"\"}]},\n   {\"id\": 33, \"type\": \"exit\", \"sts\": [{\"to\": 34, \"label\": \"\"}]},\n   {\"id\": 34, \"type\": \"basic\", \"sts\": [{\"to\": 35, \"label\": \"\"}]},\n   {\"id\": 35, \"type\": \"exit\", \"sts\": [{\"to\": 36, \"label\": \"\"}]},\n   {\"id\": 36, \"type\": \"basic\", \"sts\": [{\"to\": 37, \"label\": \"\"}]},\n   {\"id\": 37, \"type\": \"exit\", \"sts\": [{\"to\": 38, \"label\": \"\"}]},\n   {\"id\": 38, \"type\": \"basic\", \"sts\": [{\"to\": 39, \"label\": \"\"}]},\n   {\"id\": 39, \"type\": \"exit\", \"sts\": [{\"to\": 40, \"label\": \"\"}]},\n   {\"id\": 40, \"type\": \"basic\", \"sts\": [{\"to\": 41, \"label\": \"\"}]},\n   {\"id\": 41, \"type\": \"exit\", \"sts\": [{\"to\": 42, \"label\": \"\"}]},\n   {\"id\": 42, \"type\": \"basic\", \"sts\": [{\"to\": 43, \"label\": \"\"}]},\n   {\"id\": 43, \"type\": \"exit\", \"sts\": [{\"to\": 44, \"label\": \"\"}]},\n   {\"id\": 44, \"type\": \"basic\", \"sts\": [{\"to\": 45, \"label\": \"\"}]},\n   {\"id\": 45, \"type\": \"exit\", \"sts\": [{\"to\": 46, \"label\": \"\"}]},\n   {\"id\": 46, \"type\": \"basic\", \"sts\": [{\"to\": 47, \"label\": \"\"}]},\n   {\"id\": 47, \"type\": \"exit\", \"sts\": [{\"to\": 48, \"label\": \"\"}]},\n   {\"id\": 48, \"type\": \"basic\", \"sts\": [{\"to\": 49, \"label\": \"\"}]},\n   {\"id\": 49, \"type\": \"exit\", \"sts\": [{\"to\": 50, \"label\": \"\"}]},\n   {\"id\": 50, \"type\": \"basic\", \"sts\": [{\"to\": 51, \"label\": \"\"}]},\n   {\"id\": 51, \"type\": \"exit\", \"sts\": [{\"to\": 52, \"label\": \"\"}]},\n   {\"id\": 52, \"type\": \"basic\", \"sts\": [{\"to\": 53, \"label\": \"\"}]},\n   {\"id\": 53, \"type\": \"exit\", \"sts\": [{\"to\": 54, \"label\": \"\"}]},\n   {\"id\": 54, \"type\": \"basic\", \"sts\": [{\"to\": 55, \"label\": \"\"}]},\n   {\"id\": 55, \"type\": \"exit\", \"sts\": [{\"to\": 56, \"label\": \"\"}]},\n   {\"id\": 56, \"type\": \"basic\", \"sts\": [{\"to\": 57, \"label\": \"\"}]},\n   {\"id\": 57, \"type\": \"exit\", \"sts\": [{\"to\": 58, \"label\": \"\"}]},\n   {\"id\": 58, \"type\": \"basic\", \"sts\": [{\"to\": 59, \"label\": \"\"}]},\n   {\"id\": 59, \"type\": \"exit\", \"sts\": [{\"to\": 60, \"label\": \"\"}]},\n   {\"id\": 60, \"type\": \"basic\", \"sts\": [{\"to\": 61, \"label\": \"\"}]},\n   {\"id\": 61, \"type\": \"exit\", \"sts\": [{\"to\": 62, \"label\": \"\"}]},\n   {\"id\": 62, \"type\": \"basic\", \"sts\": [{\"to\": 63, \"label\": \"\"}]},\n   {\"id\": 63, \"type\": \"exit\", \"sts\": [{\"to\": 64, \"label\": \"\"}]},\n   {\"id\": 64, \"type\": \"basic\", \"sts\": [{\"to\": 65, \"label\": \"\"}]},\n   {\"id\": 65, \"type\": \"exit\", \"sts\": [{\"to\": 66, \"label\": \"\"}]},\n   {\"id\": 66, \"type\": \"basic\", \"sts\": [{\"to\": 67, \"label\": \"\"}]},\n   {\"id\": 67, \"type\": \"exit\", \"sts\": [{\"to\": 68, \"label\": \"\"}]},\n   {\"id\": 68, \"type\": \"basic\", \"sts\": [{\"to\": 69, \"label\": \"\"}]},\n   {\"id\": 69, \"type\": \"exit\", \"sts\": [{\"to\": 70, \"label\": \"\"}]},\n   {\"id\": 70, \"type\": \"basic\", \"sts\": [{\"to\": 71, \"label\": \"\"}]},\n   {\"id\": 71, \"type\": \"exit\", \"sts\": [{\"to\": 72, \"label\": \"\"}]},\n   {\"id\": 72, \"type\": \"basic\", \"sts\": [{\"to\": 73, \"label\": \"\"}]},\n   {\"id\": 73, \"type\": \"exit\", \"sts\": [{\"to\": 74, \"label\": \"\"}]},\n   {\"id\": 74, \"type\": \"basic\", \"sts\": [{\"to\": 75, \"label\": \"\"}]},\n   {\"id\": 75, \"type\": \"exit\", \"sts\": [{\"to\": 76, \"label\": \"\"}]},\n   {\"id\": 76, \"type\": \"basic\", \"sts\": [{\"to\": 77, \"label\": \"\"}]},\n   {\"id\": 77, \"type\": \"exit\", \"sts\": [{\"to\": 78, \"label\": \"\"}]},\n   {\"id\": 78, \"type\": \"basic\", \"sts\": [{\"to\": \"79, \"label\": \"\"}]},\n   {\"id\": 79, \"type\": \"exit\", \"sts\": [{\"to\": 80, \"label\": \"\"}]},\n   {\"id\": 80, \"type\": \"basic\", \"sts\": [{\"to\": 81, \"label\": \"\"}]},\n   {\"id\": 81, \"type\": \"exit\", \"sts\": [{\"to\": 82, \"label\": \"\"}]},\n   {\"id\": 82, \"type\": \"basic\", \"sts\": [{\"to\": 83, \"label\": \"\"}]},\n   {\"id\": 83, \"type\": \"exit\", \"sts\": [{\"to\": 84, \"label\": \"\"}]},\n   {\"id\": 84, \"type\": \"basic\", \"sts\": [{\"to\": 85, \"label\": \"\"}]},\n   {\"id\": 85, \"type\": \"exit\", \"sts\": [{\"to\": 86, \"label\": \"\"}]},\n   {\"id\": 86, \"type\": \"basic\", \"sts\": [{\"to\": 87, \"label\": \"\"}]},\n   {\"id\": 87, \"type\": \"exit\", \"sts\": [{\"to\": 88, \"label\": \"\"}]},\n   {\"id\": 88, \"type\": \"basic\", \"sts\": [{\"to\": 89, \"label\": \"\"}]},\n   {\"id\": 89, \"type\": \"exit\", \"sts\": [{\"to\": 90, \"label\": \"\"}]},\n   {\"id\": 90, \"type\": \"basic\", \"sts\": [{\"to\": 91, \"label\": \"\"}]},\n   {\"id\": 91, \"type\": \"exit\", \"sts\": [{\"to\": 92, \"label\": \"\"}]},\n   {\"id\": 92, \"type\": \"basic\", \"sts\": [{\"to\": 93, \"label\": \"\"}]},\n   {\"id\": 93, \"type\": \"exit\", \"sts\": [{\"to\": 94, \"label\": \"}\"}\n]}"
+    ],
+    "sample_64": [
+        "\"7\""
+    ],
+    "sample_65": [
+        "9"
+    ],
+    "sample_66": [
+        "'h'"
+    ],
+    "sample_67": [
+        "\"6,8,8\""
+    ],
+    "sample_68": [
+        "'wpvr.dq.omeunh'"
+    ],
+    "sample_69": [
+        "56"
+    ],
+    "sample_70": [
+        "64"
+    ],
+    "sample_71": [
+        "{1: 2, 3: 4, 5: 6, 7: 8, 9: 10}"
+    ],
+    "sample_72": [
+        "True"
+    ],
+    "sample_73": [
+        "(3, 7)"
+    ],
+    "sample_74": [
+        "[44, 34, 23, 82, 15, 24, 11, 63, 99]"
+    ],
+    "sample_75": [
+        "-24"
+    ],
+    "sample_76": [
+        ""
+    ],
+    "sample_77": [
+        "''"
+    ],
+    "sample_78": [
+        "'mty'"
+    ],
+    "sample_79": [
+        "'1,2,3,4'"
+    ],
+    "sample_80": [
+        "'ba'"
+    ],
+    "sample_81": [
+        "[(\"bulls\", 23), (\"White Sox\", 45)]"
+    ],
+    "sample_82": [
+        "True"
+    ],
+    "sample_83": [
+        "'-1:-1'"
+    ],
+    "sample_84": [
+        "\"nwvday mefday ofmeday bdrylday\""
+    ],
+    "sample_85": [
+        "[3.0, 4.5]"
+    ],
+    "sample_86": [
+        "'sdfs'"
+    ],
+    "sample_87": [
+        "\"-21-39-1\""
+    ],
+    "sample_88": [
+        "\"hell\""
+    ],
+    "sample_89": [
+        "None"
+    ],
+    "sample_90": [
+        "[]"
+    ],
+    "sample_91": [
+        "\"12ab23xy\""
+    ],
+    "sample_92": [
+        "False"
+    ],
+    "sample_93": [
+        "'qi!!!!!'"
+    ],
+    "sample_94": [
+        "{'w': 3, 'wi': 10}"
+    ],
+    "sample_95": [
+        "{'fr': 'AAA'}"
+    ],
+    "sample_96": [
+        "True"
+    ],
+    "sample_97": [
+        "False"
+    ],
+    "sample_98": [
+        "4"
+    ],
+    "sample_99": [
+        "'aa+++bb'"
+    ],
+    "sample_100": [
+        ""
+    ],
+    "sample_101": [
+        "[-4, 4, 1, 0]"
+    ],
+    "sample_102": [
+        "[5, 4, 3, 2, 1, 0]"
+    ],
+    "sample_103": [
+        "'abcdeffghiij'"
+    ],
+    "sample_104": [
+        ""
+    ],
+    "sample_105": [
+        "'permission is granted'"
+    ],
+    "sample_106": [
+        "[4, 16, 16, 8, -4, -2, 9, 18, 3, 3, 6]"
+    ],
+    "sample_107": [
+        ""
+    ],
+    "sample_108": [
+        "0"
+    ],
+    "sample_109": [
+        "[9, 1, 0, 1, 1]"
+    ],
+    "sample_110": [
+        "4"
+    ],
+    "sample_111": [
+        "(89, 4)"
+    ],
+    "sample_112": [
+        "'LittleRedRidingHoodLiteBIGGeXeIt'"
+    ],
+    "sample_113": [
+        "'9y9hNShd9g2y7rSgSbSfB'"
+    ],
+    "sample_114": [
+        "[\"a\", \"\", \"b\"]"
+    ],
+    "sample_115": [
+        ""
+    ],
+    "sample_116": [
+        "{}"
+    ],
+    "sample_117": [
+        "0"
+    ],
+    "sample_118": [
+        ""
+    ],
+    "sample_119": [
+        "\"w\""
+    ],
+    "sample_120": [
+        "{}"
+    ],
+    "sample_121": [
+        ""
+    ],
+    "sample_122": [
+        "'Nuva?dlfuyjs'"
+    ],
+    "sample_123": [
+        "[1, 2, 3, 5, 6, 8]"
+    ],
+    "sample_124": [
+        "'i like you'"
+    ],
+    "sample_125": [
+        "'!123!123'"
+    ],
+    "sample_126": [
+        "'kk-kkck'"
+    ],
+    "sample_127": [
+        "3"
+    ],
+    "sample_128": [
+        "'Mamoott'"
+    ],
+    "sample_129": [
+        "[8, 17, 20]"
+    ],
+    "sample_130": [
+        "'{1}=4={0}={6}={9}'"
+    ],
+    "sample_131": [
+        "2"
+    ],
+    "sample_132": [
+        "'abcdabc'"
+    ],
+    "sample_133": [
+        "[7, 1, 2, 6, 0, 2]"
+    ],
+    "sample_134": [
+        "\"370359\""
+    ],
+    "sample_135": [
+        "['Russia', 'Kazakhstan']"
+    ],
+    "sample_136": [
+        "\"a\\nbc  \\n\\n\\nd \\nef \""
+    ],
+    "sample_137": [
+        ""
+    ],
+    "sample_138": [
+        "'tflb omn rtt'"
+    ],
+    "sample_139": [
+        "'no'"
+    ],
+    "sample_140": [
+        "'Hi'"
+    ],
+    "sample_141": [
+        "[3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+    ],
+    "sample_142": [
+        "'phfdky'"
+    ],
+    "sample_143": [
+        "True"
+    ],
+    "sample_144": [
+        "[]"
+    ],
+    "sample_145": [
+        "8.50"
+    ],
+    "sample_146": [
+        "[1, 2, 3, 4, 6, 7, 8, 9, 10]"
+    ],
+    "sample_147": [
+        "[1,1,1]"
+    ],
+    "sample_148": [
+        "'2io 12 tfiqr.'"
+    ],
+    "sample_149": [
+        "'33322233,2343,132333,3000'"
+    ],
+    "sample_150": [
+        "[4, -2, 4]"
+    ],
+    "sample_151": [
+        ""
+    ],
+    "sample_152": [
+        "20"
+    ],
+    "sample_153": [
+        "True"
+    ],
+    "sample_154": [
+        "'*  There  Hello'"
+    ],
+    "sample_155": [
+        ""
+    ],
+    "sample_156": [
+        "'tqzyc'"
+    ],
+    "sample_157": [
+        "1"
+    ],
+    "sample_158": [
+        "[6, 4, -2, 3, 5]"
+    ],
+    "sample_159": [
+        "'mgiRT'"
+    ],
+    "sample_160": [
+        "{}"
+    ],
+    "sample_161": [
+        "'difrinpx'"
+    ],
+    "sample_162": [
+        "'BISHOPSWIFT'"
+    ],
+    "sample_163": [
+        "'w'))))))))"
+    ],
+    "sample_164": [
+        "[0, 1, 3]"
+    ],
+    "sample_165": [
+        "False"
+    ],
+    "sample_166": [
+        "{}"
+    ],
+    "sample_167": [
+        ""
+    ],
+    "sample_168": [
+        "'spabn'"
+    ],
+    "sample_169": [
+        "'+++++++++'"
+    ],
+    "sample_170": [
+        "2"
+    ],
+    "sample_171": [
+        ""
+    ],
+    "sample_172": [
+        "0"
+    ],
+    "sample_173": [
+        "[5, 8, 6, 8, 4]"
+    ],
+    "sample_174": [
+        "[1, 2, 3, 3, 2]"
+    ],
+    "sample_175": [
+        "'\\n'"
+    ],
+    "sample_176": [
+        "'some text'"
+    ],
+    "sample_177": [
+        "'Hey DUdE This$nd^&*#'"
+    ],
+    "sample_178": [
+        "[2, 2, 2, 2]"
+    ],
+    "sample_179": [
+        "[7,1,2,6,0,2,2,2,2,2,2,2]"
+    ],
+    "sample_180": [
+        ""
+    ],
+    "sample_181": [
+        "['232123', 6]"
+    ],
+    "sample_182": [
+        "[('a', 2), ('b', 1)]"
+    ],
+    "sample_183": [
+        "[\"echo\", \"nice!\"]"
+    ],
+    "sample_184": [
+        "[1, 2]"
+    ],
+    "sample_185": [
+        ""
+    ],
+    "sample_186": [
+        "'pvtso'"
+    ],
+    "sample_187": [
+        "39"
+    ],
+    "sample_188": [
+        ""
+    ],
+    "sample_189": [
+        "'{{k}} -> {{v}} (reverse), {{m}} -> {{n}} (reverse), {{p}} -> {{q}} (reverse)'"
+    ],
+    "sample_190": [
+        "'jioic kld'"
+    ],
+    "sample_191": [
+        "False"
+    ],
+    "sample_192": [
+        "'klcdma:ri'"
+    ],
+    "sample_193": [
+        "'1:1'"
+    ],
+    "sample_194": [
+        "[[], [5, 6, 2, 3], [1, 9, 5, 6]]"
+    ],
+    "sample_195": [
+        "'ilfdoirwirmtoibsac'"
+    ],
+    "sample_196": [
+        "'mixed'"
+    ],
+    "sample_197": [
+        "'0 oC'"
+    ],
+    "sample_198": [
+        "'tcmfsmj'"
+    ],
+    "sample_199": [
+        "'mnmnj krupa...##!@#!@#$$@'"
+    ],
+    "sample_200": [
+        "'je'"
+    ],
+    "sample_201": [
+        "'425146'"
+    ],
+    "sample_202": [
+        "[15, 1]"
+    ],
+    "sample_203": [
+        "{}"
+    ],
+    "sample_204": [
+        "'a'"
+    ],
+    "sample_205": [
+        "\"i\""
+    ],
+    "sample_206": [
+        "'h e l l o  w o r l d !'"
+    ],
+    "sample_207": [
+        "{\"brown\": 2, \"blue\": 5, \"bright\": 4}"
+    ],
+    "sample_208": [
+        "['c', 'd', 'e']"
+    ],
+    "sample_209": [
+        "'fulhxhzpnyihyf'"
+    ],
+    "sample_210": [
+        "48"
+    ],
+    "sample_211": [
+        ""
+    ],
+    "sample_212": [
+        "[3,-3,6,2,7,-9,1]"
+    ],
+    "sample_213": [
+        "\"[ac]\""
+    ],
+    "sample_214": [
+        "0"
+    ],
+    "sample_215": [
+        ""
+    ],
+    "sample_216": [
+        ""
+    ],
+    "sample_217": [
+        "\"more than ASCII\""
+    ],
+    "sample_218": [
+        "'bababaabcfacbaacbaac'"
+    ],
+    "sample_219": [
+        "False"
+    ],
+    "sample_220": [
+        "\"f\""
+    ],
+    "sample_221": [
+        "'bpxa24fc5..'"
+    ],
+    "sample_222": [
+        "'0bbbb0b'"
+    ],
+    "sample_223": [
+        "2"
+    ],
+    "sample_224": [
+        "{}"
+    ],
+    "sample_225": [
+        "False"
+    ],
+    "sample_226": [
+        "[1,1,3,3]"
+    ],
+    "sample_227": [
+        "'MAnolo'"
+    ],
+    "sample_228": [
+        "'llthh#safLapkphthsWP'"
+    ],
+    "sample_229": [
+        "['9m', 2, 'mA', 1, '10K', 2, 'Lk', 2]"
+    ],
+    "sample_230": [
+        "'xoz'"
+    ],
+    "sample_231": [
+        "2"
+    ],
+    "sample_232": [
+        "'yess'"
+    ],
+    "sample_233": [
+        "[3,1,2,3,1,2,1,3]"
+    ],
+    "sample_234": [
+        "1"
+    ],
+    "sample_235": [
+        "[]"
+    ],
+    "sample_236": [
+        "'ac8ac8qk6qk69wg9wg9wg9wg9wg'"
+    ],
+    "sample_237": [
+        "'uzlwaqiajuaj'"
+    ],
+    "sample_238": [
+        "0"
+    ],
+    "sample_239": [
+        "'0 t 1cos '"
+    ],
+    "sample_240": [
+        "'3.12'"
+    ],
+    "sample_241": [
+        "'20 CW'"
+    ],
+    "sample_242": [
+        "\"udhv zcvi nhtnfyd :erwuyawa pun\""
+    ],
+    "sample_243": [
+        "False"
+    ],
+    "sample_244": [
+        "''"
+    ],
+    "sample_245": [
+        ""
+    ],
+    "sample_246": [
+        "-1"
+    ],
+    "sample_247": [
+        "\"yes\""
+    ],
+    "sample_248": [
+        "[666]"
+    ],
+    "sample_249": [
+        ""
+    ],
+    "sample_250": [
+        ""
+    ],
+    "sample_251": [
+        "'Marie;Nelson;Oscar;+353'"
+    ],
+    "sample_252": [
+        "\"\""
+    ],
+    "sample_253": [
+        "'umwwfv'"
+    ],
+    "sample_254": [
+        "'lower case'"
+    ],
+    "sample_255": [
+        "'w'"
+    ],
+    "sample_256": [
+        "-12"
+    ],
+    "sample_257": [
+        "[['Hello World', '\"I am String\"']]"
+    ],
+    "sample_258": [
+        "[1,2,7,9]"
+    ],
+    "sample_259": [
+        "'SsrttibieeppRrxxl.'"
+    ],
+    "sample_260": [
+        "[1, 2, 3, 4, 5, 6] -> [1, 2, 3, 4, 6, 5]"
+    ],
+    "sample_261": [
+        "([], [516, 5, 214, 51])"
+    ],
+    "sample_262": [
+        "'BA'"
+    ],
+    "sample_263": [
+        "[]"
+    ],
+    "sample_264": [
+        "\"pAperA\""
+    ],
+    "sample_265": [
+        "{1: 2, 2: 4, 3: 3}"
+    ],
+    "sample_266": [
+        "[6, 4, 3, 2, -2, 4, 3, 2, -2, 6]"
+    ],
+    "sample_267": [
+        "'sowpf'"
+    ],
+    "sample_268": [
+        "'h grateful/k'"
+    ],
+    "sample_269": [
+        "[]"
+    ],
+    "sample_270": [
+        "{}"
+    ],
+    "sample_271": [
+        "'uffh'"
+    ],
+    "sample_272": [
+        "[9,7,5,3,1,2,4,6,8,0,0,6,8,4,2,0]"
+    ],
+    "sample_273": [
+        "'NET'"
+    ],
+    "sample_274": [
+        "3"
+    ],
+    "sample_275": [
+        "{-1: 'a', 'b': 0, 'c': 1}"
+    ],
+    "sample_276": [
+        "[0, 0]"
+    ],
+    "sample_277": [
+        "[4,3,2,1]"
+    ],
+    "sample_278": [
+        "{0: [5, 991, 32, 997], 132: [5, 32]}"
+    ],
+    "sample_279": [
+        "''"
+    ],
+    "sample_280": [
+        "'00000000 00000000 01101100 01100101 01101110'"
+    ],
+    "sample_281": [
+        "{1: 2, 3: 4, 5: 6}"
+    ],
+    "sample_282": [
+        ""
+    ],
+    "sample_283": [
+        "'Iron Man'"
+    ],
+    "sample_284": [
+        "'estest'"
+    ],
+    "sample_285": [
+        "1"
+    ],
+    "sample_286": [
+        "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+    ],
+    "sample_287": [
+        "'pinneaple'"
+    ],
+    "sample_288": [
+        "[(1,3), (55,4), (71,7), (12,6)]"
+    ],
+    "sample_289": [
+        ""
+    ],
+    "sample_290": [
+        ""
+    ],
+    "sample_291": [
+        "{'a': 'a'}"
+    ],
+    "sample_292": [
+        "'5***23'"
+    ],
+    "sample_293": [
+        "True"
+    ],
+    "sample_294": [
+        "\"m$&5H3*1am@#am*1hris\""
+    ],
+    "sample_295": [
+        "['apple', 'apple']"
+    ],
+    "sample_296": [
+        "\"https://www.www.ekapusta.com/image/url\""
+    ],
+    "sample_297": [
+        "'Half Life'"
+    ],
+    "sample_298": [
+        "'DST VAVF N DVM FVM GAMCU DGCVB.'"
+    ],
+    "sample_299": [
+        "'kstaovk'"
+    ],
+    "sample_300": [
+        ""
+    ],
+    "sample_301": [
+        "0"
+    ],
+    "sample_302": [
+        "'wdeejjjzsjsjjsxjjneddaddddddefsfd'"
+    ],
+    "sample_303": [
+        "'mJkLbn'"
+    ],
+    "sample_304": [
+        "{18: 6, 16: 6}"
+    ],
+    "sample_305": [
+        ""
+    ],
+    "sample_306": [
+        "12"
+    ],
+    "sample_307": [
+        "'p|x|c|z|n|y|f'"
+    ],
+    "sample_308": [
+        "{'La': 3, 'Q': 1, '9': 1}"
+    ],
+    "sample_309": [
+        ""
+    ],
+    "sample_310": [
+        "'0r0.__ja_j6.__'"
+    ],
+    "sample_311": [
+        "'no'"
+    ],
+    "sample_312": [
+        "'True'"
+    ],
+    "sample_313": [
+        "'urecord========'"
+    ],
+    "sample_314": [
+        "'105 244 105 -90'"
+    ],
+    "sample_315": [
+        "'czywz'"
+    ],
+    "sample_316": [
+        "'| i am your father |'"
+    ],
+    "sample_317": [
+        "' vup a zwwo oihee amuwuuw! '"
+    ],
+    "sample_318": [
+        "4"
+    ],
+    "sample_319": [
+        ""
+    ],
+    "sample_320": [
+        ""
+    ],
+    "sample_321": [
+        "{'desciduous': 2}"
+    ],
+    "sample_322": [
+        "['d', 't', 't', 's', 'lsi']"
+    ],
+    "sample_323": [
+        "1"
+    ],
+    "sample_324": [
+        "[]"
+    ],
+    "sample_325": [
+        "True"
+    ],
+    "sample_326": [
+        "12"
+    ],
+    "sample_327": [
+        ""
+    ],
+    "sample_328": [
+        "[1, 2, 3, 1, 2, 3]"
+    ],
+    "sample_329": [
+        "True"
+    ],
+    "sample_330": [
+        "' 4n2o4 2 '"
+    ],
+    "sample_331": [
+        ""
+    ],
+    "sample_332": [
+        "[]"
+    ],
+    "sample_333": [
+        "1"
+    ],
+    "sample_334": [
+        "'00nU 9 rCSAzw lpA5BOsizLi7rlVr'"
+    ],
+    "sample_335": [
+        "'sjbr?qmww'"
+    ],
+    "sample_336": [
+        "'234dsfssdfs333324314'"
+    ],
+    "sample_337": [
+        ""
+    ],
+    "sample_338": [
+        "{2: 'b', 1: 'a', 3: 'c', 2: 'd'}"
+    ],
+    "sample_339": [
+        "2"
+    ],
+    "sample_340": [
+        "'E jx'"
+    ],
+    "sample_341": [
+        "{}"
+    ],
+    "sample_342": [
+        "False"
+    ],
+    "sample_343": [
+        "[[1, 2, 3], [1, 2], [1, 2, 3], 3, [2, 1]]"
+    ],
+    "sample_344": [
+        "[6, 4, 2, 8, 15]"
+    ],
+    "sample_345": [
+        "('mv', 'ml')"
+    ],
+    "sample_346": [
+        "False"
+    ],
+    "sample_347": [
+        "'hhhhhzcw         '"
+    ],
+    "sample_348": [
+        "{563: 555, 133: None}"
+    ],
+    "sample_349": [
+        "{1049: 55}"
+    ],
+    "sample_350": [
+        "[1, 2, 3]"
+    ],
+    "sample_351": [
+        "'a_A_b_B3 '"
+    ],
+    "sample_352": [
+        "-5"
+    ],
+    "sample_353": [
+        "4"
+    ],
+    "sample_354": [
+        "'R, R!!!'"
+    ],
+    "sample_355": [
+        "'23x John'"
+    ],
+    "sample_356": [
+        "[2, 1]"
+    ],
+    "sample_357": [
+        "'w-e-u-r-c'"
+    ],
+    "sample_358": [
+        ""
+    ],
+    "sample_359": [
+        "0"
+    ],
+    "sample_360": [
+        "'gggggggggggggggggg'"
+    ],
+    "sample_361": [
+        "1"
+    ],
+    "sample_362": [
+        "''"
+    ],
+    "sample_363": [
+        "[1]"
+    ],
+    "sample_364": [
+        "[[3, False], [1, False]]"
+    ],
+    "sample_365": [
+        "'mRcwVqXxqcsRDRb'"
+    ],
+    "sample_366": [
+        ""
+    ],
+    "sample_367": [
+        "[6, 2, 1, 1, 4, 1]"
+    ],
+    "sample_368": [
+        "'43 43 4327 43 4327'"
+    ],
+    "sample_369": [
+        "\"str\""
+    ],
+    "sample_370": [
+        "False"
+    ],
+    "sample_371": [
+        "11"
+    ],
+    "sample_372": [
+        "['v,']"
+    ],
+    "sample_373": [
+        "[1, 2, 3, 100]"
+    ],
+    "sample_374": [
+        "['zzzz']"
+    ],
+    "sample_375": [
+        "'sierizam'"
+    ],
+    "sample_376": [
+        "\"2programmers\""
+    ],
+    "sample_377": [
+        "\"BYE, NO, WAY\""
+    ],
+    "sample_378": [
+        "'No such key!'"
+    ],
+    "sample_379": [
+        "False"
+    ],
+    "sample_380": [
+        "'xxzx'"
+    ],
+    "sample_381": [
+        "'0019'"
+    ],
+    "sample_382": [
+        "\"12 Qltuf 15 Rwrepny\""
+    ],
+    "sample_383": [
+        "\"ellod\""
+    ],
+    "sample_384": [
+        "'sfdello'"
+    ],
+    "sample_385": [
+        ""
+    ],
+    "sample_386": [
+        ""
+    ],
+    "sample_387": [
+        "[3, 1, 0, 2]"
+    ],
+    "sample_388": [
+        "\"8in\""
+    ],
+    "sample_389": [
+        "['n', 'a', 'm', 'm', 'o']"
+    ],
+    "sample_390": [
+        "None"
+    ],
+    "sample_391": [
+        "['9', 'r', '+', '+']"
+    ],
+    "sample_392": [
+        "'ALL UPPERCASE'"
+    ],
+    "sample_393": [
+        "'lac---als---acs'"
+    ],
+    "sample_394": [
+        "1"
+    ],
+    "sample_395": [
+        "0"
+    ],
+    "sample_396": [
+        "{}"
+    ],
+    "sample_397": [
+        "{'x': 0, 'u': 0, 'w': 0, 'j': 0, 3: 0, 6: 0}"
+    ],
+    "sample_398": [
+        ""
+    ],
+    "sample_399": [
+        "'avacado'"
+    ],
+    "sample_400": [
+        "'eat'"
+    ],
+    "sample_401": [
+        "'mathematics'"
+    ],
+    "sample_402": [
+        "{}"
+    ],
+    "sample_403": [
+        "2"
+    ],
+    "sample_404": [
+        "6"
+    ],
+    "sample_405": [
+        "[1, 2, 3, 3, 4, 5]"
+    ],
+    "sample_406": [
+        "False"
+    ],
+    "sample_407": [
+        "0"
+    ],
+    "sample_408": [
+        "[-1, 2, -7, 4, 0, 6, -4]"
+    ],
+    "sample_409": [
+        "'Que'"
+    ],
+    "sample_410": [
+        "[1, 1, 3, 3, -1, -1, 1, 1, -2, -2, 6, 6]"
+    ],
+    "sample_411": [
+        "True"
+    ],
+    "sample_412": [
+        "3"
+    ],
+    "sample_413": [
+        "'ucwcbbcwc'"
+    ],
+    "sample_414": [
+        "{'X': ['X', 'Y']}"
+    ],
+    "sample_415": [
+        "{8: 2, 5: 3}"
+    ],
+    "sample_416": [
+        "'1ysrhfm ojwesf xgwwdyr dlrul ymba bpq'"
+    ],
+    "sample_417": [
+        "[8,2,8]"
+    ],
+    "sample_418": [
+        "\"qqqq#q\""
+    ],
+    "sample_419": [
+        "'mmfbife'"
+    ],
+    "sample_420": [
+        ""
+    ],
+    "sample_421": [
+        "\"try.\""
+    ],
+    "sample_422": [
+        "[1,4,1]"
+    ],
+    "sample_423": [
+        "[2, 5, 3, 2, 6]"
+    ],
+    "sample_424": [
+        ""
+    ],
+    "sample_425": [
+        "['', 'CL44     ', '']"
+    ],
+    "sample_426": [
+        "[1, 2, 3, 8]"
+    ],
+    "sample_427": [
+        ""
+    ],
+    "sample_428": [
+        "0"
+    ],
+    "sample_429": [
+        "[(5, 1), ('abc', 2), ('defghi', 2), (87.29, 3)]"
+    ],
+    "sample_430": [
+        "[5, 1, 3, 7, 8, '', 0, -1, []]"
+    ],
+    "sample_431": [
+        "[]"
+    ],
+    "sample_432": [
+        "False"
+    ],
+    "sample_433": [
+        "\"T,Sspp,G ,.tB,Vxk,Cct\""
+    ],
+    "sample_434": [
+        "7"
+    ],
+    "sample_435": [
+        "9"
+    ],
+    "sample_436": [
+        "['7', '6', '1']"
+    ],
+    "sample_437": [
+        "{'john': None, 'doe': None, 'the': None}"
+    ],
+    "sample_438": [
+        "10"
+    ],
+    "sample_439": [
+        "'cosifysu'"
+    ],
+    "sample_440": [
+        "'no'"
+    ],
+    "sample_441": [
+        "{37: 'forty-five', '23': 'what?'}"
+    ],
+    "sample_442": [
+        "[1, 2, 3, 4]"
+    ],
+    "sample_443": [
+        "\"lorem\""
+    ],
+    "sample_444": [
+        ""
+    ],
+    "sample_445": [
+        "\"Carrot, Banana, And Strawberry\""
+    ],
+    "sample_446": [
+        "[]"
+    ],
+    "sample_447": [
+        ""
+    ],
+    "sample_448": [
+        "False"
+    ],
+    "sample_449": [
+        "True"
+    ],
+    "sample_450": [
+        "'K kBz'"
+    ],
+    "sample_451": [
+        "'n'"
+    ],
+    "sample_452": [
+        "1"
+    ],
+    "sample_453": [
+        "8"
+    ],
+    "sample_454": [
+        "{}"
+    ],
+    "sample_455": [
+        "'?XyZ'"
+    ],
+    "sample_456": [
+        "\"Join us  in Hu ngary\""
+    ],
+    "sample_457": [
+        ""
+    ],
+    "sample_458": [
+        "',,4,4,,'"
+    ],
+    "sample_459": [
+        "{'vzjmc': 'b', 'f': 'vzjmc', 'ae': 'f', '0': 'ae'}"
+    ],
+    "sample_460": [
+        ""
+    ],
+    "sample_461": [
+        "True"
+    ],
+    "sample_462": [
+        ""
+    ],
+    "sample_463": [
+        "{3: 6}"
+    ],
+    "sample_464": [
+        "-50"
+    ],
+    "sample_465": [
+        "{'wise king': 'north', 'young king': 'north', '': 'north'}"
+    ],
+    "sample_466": [
+        "'thnu'"
+    ],
+    "sample_467": [
+        "{}"
+    ],
+    "sample_468": [
+        "'c'"
+    ],
+    "sample_469": [
+        "'sdyuyai'"
+    ],
+    "sample_470": [
+        "['B', 'D']"
+    ],
+    "sample_471": [
+        ""
+    ],
+    "sample_472": [
+        "[1, 1, 1, 2, 3]"
+    ],
+    "sample_473": [
+        "'scvdttvkqwqfn'"
+    ],
+    "sample_474": [
+        "'          #[)>[)>          \\n          >[^e>'          \\n          >[\\n          \\n          8          '"
+    ],
+    "sample_475": [
+        "1"
+    ],
+    "sample_476": [
+        ""
+    ],
+    "sample_477": [
+        "('xdpaisf', '')"
+    ],
+    "sample_478": [
+        "{'meow': 2}"
+    ],
+    "sample_479": [
+        "[1, 2, 3]"
+    ],
+    "sample_480": [
+        "'mi'"
+    ],
+    "sample_481": [
+        "[1, 1, 1]"
+    ],
+    "sample_482": [
+        "'Because it intrigues them'"
+    ],
+    "sample_483": [
+        "'a'"
+    ],
+    "sample_484": [
+        "[182, 32, 'r6', 'r5', 'reg', '', 'f', 'q1f', -4]"
+    ],
+    "sample_485": [
+        "'avdropj   sgd'"
+    ],
+    "sample_486": [
+        "{1: 1, 2: 4, 3: 9}"
+    ],
+    "sample_487": [
+        "[4]"
+    ],
+    "sample_488": [
+        "'tezmgvn 6h'"
+    ],
+    "sample_489": [
+        "'cifysu'"
+    ],
+    "sample_490": [
+        "0"
+    ],
+    "sample_491": [
+        "[4, 8, 8, 5]"
+    ],
+    "sample_492": [
+        "'abbkebaniuwrzvr'"
+    ],
+    "sample_493": [
+        ""
+    ],
+    "sample_494": [
+        "\"001\""
+    ],
+    "sample_495": [
+        "'a123', ''"
+    ],
+    "sample_496": [
+        "1"
+    ],
+    "sample_497": [
+        "['4', '4']"
+    ],
+    "sample_498": [
+        "[2, 2, 3, 2, 3]"
+    ],
+    "sample_499": [
+        ""
+    ],
+    "sample_500": [
+        "'s dj os w'"
+    ],
+    "sample_501": [
+        "'jifjpq'"
+    ],
+    "sample_502": [
+        "'Fred*Smith'"
+    ],
+    "sample_503": [
+        "[]"
+    ],
+    "sample_504": [
+        "[1, 1, 1, 1]"
+    ],
+    "sample_505": [
+        "'-4'"
+    ],
+    "sample_506": [
+        ""
+    ],
+    "sample_507": [
+        "0"
+    ],
+    "sample_508": [
+        "'upertbwi'"
+    ],
+    "sample_509": [
+        "\"5\""
+    ],
+    "sample_510": [
+        "1.0"
+    ],
+    "sample_511": [
+        "{'ct': '', 'c': '', 'ca': 'cx'}"
+    ],
+    "sample_512": [
+        "False"
+    ],
+    "sample_513": [
+        "2"
+    ],
+    "sample_514": [
+        "'stew corn and beans in soup '"
+    ],
+    "sample_515": [
+        "[10, 8, 6, 4, 2]"
+    ],
+    "sample_516": [
+        "['gay', 'condor']"
+    ],
+    "sample_517": [
+        "9"
+    ],
+    "sample_518": [
+        "True"
+    ],
+    "sample_519": [
+        "{1: False, 2: 0}"
+    ],
+    "sample_520": [
+        "6"
+    ],
+    "sample_521": [
+        "[43, 0, 4, 77, 5, 2, 0, 9, 77]"
+    ],
+    "sample_522": [
+        "[]"
+    ],
+    "sample_523": [
+        "'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'"
+    ],
+    "sample_524": [
+        "{1: 0, 2: 1, 3: 2, 4: 3, 5: 3}"
+    ],
+    "sample_525": [
+        ""
+    ],
+    "sample_526": [
+        "'rp'"
+    ],
+    "sample_527": [
+        "\"?\""
+    ],
+    "sample_528": [
+        ""
+    ],
+    "sample_529": [
+        ""
+    ],
+    "sample_530": [
+        ""
+    ],
+    "sample_531": [
+        ""
+    ],
+    "sample_532": [
+        "[[1,2,3],[1,2,3,1,2,3,1,2,3]]"
+    ],
+    "sample_533": [
+        "0"
+    ],
+    "sample_534": [
+        "'hosuu'"
+    ],
+    "sample_535": [
+        "True"
+    ],
+    "sample_536": [
+        "5"
+    ],
+    "sample_537": [
+        "'[4]'"
+    ],
+    "sample_538": [
+        "'z05z07z'"
+    ],
+    "sample_539": [
+        "['']"
+    ],
+    "sample_540": [
+        ""
+    ],
+    "sample_541": [
+        "False"
+    ],
+    "sample_542": [
+        "['ab', 'cd']"
+    ],
+    "sample_543": [
+        "'C' + ' ,,,,,, , \u0645\u0646\u0628\u062a'[1:]"
+    ],
+    "sample_544": [
+        "\"    tab tab tabulates\""
+    ],
+    "sample_545": [
+        "[8, 8, -4, -9, 2, 8, -1, 8]"
+    ],
+    "sample_546": [
+        "'Do you know who the other was? [NEGMENDS]'"
+    ],
+    "sample_547": [
+        "\"h.e.l.o....w.o.r.l.d\""
+    ],
+    "sample_548": [
+        "'spider'"
+    ],
+    "sample_549": [
+        "[[1,1,1,1]]"
+    ],
+    "sample_550": [
+        "[1,1,2,4,4,16]"
+    ],
+    "sample_551": [
+        "[]"
+    ],
+    "sample_552": [
+        "{2: 0.76, 3: 0.76, 6: 0.76, 9: 0.76, 12: 0.76}"
+    ],
+    "sample_553": [
+        "'swh0267m943'"
+    ],
+    "sample_554": [
+        "[-5, 3, 9999, 1, 0, 2]"
+    ],
+    "sample_555": [
+        ""
+    ],
+    "sample_556": [
+        ""
+    ],
+    "sample_557": [
+        "'xxxarm ar xx'"
+    ],
+    "sample_558": [
+        "False"
+    ],
+    "sample_559": [
+        "\"f.second_con-td-third\""
+    ],
+    "sample_560": [
+        "0"
+    ],
+    "sample_561": [
+        "14"
+    ],
+    "sample_562": [
+        "True"
+    ],
+    "sample_563": [
+        "2"
+    ],
+    "sample_564": [
+        "[395, 666, 7, 4]"
+    ],
+    "sample_565": [
+        "7"
+    ],
+    "sample_566": [
+        "'towaru'"
+    ],
+    "sample_567": [
+        "['two', 'one', '_five_four_three']"
+    ],
+    "sample_568": [
+        "'bwmmhh'"
+    ],
+    "sample_569": [
+        "3"
+    ],
+    "sample_570": [
+        "[2,2]"
+    ],
+    "sample_571": [
+        "'a    b'"
+    ],
+    "sample_572": [
+        "(2,10),(3,1),(1,9)"
+    ],
+    "sample_573": [
+        "\"Vipra\""
+    ],
+    "sample_574": [
+        "'Costanza'"
+    ],
+    "sample_575": [
+        "42"
+    ],
+    "sample_576": [
+        "['x', -2, -1, -4, -1, -6]"
+    ],
+    "sample_577": [
+        "[]"
+    ],
+    "sample_578": [
+        "{'R': 0, 'T': -3, 'F': -6, 'K': 0}"
+    ],
+    "sample_579": [
+        "''"
+    ],
+    "sample_580": [
+        "[0, 0]"
+    ],
+    "sample_581": [
+        "'sakXoooN'"
+    ],
+    "sample_582": [
+        "[5, 5, 5, 5, 5, 5, 5]"
+    ],
+    "sample_583": [
+        "\"t\\nZA\\na\""
+    ],
+    "sample_584": [
+        "5123807309875480094949830"
+    ],
+    "sample_585": [
+        "';'"
+    ],
+    "sample_586": [
+        "5"
+    ],
+    "sample_587": [
+        "{'0': 'abcca', '1': 'abcca', '2': 'abcca'}"
+    ],
+    "sample_588": [
+        "2"
+    ],
+    "sample_589": [
+        "[-70, 20, 9, 1, 1]"
+    ],
+    "sample_590": [
+        ""
+    ],
+    "sample_591": [
+        "[0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    ],
+    "sample_592": [
+        "[3, 11]"
+    ],
+    "sample_593": [
+        "[0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
+    ],
+    "sample_594": [
+        "0"
+    ],
+    "sample_595": [
+        ""
+    ],
+    "sample_596": [
+        "['2', '3', '4', '7', '8', '9']"
+    ],
+    "sample_597": [
+        "\"JAADOFSFA SODOFJ AOAfJIS  JAFASIDFSa1\""
+    ],
+    "sample_598": [
+        "\"abc\""
+    ],
+    "sample_599": [
+        "[[\"a\"],[\"b\"],[\"c\"]]"
+    ],
+    "sample_600": [
+        "[]"
+    ],
+    "sample_601": [
+        "'ccccc sssss hhhhh AAAAA'"
+    ],
+    "sample_602": [
+        "4"
+    ],
+    "sample_603": [
+        "'oscillating'"
+    ],
+    "sample_604": [
+        "True"
+    ],
+    "sample_605": [
+        ""
+    ],
+    "sample_606": [
+        "'ruamNHIB'"
+    ],
+    "sample_607": [
+        "True"
+    ],
+    "sample_608": [
+        "{1: 1, 2: 2, 3: 3}"
+    ],
+    "sample_609": [
+        "{}"
+    ],
+    "sample_610": [
+        ""
+    ],
+    "sample_611": [
+        "[1, 0, -3, 1, -2, -6]"
+    ],
+    "sample_612": [
+        "{'a': 42, 'b': 1337, 'c': -1, 'd': 5}"
+    ],
+    "sample_613": [
+        "'eat!'"
+    ],
+    "sample_614": [
+        "-1"
+    ],
+    "sample_615": [
+        "4"
+    ],
+    "sample_616": [
+        ""
+    ],
+    "sample_617": [
+        "'non ascii'"
+    ],
+    "sample_618": [
+        "'889'"
+    ],
+    "sample_619": [
+        "'rock   paper   scissors  '"
+    ],
+    "sample_620": [
+        "\"3 i h o x m q d n a d n  t r e l\""
+    ],
+    "sample_621": [
+        "\"LookupError\""
+    ],
+    "sample_622": [
+        "'galgu, '"
+    ],
+    "sample_623": [
+        "'!~H'"
+    ],
+    "sample_624": [
+        "'llomnxxrpc'"
+    ],
+    "sample_625": [
+        ""
+    ],
+    "sample_626": [
+        "'abab'"
+    ],
+    "sample_627": [
+        "[1, 7]"
+    ],
+    "sample_628": [
+        "[4, 3, 6, 1]"
+    ],
+    "sample_629": [
+        "'cat'"
+    ],
+    "sample_630": [
+        "{1: 2, 0: 3}"
+    ],
+    "sample_631": [
+        "'a'"
+    ],
+    "sample_632": [
+        "[87, 63, 25, 9, 7, 5, 1, 0, 0, 0]"
+    ],
+    "sample_633": [
+        "0"
+    ],
+    "sample_634": [
+        "'biuc'"
+    ],
+    "sample_635": [
+        "False"
+    ],
+    "sample_636": [
+        ""
+    ],
+    "sample_637": [
+        "'no'"
+    ],
+    "sample_638": [
+        "''"
+    ],
+    "sample_639": [
+        "\"yes no \""
+    ],
+    "sample_640": [
+        "6"
+    ],
+    "sample_641": [
+        "False"
+    ],
+    "sample_642": [
+        "'no'"
+    ],
+    "sample_643": [
+        ""
+    ],
+    "sample_644": [
+        "[1, 6]"
+    ],
+    "sample_645": [
+        "1"
+    ],
+    "sample_646": [
+        "'yZ,S,cBa'"
+    ],
+    "sample_647": [
+        "['/alcm@ an)t//eprw)/e!/d\\nujv']"
+    ],
+    "sample_648": [
+        "6"
+    ],
+    "sample_649": [
+        "\"f9\\nldf9\\nadf9!\\nf9?\""
+    ],
+    "sample_650": [
+        "''"
+    ],
+    "sample_651": [
+        "'E Wrestled Evil Until Upperfeat'"
+    ],
+    "sample_652": [
+        "3"
+    ],
+    "sample_653": [
+        "1"
+    ],
+    "sample_654": [
+        "'ap?hd'"
+    ],
+    "sample_655": [
+        "'paa'"
+    ],
+    "sample_656": [
+        "'yes'"
+    ],
+    "sample_657": [
+        "\"Djhasghasgdha\""
+    ],
+    "sample_658": [
+        "['swims like a bull', None, None, None, None]"
+    ],
+    "sample_659": [
+        "3"
+    ],
+    "sample_660": [
+        "4"
+    ],
+    "sample_661": [
+        "'ee'"
+    ],
+    "sample_662": [
+        "['Angela', 'Dan', 'Dusty', 'Joe', 'Linda', 'Pete']"
+    ],
+    "sample_663": [
+        "[]"
+    ],
+    "sample_664": [
+        "\"3 4 \""
+    ],
+    "sample_665": [
+        "\"CCEE\""
+    ],
+    "sample_666": [
+        "4"
+    ],
+    "sample_667": [
+        "['< C7 level=0 >']"
+    ],
+    "sample_668": [
+        "'rhellomyfriendear'"
+    ],
+    "sample_669": [
+        "\"fubarbaz\""
+    ],
+    "sample_670": [
+        "[2, 2]"
+    ],
+    "sample_671": [
+        ""
+    ],
+    "sample_672": [
+        "\"1zd\""
+    ],
+    "sample_673": [
+        "\"CA\""
+    ],
+    "sample_674": [
+        ""
+    ],
+    "sample_675": [
+        "[1]"
+    ],
+    "sample_676": [
+        "'a'.replace('\\t', ' '*100)"
+    ],
+    "sample_677": [
+        "'Igot1and0.'"
+    ],
+    "sample_678": [
+        "{'h': 1, 'i': 1}"
+    ],
+    "sample_679": [
+        ""
+    ],
+    "sample_680": [
+        ""
+    ],
+    "sample_681": [
+        "[1, 5, 7, 8, 2, 0, 3]"
+    ],
+    "sample_682": [
+        "'hy_ch'"
+    ],
+    "sample_683": [
+        "{'disface': 9, 'cam': 7, 'mforce': 5}"
+    ],
+    "sample_684": [
+        "\"Transform quotations9833 no3t into numbers.\""
+    ],
+    "sample_685": [
+        "-2"
+    ],
+    "sample_686": [
+        "{\"lorem ipsum\": 12, \"dolor\": 23}"
+    ],
+    "sample_687": [
+        ""
+    ],
+    "sample_688": [
+        "[0,1,2,9]"
+    ],
+    "sample_689": [
+        "[-15, -6, 10, 7]"
+    ],
+    "sample_690": [
+        "'800'"
+    ],
+    "sample_691": [
+        "'rpyc'"
+    ],
+    "sample_692": [
+        "[]"
+    ],
+    "sample_693": [
+        "'x0'*4"
+    ],
+    "sample_694": [
+        "('c', {'e': 1, 'd': 2})"
+    ],
+    "sample_695": [
+        "{}"
+    ],
+    "sample_696": [
+        "10"
+    ],
+    "sample_697": [
+        ""
+    ],
+    "sample_698": [
+        ""
+    ],
+    "sample_699": [
+        ""
+    ],
+    "sample_700": [
+        "27"
+    ],
+    "sample_701": [
+        "'31849 let it!31849 pass!'"
+    ],
+    "sample_702": [
+        ""
+    ],
+    "sample_703": [
+        "'vzv2sg'"
+    ],
+    "sample_704": [
+        "'999.'"
+    ],
+    "sample_705": [
+        "['Somewhere Sydney', 'Somewhere Hong Kong', 'Somewhere Melbourne', 'Somewhere Sao Paolo', 'Somewhere Istanbul', 'Somewhere Boston']"
+    ],
+    "sample_706": [
+        "[\"ab\", \"xy\"]"
+    ],
+    "sample_707": [
+        ""
+    ],
+    "sample_708": [
+        "'jcmfxv'"
+    ],
+    "sample_709": [
+        "'loved a'"
+    ],
+    "sample_710": [
+        "{'aki': ['1', '5', '2']}"
+    ],
+    "sample_711": [
+        "'apples\\t\\tpears\\t\\tbananas'"
+    ],
+    "sample_712": [
+        "[['A','h','i','c','c','u','p','A'], ['A','h','i','c','c','u','p','A']]"
+    ],
+    "sample_713": [
+        "False"
+    ],
+    "sample_714": [
+        ""
+    ],
+    "sample_715": [
+        "True"
+    ],
+    "sample_716": [
+        "[]"
+    ],
+    "sample_717": [
+        ""
+    ],
+    "sample_718": [
+        "'1ThisIsSoAtrocious'"
+    ],
+    "sample_719": [
+        "\"if (x) { y = 1; } else { z = 1; }\""
+    ],
+    "sample_720": [
+        "1"
+    ],
+    "sample_721": [
+        "[-6, -5, -7, -8, 2]"
+    ],
+    "sample_722": [
+        ""
+    ],
+    "sample_723": [
+        "'dga nqdk ull qcha kl'"
+    ],
+    "sample_724": [
+        "[4]"
+    ],
+    "sample_725": [
+        "5"
+    ],
+    "sample_726": [
+        "(0, 35)"
+    ],
+    "sample_727": [
+        "['dxh', 'ix', 'snegi', 'wiubvu']"
+    ],
+    "sample_728": [
+        ""
+    ],
+    "sample_729": [
+        "[7, 3, 3]"
+    ],
+    "sample_730": [
+        "8"
+    ],
+    "sample_731": [
+        "'Chris requires  ride to the airport on Friday.'"
+    ],
+    "sample_732": [
+        "{'u': 10, 'v': 2, 'b': 3, 'w': 1, 'x': 1}"
+    ],
+    "sample_733": [
+        ""
+    ],
+    "sample_734": [
+        ""
+    ],
+    "sample_735": [
+        "'ABb'"
+    ],
+    "sample_736": [
+        ""
+    ],
+    "sample_737": [
+        "1"
+    ],
+    "sample_738": [
+        "\"\""
+    ],
+    "sample_739": [
+        "True"
+    ],
+    "sample_740": [
+        "[1,2,4]"
+    ],
+    "sample_741": [
+        "1"
+    ],
+    "sample_742": [
+        "True"
+    ],
+    "sample_743": [
+        "-2"
+    ],
+    "sample_744": [
+        "'jrowdlp'"
+    ],
+    "sample_745": [
+        "'minimc@minimc.io'"
+    ],
+    "sample_746": [
+        "{}"
+    ],
+    "sample_747": [
+        "False"
+    ],
+    "sample_748": [
+        "('a', 123), ('b', 456)"
+    ],
+    "sample_749": [
+        "'ll'"
+    ],
+    "sample_750": [
+        "'hbd'"
+    ],
+    "sample_751": [
+        "\"WWWWHHHTTTPP\""
+    ],
+    "sample_752": [
+        "'zzzzzabc'"
+    ],
+    "sample_753": [
+        ""
+    ],
+    "sample_754": [
+        "['1','2','2','4','0','7','2']"
+    ],
+    "sample_755": [
+        "'###>#A#BiEcDefW#ON#iiNCU'"
+    ],
+    "sample_756": [
+        "'string'"
+    ],
+    "sample_757": [
+        "'an2n2a8'"
+    ],
+    "sample_758": [
+        "False"
+    ],
+    "sample_759": [
+        "[0]"
+    ],
+    "sample_760": [
+        "['f', 'h', 'j', 'k']"
+    ],
+    "sample_761": [
+        "[]"
+    ],
+    "sample_762": [
+        "'this and cpanel'"
+    ],
+    "sample_763": [
+        "'yCxpg2C2Pny'"
+    ],
+    "sample_764": [
+        "\"any test string\""
+    ],
+    "sample_765": [
+        "21"
+    ],
+    "sample_766": [
+        "351"
+    ],
+    "sample_767": [
+        "'-'"
+    ],
+    "sample_768": [
+        "'abba'"
+    ],
+    "sample_769": [
+        "'AK?RIU'"
+    ],
+    "sample_770": [
+        ""
+    ],
+    "sample_771": [
+        "[1, 3, 5, 7]"
+    ],
+    "sample_772": [
+        "'DF.A'"
+    ],
+    "sample_773": [
+        "4"
+    ],
+    "sample_774": [
+        "'quiz leader = Cornareti, count = 23'"
+    ],
+    "sample_775": [
+        "[1, 3, 2, 6, 1]"
+    ],
+    "sample_776": [
+        "{}"
+    ],
+    "sample_777": [
+        "[\"avc  a .d e\"]"
+    ],
+    "sample_778": [
+        "'mjqwmjsqjwisojqwiso'"
+    ],
+    "sample_779": [
+        "'pythony, rubyx, cr, javascriptp'"
+    ],
+    "sample_780": [
+        "'2 4 5'"
+    ],
+    "sample_781": [
+        "'tnomotijavihsh'"
+    ],
+    "sample_782": [
+        "False"
+    ],
+    "sample_783": [
+        ""
+    ],
+    "sample_784": [
+        "('read', 'Is')"
+    ],
+    "sample_785": [
+        "\"11\""
+    ],
+    "sample_786": [
+        ""
+    ],
+    "sample_787": [
+        "'Xxdz'"
+    ],
+    "sample_788": [
+        "'hello.txt' + '/path'[1:]"
+    ],
+    "sample_789": [
+        "'b'"
+    ],
+    "sample_790": [
+        "(False, True)"
+    ],
+    "sample_791": [
+        "'00008999'"
+    ],
+    "sample_792": [
+        "{'a': 'car', 'b': 'dog'}"
+    ],
+    "sample_793": [
+        "3"
+    ],
+    "sample_794": [
+        ""
+    ],
+    "sample_795": [
+        "'Fu,ux Zfujijabji Pfu.'"
+    ],
+    "sample_796": [
+        "'fnuiyh'"
+    ],
+    "sample_797": [
+        "[(('a', 1), ('b', 2), ('c', 3))]"
+    ],
+    "sample_798": [
+        "'@!'"
+    ],
+    "sample_799": [
+        "'eqe-;ew22nnnnnnnn'"
+    ]
+}

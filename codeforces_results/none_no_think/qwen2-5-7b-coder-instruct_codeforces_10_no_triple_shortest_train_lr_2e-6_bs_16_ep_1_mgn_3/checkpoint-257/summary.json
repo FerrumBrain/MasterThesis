@@ -1,0 +1,9 @@
+{
+  "model": "qwen25-7b-shortest",
+  "num_samples": 422,
+  "total_passed_tests": 72,
+  "total_tests": 430,
+  "problems_fully_solved": 21,
+  "pass_rate": 0.16744186046511628,
+  "solve_rate": 0.04976303317535545
+}
