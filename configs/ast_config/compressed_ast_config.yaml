@@ -21,3 +21,6 @@ remove_module_node: true
 
 # Move method definitions in AST into a separate field
 separate_method_bodies: true
+
+# Use flat node structure {"node_type": "X", "key": val} instead of {"node_type": "X", "fields": {...}}
+flatten_nodes: true

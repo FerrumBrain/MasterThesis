@@ -17,3 +17,4 @@ class ASTConfig:
             self.remove_ctx_fields = config.get('remove_ctx_fields', False)
             self.remove_module_node = config.get('remove_module_node', False)
             self.separate_method_bodies = config.get('separate_method_bodies', False)
+            self.flatten_nodes = config.get('flatten_nodes', False)

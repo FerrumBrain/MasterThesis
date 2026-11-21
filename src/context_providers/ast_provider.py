@@ -37,8 +37,7 @@ class ASTContextProvider:
             case _:
                 raise ValueError(f"Unsupported AST format: {self.config.ast_format}")
 
-    @staticmethod
-    def _compress_bytes_constant(node):
+    def _compress_bytes_constant(self, node):
         """
         Compress a bytes constant node.
 
@@ -49,11 +48,17 @@ class ASTContextProvider:
             A JSON representation of the compressed node
         """
         if isinstance(node, ast.Constant) and isinstance(node.value, bytes):
+            if self.config.flatten_nodes:
+                return {
+                    "node_type": "Constant",
+                    "value": str(node.value),
+                    "kind": "bytes",
+                }
             return {
                 "node_type": "Constant",
                 "fields": {
                     "value": str(node.value),
-                    "kind": "bytes"
+                    "kind": "bytes",
                 }
             }
         return None
@@ -70,7 +75,7 @@ class ASTContextProvider:
             A JSON representation of the compressed node, or None if not applicable
         """
         if self.config.remove_module_node and isinstance(node, ast.Module) and parent is None:
-            return [self._compress_ast(node.body[i], node) for i in range(1, len(node.body))]
+            return [self._compress_ast(node.body[i], node) for i in range(len(node.body))]
         return None
 
     def _compress_docstrings(self, node, name, value, fields):
@@ -165,27 +170,23 @@ class ASTContextProvider:
             if not self.config.remove_ctx_fields:
                 self_attr = {
                     "node_type": "SelfAttribute",
-                    "fields": {
-                        "attr": node.func.attr,
-                        "ctx": (self._compress_ast(node.func.ctx) if hasattr(node.func, 'ctx') else None)
-                    }
+                    "attr": node.func.attr,
+                    "ctx": (self._compress_ast(node.func.ctx) if hasattr(node.func, 'ctx') else None),
                 }
             else:
                 self_attr = {
                     "node_type": "SelfAttribute",
-                    "fields": {"attr": node.func.attr}
+                    "attr": node.func.attr,
                 }
             # Create a Call node with the SelfAttribute as the func
             return {
                 "node_type": "Call",
-                "fields": {
-                    "func": self_attr,
-                    "args": [self._compress_ast(arg, node) for arg in node.args],
-                    "keywords": [{
-                        "arg": kw.arg,
-                        "value": self._compress_ast(kw.value, node)
-                    } for kw in node.keywords]
-                }
+                "func": self_attr,
+                "args": [self._compress_ast(arg, node) for arg in node.args],
+                "keywords": [{
+                    "arg": kw.arg,
+                    "value": self._compress_ast(kw.value, node)
+                } for kw in node.keywords],
             }
         return None
 
@@ -245,6 +246,8 @@ class ASTContextProvider:
 
                 fields[name] = self._compress_ast(value, node)
 
+            if self.config.flatten_nodes:
+                return {"node_type": node.__class__.__name__, **fields}
             return {"node_type": node.__class__.__name__, "fields": fields}
         elif isinstance(node, list):
             return [self._compress_ast(item, parent) for item in node]
@@ -259,8 +262,11 @@ class ASTContextProvider:
     def _ast_to_markdown(self, node, level=0):
         if isinstance(node, dict) and "node_type" in node:
             md = f"{'#' * (level + 1)} {node['node_type']}\n\n"
-            fields = node.get("fields", {})
-            for name, value in fields.items():
+            fields = node.get("fields")
+            items = fields.items() if isinstance(fields, dict) else (
+                (k, v) for k, v in node.items() if k != "node_type"
+            )
+            for name, value in items:
                 if isinstance(value, dict) and "node_type" in value:
                     md += f"**{name}**:\n\n{self._ast_to_markdown(value, level + 1)}\n"
                 elif isinstance(value, list) and value and isinstance(value[0], dict) and "node_type" in value[0]:
@@ -300,15 +306,17 @@ class ASTContextProvider:
             stats['max_depth'] = max(stats['max_depth'], depth)
 
             children = []
-            fields = node.get("fields", {})
-            if isinstance(fields, dict):
-                for value in fields.values():
-                    if isinstance(value, dict) and "node_type" in value:
-                        children.append(value)
-                    elif isinstance(value, list):
-                        for item in value:
-                            if isinstance(item, dict) and "node_type" in item:
-                                children.append(item)
+            fields = node.get("fields")
+            items = fields.items() if isinstance(fields, dict) else (
+                (k, v) for k, v in node.items() if k != "node_type"
+            )
+            for _, value in items:
+                if isinstance(value, dict) and "node_type" in value:
+                    children.append(value)
+                elif isinstance(value, list):
+                    for item in value:
+                        if isinstance(item, dict) and "node_type" in item:
+                            children.append(item)
 
             if children:
                 stats['branch_nodes'] += 1
@@ -567,19 +575,17 @@ class ASTContextProvider:
             if isinstance(node, ast.FunctionDef):
                 method_decl = {
                     "node_type": "FunctionDef",
-                    "fields": {
-                        "name": node.name,
-                        "arguments": self._compress_function_args(
-                            node.args) if self.config.compress_function_args else self._compress_ast(node.args),
-                        "returns": self._compress_ast(node.returns) if node.returns else None,
-                        "decorator_list": self._compress_ast(node.decorator_list)
-                    }
+                    "name": node.name,
+                    "arguments": self._compress_function_args(
+                        node.args) if self.config.compress_function_args else self._compress_ast(node.args),
+                    "returns": self._compress_ast(node.returns) if node.returns else None,
+                    "decorator_list": self._compress_ast(node.decorator_list),
                 }
 
                 if self.config.compress_docstrings:
                     docstring = self._extract_docstring(node.body)
                     if docstring:
-                        method_decl["fields"]["docstring"] = docstring
+                        method_decl["docstring"] = docstring
 
                 method_declarations.append(method_decl)
 
@@ -602,15 +608,13 @@ class ASTContextProvider:
             if not self.config.remove_ctx_fields:
                 return {
                     "node_type": "SelfAttribute",
-                    "fields": {
-                        "attr": node.attr,
-                        "ctx": (self._compress_ast(node.ctx) if hasattr(node, 'ctx') else None)
-                    }
+                    "attr": node.attr,
+                    "ctx": (self._compress_ast(node.ctx) if hasattr(node, 'ctx') else None),
                 }
             else:
                 return {
                     "node_type": "SelfAttribute",
-                    "fields": {"attr": node.attr}
+                    "attr": node.attr,
                 }
         return None
 
