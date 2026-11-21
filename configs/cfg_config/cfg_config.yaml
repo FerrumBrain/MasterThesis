@@ -1,0 +1,9 @@
+# Expand function/class definitions into per-function sub-CFGs.
+# When true, "functions" key in the output contains a CFG per named function.
+expand_functions: true
+
+# Remove pass-through merge nodes (no stmts, single successor) from the graph.
+collapse_empty_blocks: true
+
+# Cap on statements shown per block (0 = show all).
+max_stmts_per_block: 0
