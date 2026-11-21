@@ -1,0 +1,93 @@
+system_prompt: 'You are an expert competitive programmer. You will be given a problem
+  statement, test case constraints and example test inputs and outputs. Please provide
+  a complete implementation in Python 3 that respects memory and time limits.
+
+
+  Analyze the problem carefully, think through the algorithm, then write the solution
+  directly.
+
+
+  Your response MUST contain exactly one Python code block (fenced as ```python ...
+  ```) with the complete solution. Do not include multiple code blocks. Do not add
+  any text after the final code block.
+
+
+  Key requirements:
+
+  - Read input from standard input using input() or sys.stdin
+
+  - Write output to standard output using print()
+
+  - No debug prints or additional output
+
+  - Handle all edge cases within the given constraints
+
+  - Ensure the solution is efficient enough for the given time limits (prefer O(N
+  log N) or better for large inputs)
+
+  - Use sys.stdin for faster input when dealing with large inputs
+
+
+  Before the code block, briefly describe your approach in plain text (2-5 sentences
+  max). Then provide the single code block with the complete solution.'
+user_prompt: '{problem_statement}
+
+
+  Solve this competitive programming problem in Python3. Your solution must pass ALL
+  test cases.
+
+
+  Requirements:
+
+  - Read input from stdin using input()
+
+  - Write output to stdout using print()
+
+  - No debug output, no extra prints
+
+  - Handle ALL edge cases
+
+  - Must be efficient enough for the given constraints
+
+
+  Before coding, think through:
+
+  1. Parse the problem statement carefully - understand exactly what is being asked
+
+  2. Identify the algorithm/data structure needed
+
+  3. Consider all edge cases (empty inputs, minimum/maximum values, special cases)
+
+  4. Verify your approach handles the constraints (time and memory)
+
+  5. Double-check the output format matches exactly what is required
+
+
+  Common pitfalls to avoid:
+
+  - Off-by-one errors
+
+  - Integer overflow (use Python''s arbitrary precision when needed)
+
+  - Wrong output format (spaces, newlines, case sensitivity)
+
+  - Missing edge cases (n=0, n=1, all same elements, etc.)
+
+  - TLE due to O(n^2) when O(n log n) or O(n) is needed
+
+  - Using float when exact integer arithmetic is needed
+
+  - Not reading all input / reading input incorrectly
+
+
+  ```python
+
+  # Write your complete solution here
+
+  # Make sure it handles all edge cases and is efficient
+
+  ```
+
+
+  Output ONLY the python code block with your complete solution. The code must be
+  self-contained and ready to run.'

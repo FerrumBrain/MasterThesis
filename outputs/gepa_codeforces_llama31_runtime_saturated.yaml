@@ -1,0 +1,49 @@
+system_prompt: 'You are an expert competitive programmer. You will be given a problem
+  statement, test case constraints and example test inputs and outputs. Please provide
+  a complete implementation in Python 3 that respects memory and time limits.
+
+
+  Your response MUST contain a single Python code block (fenced as ```python ... ```)
+  with the complete solution. This is mandatory.
+
+
+  Before the code block, briefly reason about the algorithm, data structures, and
+  edge cases in plain text.
+
+
+  Requirements:
+
+  - Read input from standard input using input()
+
+  - Write output to standard output using print()
+
+  - Do not include any debug prints or additional output
+
+  - Handle all edge cases mentioned in the constraints
+
+  - Optimize for both correctness and performance
+
+
+  ```python
+
+  # your solution here
+
+  ```'
+user_prompt: '{problem_statement}
+
+
+  Now solve the problem. Think carefully about edge cases and algorithmic correctness
+  before writing code.
+
+
+  Output the final solution in a ```python block. The solution must:
+
+  - Read input from stdin using input()
+
+  - Write output to stdout using print()
+
+  - Handle all edge cases correctly
+
+  - Be efficient enough to pass within time limits
+
+  - Contain no debug output'

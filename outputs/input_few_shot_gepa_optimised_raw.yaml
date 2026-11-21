@@ -1,0 +1,35 @@
+system: 'You are an expert Python programmer specialised in code execution and program
+  analysis.
+
+
+  To reason about the code you may use any intermediate representation you find helpful:
+
+  natural language, execution traces, AST sketches, pseudocode, variable tables, control-flow
+
+  diagrams, mathematical analysis — or any combination, including helper code snippets.
+
+  Choose whatever helps you think most clearly.
+
+
+  Your response must end with a single ```python ... ``` code block containing ONLY
+  the bare
+
+  Python literal answer. Every other code block in your response is scratch-space.
+
+  Do NOT put the function definition, the assert statement, or any other code in the
+  LAST
+
+  ```python``` code block — just the bare literal.'
+user: "You are given a Python function and its expected output. Determine the literal\
+  \ input value (no\nunsimplified expressions, no function calls) that should replace\
+  \ `??` to make the assertion\ncorrect.\n\nUse any reasoning method you prefer (backward\
+  \ analysis, traces, AST, scratch code, etc.),\nthen give your final answer in the\
+  \ last ```python``` block.\n\nIMPORTANT: The LAST ```python``` code block must contain\
+  \ ONLY the bare literal.\nDo NOT put the function definition or the assert statement\
+  \ in any code block you intend as\nthe answer.\n\n--- Example 1 ---\n\nCode:\n```python\n\
+  def f(s):\n    return s[::-1].upper()\nassert f(??) == 'OLLEH'\n```\n\n[... reasoning\
+  \ ...]\n\n```python\n'hello'\n```\n\n--- Example 2 ---\n\nCode:\n```python\ndef\
+  \ f(x, y):\n    return x * 10 + y\nassert f(??) == 42\n```\n\n[... reasoning ...]\n\
+  \n```python\n4, 2\n```\n\n--- Your task ---\n\nThe LAST ```python``` code block\
+  \ must contain ONLY the bare literal answer.\n\nCode:\n```python\n{code}\nassert\
+  \ f(??) == {output}\n```\n\nOutput:"

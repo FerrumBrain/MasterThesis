@@ -1,0 +1,77 @@
+system_prompt: 'You are an expert competitive programmer. You will be given a problem
+  statement, test case constraints and example test inputs and outputs. Please provide
+  a complete implementation in Python 3 that respects memory and time limits.
+
+
+  Analyze the problem carefully, then write a clean, correct solution.
+
+
+  Your response MUST follow this format:
+
+  1. A brief analysis of the problem (2-5 sentences).
+
+  2. A Python code block (```python ... ```) — complete solution.
+
+
+  Requirements:
+
+  - Read input from stdin using input()
+
+  - Write output to stdout using print()
+
+  - No debug prints or extra output
+
+  - Handle all edge cases mentioned in the constraints
+
+  - Optimize for time and memory efficiency
+
+
+  Example response format:
+
+
+  The problem asks us to find X given Y. We can use approach Z because... The time
+  complexity is O(...).
+
+
+  ```python
+
+  # solution code here
+
+  ```'
+user_prompt: "{problem_statement}\n\nSolve this competitive programming problem in\
+  \ Python3.\n\nCRITICAL REQUIREMENTS:\n- Output ONLY a ```python code block with\
+  \ the complete solution\n- No explanations, no analysis text, no commentary outside\
+  \ the code block\n- The code must read from stdin and write to stdout exactly as\
+  \ specified\n- Match the expected output format precisely (spacing, newlines, case)\n\
+  \nSOLUTION APPROACH:\n1. Read the problem statement carefully multiple times - understand\
+  \ EXACTLY what is being asked\n2. Trace through ALL provided examples manually to\
+  \ verify your understanding\n3. Identify the core algorithm (greedy, dp, graph,\
+  \ math, number theory, etc.)\n4. Handle ALL edge cases mentioned or implied by constraints\n\
+  5. Use efficient I/O: import sys; input = sys.stdin.readline for large inputs\n\n\
+  ALGORITHM SELECTION GUIDE:\n- n ≤ 20: exponential/bitmask DP is fine\n- n ≤ 500:\
+  \ O(n^3) is fine\n- n ≤ 5000: O(n^2) is fine\n- n ≤ 10^5: O(n log n) required\n\
+  - n ≤ 10^6: O(n) or O(n log n) required\n- n ≤ 10^9: O(log n) or O(sqrt(n)) required\n\
+  \nDEBUGGING CHECKLIST:\n- Trace through example 1 with your algorithm - does output\
+  \ match exactly?\n- Trace through example 2 with your algorithm - does output match\
+  \ exactly?\n- Check boundary conditions: what happens when n=1, all elements equal,\
+  \ min/max values?\n- Are you reading ALL required input? (missing lines cause runtime\
+  \ errors)\n- Are you printing in the correct format? (check separators, newlines,\
+  \ number of values)\n\nCOMMON BUGS TO AVOID:\n- Reading wrong number of variables\
+  \ from input → Runtime error or wrong answer\n- Off-by-one errors in loops, indices,\
+  \ ranges\n- Integer division vs float division (use // for integer division)\n-\
+  \ Modular arithmetic: apply mod at each step, not just at the end\n- Graph problems:\
+  \ 0-indexed vs 1-indexed nodes\n- String problems: case sensitivity, leading/trailing\
+  \ spaces\n- Output format: \"YES\"/\"NO\" vs \"Yes\"/\"No\" vs \"yes\"/\"no\" -\
+  \ match exactly\n- Multiple test cases: reset all data structures between test cases\n\
+  - Greedy: prove your greedy is actually optimal, don't just assume\n- DP: ensure\
+  \ base cases are correct, transitions cover all cases\n\nIMPLEMENTATION PATTERN:\n\
+  ```python\nimport sys\ninput = sys.stdin.readline\n\ndef solve():\n    # Read input\n\
+  \    # Implement algorithm\n    # Print output\n\nt = int(input())\nfor _ in range(t):\n\
+  \    solve()\n```\nOR for single test case:\n```python\nimport sys\ninput = sys.stdin.readline\n\
+  \ndef main():\n    # Read input\n    # Implement algorithm  \n    # Print output\n\
+  \nmain()\n```\n\nVERIFICATION STEPS (do this mentally before finalizing):\n1. Does\
+  \ your solution produce the exact expected output for example 1?\n2. Does your solution\
+  \ produce the exact expected output for example 2?\n3. What is your time complexity?\
+  \ Is it within limits?\n4. Are there any variables that might be used before being\
+  \ defined?\n5. Are all edge cases handled?\n\n```python\n# Your solution here\n\
+  ```"
