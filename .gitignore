@@ -1,22 +1,142 @@
+# ---------------------------------------------------------------------------
 # Python
+# ---------------------------------------------------------------------------
+__pycache__/
 *.py[cod]
 *$py.class
-__pycache__/
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
 
-# Virtual Environment
+# Environments
 .venv/
 venv/
 ENV/
 env/
 
-# Environment variables
+# Tooling caches
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Secrets — .env.template is committed, .env is not
 .env
+!.env.template
 
-# IDE
+# Backup of the LLaMA-Factory clone's git directory that previously occupied
+# this folder. Kept on disk so the transition stays reversible; never commit it.
+.git.llamafactory-backup/
+
+# Editors / OS
 .idea/
+.vscode/
+.claude/
+.junie/
+.DS_Store
 
-# uv
-uv.lock
-
-# CRUXeval
+# ---------------------------------------------------------------------------
+# Nested repositories — cloned separately, see README prerequisites.
+# These MUST stay ignored: staging them creates broken gitlink submodules.
+# ---------------------------------------------------------------------------
 /cruxeval/
+/infra/
+
+# ---------------------------------------------------------------------------
+# Evaluation output
+#
+# Committed:  per-run summary.json (Codeforces) and scored_results.json +
+#             generations.json (CRUXEval) — enough to reproduce every number
+#             reported in the thesis.
+# Ignored:    raw per-problem model output (~4.9 GB). Regenerate with the
+#             eval runners; see RUNS.md for the run -> directory mapping.
+# ---------------------------------------------------------------------------
+codeforces_results/**/results.json
+cruxeval_results/**/raw_responses.json
+cruxeval_results/**/prompts_and_responses.json
+
+# GEPA-optimised prompts live at outputs/*.yaml and ARE committed.
+# Only the dated Hydra run directories are ignored.
+outputs/*/
+
+# Analysis: keep the small reports and the checkpoint summary, drop the
+# per-modality dumps (146 MB) and regenerable figures.
+analysis_outputs/val_subsets/*
+!analysis_outputs/val_subsets/summary.json
+analysis_outputs/cast/
+
+# ---------------------------------------------------------------------------
+# Logs and scratch output
+# ---------------------------------------------------------------------------
+*.log
+log*.txt
+trace.txt
+/*.jsonl
+pipeline_run.log
+
+# ---------------------------------------------------------------------------
+# Superseded thesis copies — current versions are Thesis/ and Thesis.pdf
+# ---------------------------------------------------------------------------
+Thesis.old-may2026/
+Thesis.zip
+Thesis (*).zip
+Thesis (*).pdf
+MasterThesis.pdf
+thesis_additional/
+
+# Thesis writing material kept outside the code repository
+speech.md
+presentation_notes.md
+tables_to_move.md
+redirection_report.md
+oue.md
+CodeforcesPATechniques.md
+/*.bib
+bibtex_compare.py
+125_*.pdf
+
+# ---------------------------------------------------------------------------
+# LLaMA-Factory leftovers
+#
+# This directory previously held a clone of LLaMA-Factory. These files belong
+# to that project, not this one. They are ignored rather than deleted so the
+# transition stays reversible; safe to remove from disk at any point.
+# ---------------------------------------------------------------------------
+/setup.py
+/Makefile
+/MANIFEST.in
+/CITATION.cff
+/LICENSE
+/.dockerignore
+/.env.local
+/.gitattributes
+/requirements.txt
+/README_zh*.md
+/config.json
+/data/converter.py
+/data/dataset_info.json
+
+# ---------------------------------------------------------------------------
+# Scratch files
+# ---------------------------------------------------------------------------
+AWSCLIV2.pkg
+/a
+/a.csv
+/a_saturated
+/a_truncated
+/echo
+/exampleCFG
+/test.py
+/my.bib
+/answers.json
+abiba.ipynb
+aboba*.ipynb
+Screenshot *.png
+Exit code*
+Logs-*.json
+gepa_to_share/
+run_lora2.py
+self_repair_successful_*_sharegpt_*.json
