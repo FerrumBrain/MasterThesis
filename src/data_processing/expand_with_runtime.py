@@ -9,7 +9,8 @@ from configs.runtime_config.runtime_config import RuntimeConfig
 
 OUTPUT_DIR = "data/codeforces/processed/"
 NAMES = [
-    "1_tested__limit_symbols_top_level_val_rating_based_renorm+ast+cast",
+    "self_repair_merged_successful_train+ast+cast",
+    "self_repair_successful_test+ast+cast",
 ]
 runtime_config_path = "configs/runtime_config/runtime_config.yaml"
 runtime_vars_config_path = "configs/runtime_config/runtime_vars_config.yaml"
@@ -35,14 +36,36 @@ def get_first_test_input(sample):
     return examples[0].get('input', '')
 
 
+def get_shortest_test_input(sample):
+    """
+    Pick the example with the smallest input (by character count) to minimise
+    trace length.  Shorter inputs → fewer loop iterations → shorter trace.
+    Falls back to the first example when the list is empty.
+    """
+    examples = sample['examples']
+    if isinstance(examples, str):
+        examples = json.loads(examples)
+    if not examples:
+        return ''
+    return min(examples, key=lambda ex: len(ex.get('input', ''))).get('input', '')
 
-def add_runtime_info(dataset, provider, data_name, status_name):
+
+
+def add_runtime_info(dataset, provider, data_name, status_name, input_selector=None):
+    """
+    input_selector: callable(sample) -> str  — how to pick the stdin string.
+    Defaults to get_shortest_test_input (shortest example = shorter trace).
+    Pass get_first_test_input to restore the old behaviour.
+    """
+    if input_selector is None:
+        input_selector = get_shortest_test_input
+
     runtime_data_list = []
     runtime_status_list = []
 
     for sample in tqdm(dataset, desc=f"Collecting runtime traces ({data_name})"):
         code = sample["source"]
-        stdin_input = get_first_test_input(sample)
+        stdin_input = input_selector(sample)
 
         (trace_data, execution_status) = provider.extract_runtime_from_code(code, stdin_input)
         runtime_data_list.append(trace_data)

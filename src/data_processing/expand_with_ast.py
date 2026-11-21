@@ -8,7 +8,8 @@ from configs.ast_config.ast_config import ASTConfig
 
 OUTPUT_DIR = "data/codeforces/processed/"
 NAMES = [
-    "1_tested__limit_symbols_top_level_val_rating_based_renorm"
+    "self_repair_merged_successful_train",
+    "self_repair_successful_test"
 ]
 ast_config_path = "configs/ast_config/ast_config.yaml"
 compressed_ast_config_path = "configs/ast_config/compressed_ast_config.yaml"
