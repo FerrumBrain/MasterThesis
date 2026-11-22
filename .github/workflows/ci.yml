@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Ruff
+        run: uvx ruff check --output-format=github .
+
+  test:
+    name: Tracer tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - name: Run execution tracer tests
+        # The tracer package imports itself as runtime_executor.execution_tracer
+        # while its tests import execution_tracer, so both roots are needed.
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/runtime_executor
+        run: |
+          uv run --with pytest --with pytest-cov --no-project \
+            python -m pytest runtime_executor/execution_tracer/tests -v
+
+  imports:
+    name: Import check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Byte-compile every tracked Python file
+        run: |
+          python -m compileall -q src scripts configs runtime_executor

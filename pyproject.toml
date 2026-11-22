@@ -1,7 +1,7 @@
 [project]
 name = "masterthesis"
 version = "0.1.0"
-description = "Add your description here"
+description = "Program context (AST, CFG, runtime traces) for LLM code generation"
 requires-python = ">=3.11"
 dependencies = [
     "accelerate>=1.12.0",
@@ -29,3 +29,14 @@ dependencies = [
     "toons>=0.5.4",
     "transformers>=5.0.0",
 ]
+
+[tool.ruff]
+line-length = 120
+exclude = [".venv", "cruxeval", "infra", "Thesis", "*.ipynb"]
+
+[tool.ruff.lint]
+# Deliberately narrow: these are genuine errors (syntax, undefined names,
+# broken f-strings, invalid comparisons), not style. Research scripts carry a
+# lot of intentional untidiness — unused experiment variables, long cells —
+# and failing CI on that would be noise rather than signal.
+select = ["E9", "F63", "F7", "F82"]
