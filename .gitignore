@@ -109,7 +109,6 @@ bibtex_compare.py
 /Makefile
 /MANIFEST.in
 /CITATION.cff
-/LICENSE
 /.dockerignore
 /.env.local
 /.gitattributes

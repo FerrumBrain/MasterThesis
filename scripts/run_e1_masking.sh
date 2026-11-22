@@ -7,7 +7,7 @@ set -euo pipefail
 
 MODEL="meta-llama/Meta-Llama-3.1-8B-Instruct"
 SAMPLES=5
-DATA="infra/LLaMa-Factory/data/codeforces/supposedly_final_v1"
+DATA="${THESIS_SHAREGPT_DIR:-data/codeforces/sharegpt}"
 TRAIN="${DATA}/self_repair_merged_successful_train+ast+cast+clean_sharegpt_v3"
 TRAIN_RT="${DATA}/self_repair_merged_successful_train+ast+cast+runtime+compressed+clean_sharegpt_v3"
 TEST="${DATA}/self_repair_successful_test+ast+cast+clean_sharegpt_v3"
@@ -16,6 +16,11 @@ run() {
     local label="$1"
     local file="$2"
     local extra="${3:-}"
+    if [ ! -f "$file" ]; then
+        echo "  skip: $label — missing $file"
+        echo "        (regenerate with src/data_processing/pipeline_run_all.py)"
+        return 0
+    fi
     echo ""
     echo "════════════════════════════════════════════════════════════════════════"
     echo "  $label"
