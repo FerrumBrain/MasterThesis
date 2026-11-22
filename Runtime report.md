@@ -610,33 +610,33 @@ Table 12\. HumanEvalPlus results. Llama3.1-8b
 
 # Technical details
 
-Code repo: [https://github.com/JetBrains-Research/code-modeling-core/tree/main/AntonShapkin/runtime/python](https://github.com/JetBrains-Research/code-modeling-core/tree/main/AntonShapkin/runtime/python)
+Code repo: (internal repository, not public)
 
-How to launch: [https://github.com/JetBrains-Research/code-modeling-core/blob/main/AntonShapkin/runtime/python/README.md](https://github.com/JetBrains-Research/code-modeling-core/blob/main/AntonShapkin/runtime/python/README.md)
+How to launch: (internal repository, not public)
 
-For training we used Kotlin Core SFT pipeline with configs: [https://github.com/JetBrains-Research/code-modeling-core/tree/main/kotlin-initiative/libs/kotlin\_core/configs/runtime](https://github.com/JetBrains-Research/code-modeling-core/tree/main/kotlin-initiative/libs/kotlin_core/configs/runtime)
+For training we used Kotlin Core SFT pipeline with configs: (internal repository, not public)
 
 **WandB links to finetuned models:**  
 
 Iter 1:
 
-[Llama Model with runtime](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/2zowuh3g)   
-[Llama Model finetuned just on tasks](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/74bucl0p)  
-[Llama Model regen](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/yo06uu8y) 
+Llama Model with runtime (internal W&B run)   
+Llama Model finetuned just on tasks (internal W&B run)  
+Llama Model regen (internal W&B run) 
 
-[DS13 Model with runtime](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/6u9rqrqu)  
-[DS13 Model finetuned just on tasks](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/uj4kmt6o?nw=nwuserantonshapkin)   
-[DS13 Model regen](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/uj4kmt6o?nw=nwuserantonshapkin)
+DS13 Model with runtime (internal W&B run)  
+DS13 Model finetuned just on tasks (internal W&B run)   
+DS13 Model regen (internal W&B run)
 
-[DS7 Model with runtime](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/977jmmcx)  
-[DS7 Model finetuned just on tasks](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/doyfwn28)   
-[DS7 Model regen](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/uj3zwrqj)
+DS7 Model with runtime (internal W&B run)  
+DS7 Model finetuned just on tasks (internal W&B run)   
+DS7 Model regen (internal W&B run)
 
 Iter 2: 
 
-[Llama Model finetuned just on tasks](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/ifheks7b)  
-[Llama Model Regen](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/42ijoitv)  
-[Llama Model with runtime](https://jetbrains.wandb.io/machine-learning-methods-in-software-engineering/kotlin_init/runs/jy3h6ij7)
+Llama Model finetuned just on tasks (internal W&B run)  
+Llama Model Regen (internal W&B run)  
+Llama Model with runtime (internal W&B run)
 
 **Checkpoint to models of 2nd iter:** /s3/Anton.Shapkin/Projects/runtime\_models/  
 **Path to dataset for finetunening:** /s3/Anton.Shapkin/Projects/runtime\_datasets/

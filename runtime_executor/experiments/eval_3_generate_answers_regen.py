@@ -19,7 +19,7 @@ def remove_think_blocks(text):
 # Initialize vLLM for chat completion
 model_name = "meta-llama/Llama-3.1-8B-Instruct" #"deepseek-ai/deepseek-coder-6.7b-instruct" # "meta-llama/Llama-3.1-8B-Instruct"
 llm = LLM(
-    model="/home/shapkin/code-modeling-core/AntonShapkin/runtime/python/experiments/kotlin_core/data/checkpoints/rs3vzkmu/rs3vzkmu-332", #'Qwen/Qwen2.5-32B-Instruct',
+    model="<checkpoint-dir>/rs3vzkmu/rs3vzkmu-332", #'Qwen/Qwen2.5-32B-Instruct',
     trust_remote_code=True,
     dtype="bfloat16",
     gpu_memory_utilization=0.9,

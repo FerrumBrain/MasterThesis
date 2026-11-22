@@ -6,10 +6,12 @@ import json
 import yaml
 from dotenv import load_dotenv
 from src.utils import query_llm, Prompt, extract_last_python_code_block
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 
 load_dotenv()
 
-BASE_URL = "https://litellm.labs.jb.gg/"
+BASE_URL = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS = 10000
 MAX_RETRIES = 5
 INITIAL_BACKOFF = 1
@@ -44,7 +46,7 @@ GENERATIONS_PATH = "generations.json"
 RAW_RESPONSES_PATH = "raw_responses.json"
 PROMPTS_AND_RESPONSES_PATH = "prompts_and_responses.json"
 SCORED_RESULTS_PATH = "scored_results.json"
-MODEL_NAME_FORMATTED = f"{NAMESPACE}/tkudas-{MODEL_NAME}"
+MODEL_NAME_FORMATTED = f"{NAMESPACE}/{MODEL_PREFIX}{MODEL_NAME}"
 
 
 def run_crux_eval(generations_path, scored_results_path, mode):

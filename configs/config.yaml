@@ -8,5 +8,5 @@ model:
     max_retries: 5
     initial_backoff: 1.0
 api:
-    api_base_url: "https://litellm.labs.jb.gg/"
+    api_base_url: "http://localhost:8000/v1"
     api_key: ""

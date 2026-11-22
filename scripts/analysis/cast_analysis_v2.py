@@ -13,13 +13,14 @@ Sections:
   6. Save all results to analysis_outputs/cast/
 """
 
+from pathlib import Path
 import json, re, sys, os, collections
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis"
+ROOT = str(Path(__file__).resolve().parents[2])
 OUT  = f"{ROOT}/analysis_outputs/cast"
 os.makedirs(OUT, exist_ok=True)
 

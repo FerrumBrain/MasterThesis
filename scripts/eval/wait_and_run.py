@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wait until no tkudas deployments are running, then exec the given command.
+Wait until no matching deployments are running, then exec the given command.
 
 Usage:
     uv run python wait_and_run.py <command> [args...]
@@ -19,6 +19,8 @@ import os
 import subprocess
 import sys
 import time
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 
 NAMESPACE        = "mtl"
 POLL_INTERVAL    = 60   # seconds between checks
@@ -26,16 +28,16 @@ CLEAR_REQUIRED   = 30 * 60  # seconds of continuous silence required before laun
 
 
 def active_deployments() -> list[str]:
-    """Return lines from `inference-deployment list` that contain 'tkudas'."""
+    """Return lines from `inference-deployment list` that contain the configured model prefix."""
     result = subprocess.run(
         ["inference-deployment", "list", "-n", NAMESPACE],
         capture_output=True, text=True,
     )
-    return [l for l in result.stdout.splitlines() if "tkudas" in l]
+    return [l for l in result.stdout.splitlines() if MODEL_PREFIX and MODEL_PREFIX in l]
 
 
 if __name__ == "__main__":
-    print(f"Waiting for all tkudas deployments in namespace '{NAMESPACE}' to be gone")
+    print(f"Waiting for all matching deployments in namespace '{NAMESPACE}' to be gone")
     print(f"for {CLEAR_REQUIRED // 60} consecutive minutes...")
 
     clear_since: float | None = None  # timestamp when cluster first went empty

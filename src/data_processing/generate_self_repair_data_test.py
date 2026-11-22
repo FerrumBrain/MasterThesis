@@ -34,7 +34,7 @@ load_dotenv()
 # ── Constants ────────────────────────────────────────────────────────────────
 
 MODEL_NAME = "anthropic/claude-sonnet-4-6"
-BASE_URL = "https://litellm.labs.jb.gg/"
+BASE_URL = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS = 50000
 TEMPERATURE = None
 LLM_MAX_RETRIES = 5       # retries on API failure (backoff)

@@ -8,7 +8,7 @@ from datasets import load_from_disk
 from src.utils import save_dataset
 
 
-DATA_ROOT = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/data/codeforces/raw"
+DATA_ROOT = "data/codeforces/raw"
 TRAIN_PATH = f"{DATA_ROOT}/10_tested__limit_symbols_top_level_train_rating_based_renorm_cleared"
 
 N = 5

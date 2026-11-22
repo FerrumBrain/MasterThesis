@@ -42,8 +42,8 @@ curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application
 Configure `MODEL_NAME`, `MODEL_DIR`, `REASONING_TYPE`, and `EVAL_ON_TEST` at the top of `src/eval/run_codeforces_eval.py`, then run it. Results are written incrementally to `codeforces_results/<reasoning>_<think_suffix>/<model_dir>/results.json` and `summary.json`. The script resumes from existing results if restarted.
 
 ### CRUXEval
-1. Deploy model: `inference-deployment create -- --config-path configs/code_modeling --config-name example-10min namespace=code-modeling model.served_model_name=tkudas-<MODEL_NAME> model.model_path="<PATH>" autoscaler.idle_seconds=6000`
-2. Wait for `watch -n 10 inference-deployment list -n code-modeling --check-litellm` to show `litellm: ok`
+1. Deploy model: `inference-deployment create -- --config-path configs/<your-config> --config-name example-10min namespace=<your-namespace> model.served_model_name=<MODEL_NAME> model.model_path="<PATH>" autoscaler.idle_seconds=6000`
+2. Wait for `watch -n 10 inference-deployment list -n <your-namespace> --check-litellm` to show `litellm: ok`
 3. Set `MODEL_NAME` and `MODEL_DIR` in `src/eval/run_crux_eval.py`, then run it
 
 ### Local model comparison (debug)
@@ -86,7 +86,7 @@ Located at `prompts/codeforces/codeforces/` (active) and `prompts/codeforces/DO_
 ### Data Format
 - **Raw datasets**: HuggingFace Arrow format under `data/codeforces/raw/`; fields include `source` (solution code), `official_tests`, `generated_checker`, `input_mode`, `memory_limit`, `time_limit`, `examples`
 - **Processed datasets**: same Arrow format but with additional `ast_data`, `compressed_ast_data`, `runtime_data`, `runtime_vars_data` fields; stored under `data/codeforces/processed/`
-- **ShareGPT JSONL**: `{"system": "...", "conversations": [{"from": "user", "value": "..."}, {"from": "assistant", "value": "..."}]}`; stored under `data/codeforces/sharegpt_v2/` and S3 at `s3://jettrain-experiments/Timur.Kudashev/thesis/`
+- **ShareGPT JSONL**: `{"system": "...", "conversations": [{"from": "user", "value": "..."}, {"from": "assistant", "value": "..."}]}`; stored under `data/codeforces/sharegpt_v2/` and S3 at `s3://<bucket>/<prefix>`
 
 ### Naming Convention for ShareGPT Files
 ```
@@ -95,9 +95,9 @@ Located at `prompts/codeforces/codeforces/` (active) and `prompts/codeforces/DO_
 Example: `self_repair_merged_successful_train+ast+cast_sharegpt_v3_cast_nothink.json`
 
 ### Environment Variables
-- `LITELLM_KEY` — API key for the cluster-hosted LiteLLM proxy at `https://litellm.labs.jb.gg/`
+- `LITELLM_KEY` — API key for the cluster-hosted LiteLLM proxy at `http://localhost:8000/v1`
 - Piston: `localhost:2000/api/v2`, language runtime `cf_python3`
 - S3 credentials loaded from environment for `load_dataset` / `save_dataset`
 
 ### Training
-LLaMA-Factory config lives in `config.yaml` (repo root). The `LLaMa-Factory/` subdirectory is a copy/submodule of the framework. Model checkpoints land in `qwen-ft/` locally or on S3. Training is tracked in W&B at `jetbrains.wandb.io/machine-learning-methods-in-software-engineering/data-synthesis`.
+LLaMA-Factory config lives in `config.yaml` (repo root). The `LLaMa-Factory/` subdirectory is a copy/submodule of the framework. Model checkpoints land in `qwen-ft/` locally or on S3. Training is tracked in W&B at `<internal W&B host>

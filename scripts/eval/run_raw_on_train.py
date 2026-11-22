@@ -12,12 +12,14 @@ import subprocess
 import time
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 NAMESPACE        = "mtl"
 RAW_MODEL_PATH   = "meta-llama/Llama-3.1-8B-Instruct"
-SERVED_NAME      = "tkudas-llama31-raw"
+SERVED_NAME      = f"{MODEL_PREFIX}llama31-raw"
 MODEL_NAME       = "llama31-raw"
 MODEL_DIR        = "raw/llama31-raw/train_200_none"
 TRAIN_200_PATH   = "data/codeforces/train_200"

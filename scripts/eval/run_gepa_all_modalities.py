@@ -46,12 +46,14 @@ from src.utils import (
     replace_non_ascii,
 )
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 # ── Infrastructure ─────────────────────────────────────────────────────────────
 NAMESPACE        = "mtl"
-BASE_URL         = "https://litellm.labs.jb.gg/"
+BASE_URL         = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 RAW_MODEL_PATH   = "meta-llama/Llama-3.1-8B-Instruct"
 # Routed through JB LiteLLM proxy (OPENAI_API_BASE); openai/ prefix required.
 REFLECTION_MODEL = "openai/claude-sonnet-4-6"
@@ -256,7 +258,7 @@ def make_evaluator(problem_statement_template: str, model_name: str):
 
 # ── Per-modality runner ────────────────────────────────────────────────────────
 def run_gepa_for_modality(modality: str, abbrev: str, trainset: list[dict]) -> str:
-    served_name = f"tkudas-gepa-llama31-{abbrev}"
+    served_name = f"{MODEL_PREFIX}gepa-llama31-{abbrev}"
     model_full  = f"{NAMESPACE}/{served_name}"
     log = lambda msg: print(f"[{modality}] {msg}", flush=True)
 

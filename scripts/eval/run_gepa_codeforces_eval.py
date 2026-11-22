@@ -24,12 +24,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 # ── Infrastructure ──────────────────────────────────────────────────────────────
 NAMESPACE        = "mtl"
-BASE_URL         = "https://litellm.labs.jb.gg/"
+BASE_URL         = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 RAW_MODEL_PATH   = "meta-llama/Llama-3.1-8B-Instruct"
 
 MAX_CONCURRENT   = 3
@@ -81,7 +83,7 @@ def delete_deployment(served_name: str) -> None:
 
 # ── Per-modality eval ───────────────────────────────────────────────────────────
 def run_eval_for_prompt(modality: str, prompt_yaml: str) -> str:
-    served_name = f"tkudas-gepa-eval-{modality}"
+    served_name = f"{MODEL_PREFIX}gepa-eval-{modality}"
     model_name  = f"gepa-eval-{modality}"
     model_dir   = f"raw/llama31-raw/gepa_{modality}"
     log = lambda msg: print(f"[{modality}] {msg}", flush=True)

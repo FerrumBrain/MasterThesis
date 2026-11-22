@@ -40,7 +40,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 # ── Config ─────────────────────────────────────────────────────────────────────
 
 BASE_MODEL_ID  = "meta-llama/Llama-3.1-8B-Instruct"
-S3_BUCKET      = "jettrain-experiments"
+S3_BUCKET      = os.getenv("THESIS_S3_BUCKET", "")
 S3_TRAIN_BASE  = "Timur.Kudashev/thesis/results/codeforces/train/"
 SHAREGPT_DIR   = Path("data/codeforces/sharegpt")
 ADAPTER_CACHE  = Path(".cache/adapters")

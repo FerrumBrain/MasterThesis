@@ -1,7 +1,8 @@
 """Build cast_analysis.ipynb and ast_analysis.ipynb from scratch."""
+from pathlib import Path
 import json, uuid, os
 
-ROOT = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis"
+ROOT = str(Path(__file__).resolve().parents[2])
 RES  = ROOT + "/codeforces_results"
 
 def cell(source, cell_type="code"):

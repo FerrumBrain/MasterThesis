@@ -9,7 +9,7 @@ from datasets import load_dataset, load_from_disk, concatenate_datasets
 from src.utils import save_dataset
 
 
-DATA_ROOT = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/data/codeforces/raw"
+DATA_ROOT = "data/codeforces/raw"
 PREFIX = "10_tested__limit_symbols_top_level"
 TRAIN_PATH = f"{DATA_ROOT}/{PREFIX}_train_rating_based_renorm"
 VAL_PATH = f"{DATA_ROOT}/{PREFIX}_val_rating_based_renorm"

@@ -33,17 +33,19 @@ from gepa.optimize_anything import (
 
 from src.utils import query_llm, Prompt, extract_last_python_code_block
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 # GEPA's internal litellm calls read os.environ directly, so set credentials
 # there (not just on ENV copy).  Must happen before any threads start.
 os.environ["OPENAI_API_KEY"]  = os.environ.get("LITELLM_KEY", "")
-os.environ["OPENAI_API_BASE"] = "https://litellm.labs.jb.gg/"
+os.environ["OPENAI_API_BASE"] = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
 NAMESPACE      = "mtl"
-BASE_URL       = "https://litellm.labs.jb.gg/"
+BASE_URL       = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 RAW_MODEL_PATH = "meta-llama/Llama-3.1-8B-Instruct"
 
 REFLECTION_MODEL = "openai/claude-sonnet-4-6"
@@ -298,7 +300,7 @@ def run_cruxeval(mode: str, optimised_yaml: str, task_model_name: str,
 
 def run_pipeline(mode: str) -> str:
     """Full pipeline for one mode: deploy → gepa → eval → delete."""
-    served_name      = f"tkudas-gepa-cruxeval-{mode}"
+    served_name      = f"{MODEL_PREFIX}gepa-cruxeval-{mode}"
     task_model_name  = f"{NAMESPACE}/{served_name}"
     log = lambda msg: print(f"[{mode}] {msg}", flush=True)
 

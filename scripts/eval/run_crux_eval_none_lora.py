@@ -16,6 +16,8 @@ import subprocess
 import time
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
@@ -24,10 +26,10 @@ ENV = os.environ.copy()
 MODEL_DIR  = "llama31-8b-lora_expanded_merged_synthetic_successful_train_ascii_none_nothink_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98"
 CHECKPOINT = "checkpoint-456"
 S3_MODEL_PATH = (
-    f"s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
-    f"/{MODEL_DIR}/{CHECKPOINT}"
+    os.getenv("THESIS_S3_PREFIX", "")
+    + f"/{MODEL_DIR}/{CHECKPOINT}"
 )
-SERVED_MODEL_NAME = "tkudas-l-n_rank_32_a_32_lr_3e-5_ep_2"
+SERVED_MODEL_NAME = f"{MODEL_PREFIX}l-n_rank_32_a_32_lr_3e-5_ep_2"
 NAMESPACE = "mtl"
 
 POLL_INTERVAL   = 30   # seconds between readiness checks
@@ -93,8 +95,8 @@ def run_crux_task(prompt_file: str, no_think: bool, output_subdir: str) -> dict 
     output_dir  = os.path.join(CRUXEVAL_RESULTS_DIR, output_subdir, MODEL_SUBDIR)
     os.makedirs(output_dir, exist_ok=True)
 
-    # model name passed to run_crux_eval is the part after "tkudas-"
-    model_name = SERVED_MODEL_NAME.removeprefix("tkudas-")
+    # model name passed to run_crux_eval is the part after the model prefix
+    model_name = SERVED_MODEL_NAME.removeprefix(MODEL_PREFIX)
     model_dir_arg = f"lora/llama31-8b/none/{MODEL_DIR}/{CHECKPOINT}"
 
     cmd = [

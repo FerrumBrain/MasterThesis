@@ -14,11 +14,13 @@ from dotenv import load_dotenv
 from src.utils import query_llm, evaluate_solution, format_problem_statement, \
     extract_last_python_code_block, Prompt
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-# Small model being evaluated — deployed on cluster, accessed via NAMESPACE/tkudas- prefix.
+# Small model being evaluated — deployed on cluster, accessed via NAMESPACE/MODEL_PREFIX.
 TASK_MODEL = "llama31-raw"
 
 # Large frontier model that proposes prompt mutations.
@@ -28,7 +30,7 @@ TASK_MODEL = "llama31-raw"
 REFLECTION_MODEL = "openai/claude-sonnet-4-6"
 
 NAMESPACE = "mtl"
-BASE_URL  = "https://litellm.labs.jb.gg/"
+BASE_URL  = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 
 SEED_PROMPT_PATH = "prompts/codeforces/codeforces/prompt_NONE_reasoning.yaml"
 TRAIN_DATASET_PATH = "data/codeforces/processed/self_repair_merged_successful_train+ast+cast+clean"
@@ -50,7 +52,7 @@ BACKOFF      = 1
 
 # ──────────────────────────────────────────────────────────────────────────────
 
-_task_model_name = f"{NAMESPACE}/tkudas-{TASK_MODEL}"
+_task_model_name = f"{NAMESPACE}/{MODEL_PREFIX}{TASK_MODEL}"
 
 
 def _evaluate(candidate: dict, example: dict) -> tuple[float, dict]:

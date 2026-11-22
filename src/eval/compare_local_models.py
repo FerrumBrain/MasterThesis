@@ -8,6 +8,7 @@ Load two models locally and compare them step-by-step on a single Codeforces pro
 Set breakpoints after each labeled section to inspect intermediate values.
 """
 
+import os
 import gc
 
 import torch
@@ -19,7 +20,7 @@ from src.utils import load_prompt, format_problem_statement, replace_non_ascii
 # ── Constants ─────────────────────────────────────────────────────────────────
 
 BASE_MODEL_PATH      = "Qwen/Qwen2.5-Coder-7B-Instruct"
-FINETUNED_MODEL_PATH = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/qwen-ft"
+FINETUNED_MODEL_PATH = os.getenv("THESIS_FINETUNED_MODEL_PATH", "qwen-ft")
 
 REASONING_TYPE = "NONE"
 ADD_NO_THINK   = True

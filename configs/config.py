@@ -18,7 +18,7 @@ class Config:
     initial_backoff: float = 1.0
 
     # API settings
-    api_base_url: str = "https://litellm.labs.jb.gg/"
+    api_base_url: str = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
     api_key: str = "not-needed"
 
     def __init__(

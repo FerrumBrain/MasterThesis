@@ -25,8 +25,8 @@ from tqdm import tqdm
 from src.utils import load_prompt, save_dataset
 
 # ── Configuration ─────────────────────────────────────────────────────────────
-INPUT_DIR  = "/Users/Timur.Kudashev/PycharmProjects/LLaMA-Factory/data/codeforces/supposedly_final_v1"
-OUTPUT_DIR = "/Users/Timur.Kudashev/PycharmProjects/LLaMA-Factory/data/codeforces/supposedly_final_v1"
+INPUT_DIR  = "data/codeforces/sharegpt"
+OUTPUT_DIR = "data/codeforces/sharegpt"
 
 # (input_filename, reasoning_type) pairs to process
 INPUTS = [

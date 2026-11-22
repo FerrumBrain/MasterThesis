@@ -23,6 +23,7 @@ from dotenv import load_dotenv
 from tqdm import tqdm
 
 from src.utils import (
+
     Prompt,
     query_llm,
     format_problem_statement,
@@ -30,12 +31,15 @@ from src.utils import (
     evaluate_solution,
 )
 
+NAMESPACE = os.getenv("THESIS_NAMESPACE", "")
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
-MODEL_NAME      = "code-modeling/tkudas-qwen2-5-coder-7b-instruct"
-BASE_URL        = "https://litellm.labs.jb.gg/"
+MODEL_NAME      = f"{NAMESPACE}/{MODEL_PREFIX}qwen2-5-coder-7b-instruct"
+BASE_URL        = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS      = 8192
 TEMPERATURE     = 0.6
 LLM_MAX_RETRIES = 5

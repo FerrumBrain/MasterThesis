@@ -21,10 +21,12 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 NAMESPACE = "mtl"
 MAX_CONCURRENT = 7
 POLL_INTERVAL = 30   # seconds between litellm status checks
@@ -123,7 +125,7 @@ def parse_model_name(full_name: str) -> dict:
 def build_served_model_name(parsed: dict) -> str:
     base = parsed["base_model"].replace("-", "_")
     name = (
-        f"tkudas-l-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}l-{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -179,9 +181,9 @@ def _summary_path(parsed: dict) -> str:
 
 def run_eval(parsed: dict, served_model_name: str) -> None:
     model_dir = f"fixed/lora/1-gpu/{parsed['base_model']}/{parsed['reasoning_key']}/{parsed['name_part']}/{parsed['checkpoint']}"
-    # eval script formats the full name as <NAMESPACE>/tkudas-<MODEL_NAME>,
-    # so pass only the part after "tkudas-".
-    model_name = served_model_name.removeprefix("tkudas-")
+    # eval script formats the full name as <NAMESPACE>/<MODEL_PREFIX><MODEL_NAME>,
+    # so pass only the part after the model prefix.
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
 
     cmd = [
         "uv", "run", "python", "src/eval/run_codeforces_eval.py",

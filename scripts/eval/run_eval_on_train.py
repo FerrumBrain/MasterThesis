@@ -27,12 +27,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-S3_MODEL_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_MODEL_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 TRAIN_200_PATH  = "data/codeforces/train_200"
 SUMMARY_PATH    = "analysis_outputs/val_subsets/summary.json"
 
@@ -119,7 +121,7 @@ def parse_model_name(full_name: str) -> dict:
 
 def build_served_model_name(parsed: dict) -> str:
     name = (
-        f"tkudas-l-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}l-{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -238,7 +240,7 @@ def process_model(modality: str, full_name: str) -> str:
         f"train_200/fixed/lora/1-gpu/{parsed['base_model']}"
         f"/{parsed['reasoning_key']}/{parsed['name_part']}/{parsed['checkpoint']}"
     )
-    model_name = served_name.removeprefix("tkudas-")
+    model_name = served_name.removeprefix(MODEL_PREFIX)
 
     cmd = [
         "uv", "run", "python", "src/eval/run_codeforces_eval.py",

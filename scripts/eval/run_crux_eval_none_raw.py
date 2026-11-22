@@ -16,12 +16,14 @@ import subprocess
 import time
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 # ── Model ─────────────────────────────────────────────────────────────────────
 MODEL_PATH = "meta-llama/Llama-3.1-8B-Instruct"
-SERVED_MODEL_NAME = "tkudas-llama31-raw"
+SERVED_MODEL_NAME = f"{MODEL_PREFIX}llama31-raw"
 NAMESPACE = "mtl"
 
 POLL_INTERVAL   = 30   # seconds between readiness checks
@@ -87,8 +89,8 @@ def run_crux_task(prompt_file: str, no_think: bool, output_subdir: str) -> dict 
     output_dir  = os.path.join(CRUXEVAL_RESULTS_DIR, output_subdir, MODEL_SUBDIR)
     os.makedirs(output_dir, exist_ok=True)
 
-    # model name passed to run_crux_eval is the part after "tkudas-"
-    model_name = SERVED_MODEL_NAME.removeprefix("tkudas-")
+    # model name passed to run_crux_eval is the part after the model prefix
+    model_name = SERVED_MODEL_NAME.removeprefix(MODEL_PREFIX)
 
     cmd = [
         "uv", "run", "python", "src/eval/run_crux_eval.py",

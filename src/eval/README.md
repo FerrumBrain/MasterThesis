@@ -1,13 +1,13 @@
 1. Run: 
     ```
-    inference-deployment create -- --config-path configs/code_modeling \
+    inference-deployment create -- --config-path configs/<your-config> \
       --config-name example-10min \
-      namespace=code-modeling \
-      model.served_model_name=tkudas-<MODEL_NAME> \
+      namespace=<your-namespace> \
+      model.served_model_name=<MODEL_NAME> \
       model.model_path="<PATH_TO_THE_MODEL>" \
       autoscaler.idle_seconds=6000
     ```
-2. Wait for `watch -n 10 inference-deployment list -n code-modeling --check-litellm` to show `litellm: ok`. For logs refer to `kubectl logs deployment/vllm-tkudas-<MODEL_NAME> -f`
+2. Wait for `watch -n 10 inference-deployment list -n <your-namespace> --check-litellm` to show `litellm: ok`. For logs refer to `kubectl logs deployment/vllm-<MODEL_NAME> -f`
 3. Specify MODEL_NAME and MODEL_DIR in the `run_crux_eval.py`
 4. Run `run_crux_eval.py`
 

@@ -15,7 +15,7 @@ Requirements:
 
 Run from repo root:
     uv run python -m src.eval.compute_per_token_loss \\
-        --model-name tkudas-<model> \\
+        --model-name <model> \\
         --sharegpt-file data/codeforces/sharegpt_v2/<file>.json \\
         --num-samples 100 \\
         --output reports/per_token_loss_<tag>.json
@@ -34,10 +34,12 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 
 load_dotenv()
 
-BASE_URL = "https://litellm.labs.jb.gg/"
+BASE_URL = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 NAMESPACE = "mtl"
 MAX_RETRIES = 3
 BACKOFF = 2.0
@@ -194,7 +196,7 @@ def main() -> None:
                         help=f"LiteLLM namespace prefix (default: {NAMESPACE})")
     args = parser.parse_args()
 
-    model_full_name = f"{args.namespace}/tkudas-{args.model_name}"
+    model_full_name = f"{args.namespace}/{MODEL_PREFIX}{args.model_name}"
 
     sharegpt_path = Path(args.sharegpt_file)
     if not sharegpt_path.exists():

@@ -26,12 +26,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
 # ── Configuration ────────────────────────────────────────────────────────────
 
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 
 # ── Thesis CRUXEval model list (tab:crux_results) ────────────────────────────
 # Each entry is (label, full_name) where full_name = "name_part/checkpoint".
@@ -171,7 +173,7 @@ def parse_model_name(full_name: str) -> dict:
 
 def build_served_model_name(parsed: dict) -> str:
     name = (
-        f"tkudas-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -255,7 +257,7 @@ def _empty_fraction(parsed: dict, prompt_path: str) -> float | None:
 
 def run_eval_for_prompt(parsed: dict, served_name: str,
                         prompt_path: str, rerun_empty: bool = False) -> dict:
-    model_name = served_name.removeprefix("tkudas-")
+    model_name = served_name.removeprefix(MODEL_PREFIX)
     model_dir  = (
         f"fixed/lora/1-gpu/{parsed['base_model']}/{parsed['reasoning_key']}"
         f"/{parsed['name_part']}/{parsed['checkpoint']}"

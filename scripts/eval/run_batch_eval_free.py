@@ -38,6 +38,10 @@ from run_batch_eval import (  # noqa: E402
 )
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+NAMESPACE = os.getenv("THESIS_NAMESPACE", "")
+
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 MAX_CONCURRENT = 5
 
 # HuggingFace path for the raw (unfinetuned) LLaMA 3.1-8B-Instruct model.
@@ -46,7 +50,7 @@ RAW_MODEL_PATH = "meta-llama/Llama-3.1-8B-Instruct"
 # Raw models to evaluate: (served_model_name, model_dir, label)
 # Deployed fresh (deploy → eval → delete), same as LoRA models.
 RAW_MODELS: list[tuple[str, str, str]] = [
-    ("tkudas-llama31-raw-free", "raw/llama31-raw/free_prompt", "raw LLaMA 3.1-8B"),
+    (f"{MODEL_PREFIX}llama31-raw-free", "raw/llama31-raw/free_prompt", "raw LLaMA 3.1-8B"),
 ]
 
 
@@ -64,7 +68,7 @@ def run_eval(parsed: dict, served_model_name: str) -> None:
         f"fixed/lora/1-gpu/{parsed['base_model']}/{parsed['reasoning_key']}"
         f"/{parsed['name_part']}/{parsed['checkpoint']}"
     )
-    model_name = served_model_name.removeprefix("tkudas-")
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
 
     _run([
         "uv", "run", "python", "src/eval/run_codeforces_eval.py",
@@ -96,7 +100,7 @@ def process_raw_model(served_model_name: str, model_dir: str, label: str) -> str
         delete_deployment(served_model_name)
         raise RuntimeError(f"Model {served_model_name} never became ready")
 
-    model_name = served_model_name.removeprefix("tkudas-")
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
     log("Running FREE-prompt evaluation...")
     try:
         _run([

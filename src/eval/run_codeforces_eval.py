@@ -9,6 +9,8 @@ from datasets import load_dataset, load_from_disk
 from src.utils import query_llm, query_llm_messages, Prompt, load_prompt, format_problem_statement, \
     extract_last_python_code_block, evaluate_solution, replace_non_ascii
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 
 # ── Default config (used when running directly without CLI args) ───────────────
@@ -18,7 +20,7 @@ load_dotenv()
 # Deploy llama31-raw:
 #   inference-deployment create -- --config-path configs/code_modeling \
 #     --config-name example-10min namespace=mtl \
-#     model.served_model_name=tkudas-llama31-raw \
+#     model.served_model_name=<prefix>llama31-raw \
 #     model.model_path="meta-llama/Llama-3.1-8B-Instruct" \
 #     autoscaler.idle_seconds=6000
 #
@@ -52,8 +54,8 @@ EVAL_ON_TEST = True
 VAL_DATASET_PATH = "data/codeforces/raw/self_repair_successful_val"
 
 NAMESPACE = "mtl"
-MODEL_NAME_FORMATTED = f"{NAMESPACE}/tkudas-{MODEL_NAME}"
-BASE_URL = "https://litellm.labs.jb.gg/"
+MODEL_NAME_FORMATTED = f"{NAMESPACE}/{MODEL_PREFIX}{MODEL_NAME}"
+BASE_URL = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS = 25000
 MAX_RETRIES = 5
 INITIAL_BACKOFF = 1
@@ -336,7 +338,7 @@ if __name__ == "__main__":
     PROMPT_PATH = args.prompt_path
 
     # Recompute derived variables
-    MODEL_NAME_FORMATTED = f"{NAMESPACE}/tkudas-{MODEL_NAME}"
+    MODEL_NAME_FORMATTED = f"{NAMESPACE}/{MODEL_PREFIX}{MODEL_NAME}"
     # Use dataset path stem as the val_dataset_path for output_dir naming when --dataset-path is set
     _val_path_for_naming = args.dataset_path if args.dataset_path else VAL_DATASET_PATH
     OUTPUT_DIR = _output_dir(REASONING_TYPE, ADD_NO_THINK, TWO_STEP, EVAL_ON_TEST, MODEL_DIR,

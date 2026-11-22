@@ -1,9 +1,14 @@
 """Query two models on a single problem and print their responses."""
 
+import os
 from dotenv import load_dotenv
 from datasets import load_dataset
 
 from src.utils import query_llm, Prompt, load_prompt, format_problem_statement
+
+NAMESPACE = os.getenv("THESIS_NAMESPACE", "")
+
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
 
 load_dotenv()
 
@@ -16,7 +21,7 @@ REASONING_TYPE = "NONE"
 ADD_NO_THINK   = True
 PROMPT_PATH    = f"prompts/codeforces/codeforces/prompt_{REASONING_TYPE}_reasoning.yaml"
 
-BASE_URL      = "https://litellm.labs.jb.gg/"
+BASE_URL      = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS    = 30000
 MAX_RETRIES   = 5
 INITIAL_BACKOFF = 1
@@ -38,7 +43,7 @@ def build_prompt(sample: dict, system_prompt: str, user_prompt_template: str,
 
 
 def query_model(name: str, prompt: Prompt) -> str | None:
-    model_id = f"code-modeling/tkudas-{name}"
+    model_id = f"{NAMESPACE}/{MODEL_PREFIX}{name}"
     print(f"\n{'='*60}")
     print(f"Model: {name})")
     print(f"{'='*60}")

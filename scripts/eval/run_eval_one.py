@@ -15,6 +15,8 @@ import time
 
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
@@ -27,8 +29,8 @@ MODEL = (
 )
 
 NAMESPACE = "mtl"
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
-SERVED_MODEL_NAME = "tkudas-eval-one"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
+SERVED_MODEL_NAME = f"{MODEL_PREFIX}eval-one"
 POLL_INTERVAL = 30   # seconds between litellm status checks
 MAX_WAIT_MINUTES = 20
 # ──────────────────────────────────────────────────────────────────────────────
@@ -68,7 +70,7 @@ def wait_for_litellm() -> bool:
 
 
 def run_eval(model_dir: str) -> None:
-    model_name = SERVED_MODEL_NAME.removeprefix("tkudas-")
+    model_name = SERVED_MODEL_NAME.removeprefix(MODEL_PREFIX)
     _run([
         "uv", "run", "python", "src/eval/run_codeforces_eval.py",
         "--reasoning-type", "NONE",

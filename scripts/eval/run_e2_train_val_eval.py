@@ -24,10 +24,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 NAMESPACE = "mtl"
 MAX_CONCURRENT = 5
 POLL_INTERVAL = 30
@@ -128,7 +130,7 @@ def parse_model_name(full_name: str) -> dict:
 
 def build_served_model_name(parsed: dict) -> str:
     name = (
-        f"tkudas-l-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}l-{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -249,7 +251,7 @@ def process_lora_model(full_name: str) -> str:
     parsed = parse_model_name(full_name)
     served_model_name = build_served_model_name(parsed)
     model_path_s3 = f"{S3_PREFIX}/{parsed['name_part']}/{parsed['checkpoint']}"
-    model_name = served_model_name.removeprefix("tkudas-")
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
     model_dir = (f"fixed/lora/1-gpu/{parsed['base_model']}/{parsed['reasoning_key']}/"
                  f"{parsed['name_part']}/{parsed['checkpoint']}")
 
@@ -295,8 +297,8 @@ def process_lora_model(full_name: str) -> str:
 # ── Raw baseline processing ────────────────────────────────────────────────────
 
 def process_raw_model(entry: dict) -> str:
-    served_model_name = entry["served_name"]   # e.g. "tkudas-llama31-raw"
-    model_name        = served_model_name.removeprefix("tkudas-")
+    served_model_name = entry["served_name"]   # e.g. f"{MODEL_PREFIX}llama31-raw"
+    model_name        = served_model_name.removeprefix(MODEL_PREFIX)
     hf_path           = entry["hf_path"]
     reasoning_type    = entry["reasoning_type"]
     add_no_think      = entry.get("no_think", False)
@@ -352,7 +354,7 @@ MODELS = [
     {
         "type":          "raw",
         "hf_path":       "meta-llama/Llama-3.1-8B-Instruct",
-        "served_name":   "tkudas-llama31-raw",
+        "served_name":   f"{MODEL_PREFIX}llama31-raw",
         "model_dir":     "raw/llama31-raw/e2_baseline",
         "reasoning_type": "NONE",
         "no_think":      True,

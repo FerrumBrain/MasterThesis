@@ -5,8 +5,8 @@ Merge two HuggingFace datasets (saved with save_to_disk) into one and save to di
 from datasets import load_from_disk, concatenate_datasets
 
 INPUT_PATHS = [
-    "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/src/data_processing/data/codeforces/self_repair/train",
-    "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/src/data_processing/data/codeforces/self_repair/val"
+    "src/data_processing/data/codeforces/self_repair/train",
+    "src/data_processing/data/codeforces/self_repair/val"
 ]
 OUTPUT_PATH = "data/codeforces/raw/merged_train"
 

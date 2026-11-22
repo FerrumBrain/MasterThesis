@@ -24,6 +24,8 @@ from dotenv import load_dotenv
 
 from src.utils import Prompt, extract_last_python_code_block, query_llm
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
@@ -32,7 +34,7 @@ log = logging.getLogger(__name__)
 
 # ── Infrastructure ─────────────────────────────────────────────────────────────
 NAMESPACE        = "mtl"
-BASE_URL         = "https://litellm.labs.jb.gg/"
+BASE_URL         = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 RAW_MODEL_PATH   = "meta-llama/Llama-3.1-8B-Instruct"
 
 MAX_CONCURRENT   = 3
@@ -166,7 +168,7 @@ def run_one(task: str, run_idx: int) -> tuple[str, int, float]:
     """Deploy model, generate, score, delete. Returns (task, run_idx, pass@1)."""
     # Short name to stay within k8s label limits
     abbrev      = "in" if task == "input" else "out"
-    served_name = f"tkudas-crux-err-{abbrev}{run_idx}"
+    served_name = f"{MODEL_PREFIX}crux-err-{abbrev}{run_idx}"
     model_full  = f"{NAMESPACE}/{served_name}"
     prompt_path = INPUT_PROMPT_PATH if task == "input" else OUTPUT_PROMPT_PATH
     out_dir     = os.path.join(OUTPUT_ROOT, task, f"run_{run_idx}")

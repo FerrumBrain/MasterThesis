@@ -26,10 +26,12 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 NAMESPACE = "mtl"
 MAX_CONCURRENT = 5
 POLL_INTERVAL = 30   # seconds between litellm status checks
@@ -148,7 +150,7 @@ def parse_model_name(full_name: str) -> dict:
 
 def build_served_model_name(parsed: dict) -> str:
     name = (
-        f"tkudas-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -227,7 +229,7 @@ def _empty_fraction(parsed: dict, prompt_path: str) -> float | None:
 
 def run_eval_for_prompt(parsed: dict, served_model_name: str, prompt_path: str, rerun_empty: bool = False) -> dict:
     """Run run_crux_eval.py for one prompt file. Returns summary dict."""
-    model_name = served_model_name.removeprefix("tkudas-")
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
     output_dir = _output_dir(parsed, prompt_path)
 
     cmd = [

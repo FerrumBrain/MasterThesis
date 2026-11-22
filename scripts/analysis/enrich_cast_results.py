@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Enrich cast_analysis_results.json with deeper analysis."""
+from pathlib import Path
 import json
 
-with open('/Users/Timur.Kudashev/PycharmProjects/MasterThesis/cast_analysis_results.json') as f:
+with open(Path(__file__).resolve().parents[2] / 'cast_analysis_results.json') as f:
     data = json.load(f)
 
 # Add richer mismatch analysis
@@ -189,7 +190,7 @@ data['interpretation'] = {
     ]
 }
 
-output_path = '/Users/Timur.Kudashev/PycharmProjects/MasterThesis/cast_analysis_results.json'
+output_path = Path(__file__).resolve().parents[2] / 'cast_analysis_results.json'
 with open(output_path, 'w') as f:
     json.dump(data, f, indent=2, default=str)
 

@@ -5,7 +5,7 @@
     "test_total": 422,
     "val_solved": 17,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/ast_think/fixed/lora/1-gpu/llama31/raw/llama31/1/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/ast_think/fixed/lora/1-gpu/llama31/raw/llama31/1/results.json"
   },
   {
     "modality": "ast_think_two_step",
@@ -13,7 +13,7 @@
     "test_total": 422,
     "val_solved": 12,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/ast_think_two_step/fixed/lora/1-gpu/llama31-8b/ast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_ast_two_step_lora_16_32_lr_1e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1135/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/ast_think_two_step/fixed/lora/1-gpu/llama31-8b/ast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_ast_two_step_lora_16_32_lr_1e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1135/results.json"
   },
   {
     "modality": "cast_think",
@@ -21,7 +21,7 @@
     "test_total": 422,
     "val_solved": 13,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cast_think/fixed/lora/1-gpu/llama31-8b/cast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cast_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1135/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cast_think/fixed/lora/1-gpu/llama31-8b/cast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cast_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1135/results.json"
   },
   {
     "modality": "cast_think_two_step",
@@ -29,7 +29,7 @@
     "test_total": 422,
     "val_solved": 14,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cast_think_two_step/fixed/lora/1-gpu/llama31-8b/cast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cast_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1135/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cast_think_two_step/fixed/lora/1-gpu/llama31-8b/cast/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cast_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1135/results.json"
   },
   {
     "modality": "cfg_levels_struct_full_think",
@@ -37,7 +37,7 @@
     "test_total": 422,
     "val_solved": 12,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_levels_struct_full_think/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_think_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2260/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_levels_struct_full_think/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_think_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2260/results.json"
   },
   {
     "modality": "cfg_levels_struct_full_think_three_step",
@@ -45,7 +45,7 @@
     "test_total": 422,
     "val_solved": 11,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_levels_struct_full_think_three_step/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_three_step_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2260/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_levels_struct_full_think_three_step/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_three_step_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2260/results.json"
   },
   {
     "modality": "cfg_levels_struct_full_think_two_step",
@@ -53,7 +53,7 @@
     "test_total": 422,
     "val_solved": 12,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_levels_struct_full_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_levels_struct_full_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_levels_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_struct_full_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
   },
   {
     "modality": "cfg_levels_think",
@@ -61,7 +61,7 @@
     "test_total": 422,
     "val_solved": 12,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_levels_think/fixed/lora/1-gpu/llama31-8b/cfg_levels/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1582/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_levels_think/fixed/lora/1-gpu/llama31-8b/cfg_levels/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1582/results.json"
   },
   {
     "modality": "cfg_levels_think_two_step",
@@ -69,7 +69,7 @@
     "test_total": 422,
     "val_solved": 14,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_levels_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_levels/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_levels_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_levels/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_levels_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
   },
   {
     "modality": "cfg_struct_full_think",
@@ -77,7 +77,7 @@
     "test_total": 422,
     "val_solved": 12,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_struct_full_think/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1582/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_struct_full_think/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1582/results.json"
   },
   {
     "modality": "cfg_struct_full_think_three_step",
@@ -85,7 +85,7 @@
     "test_total": 422,
     "val_solved": 11,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_struct_full_think_three_step/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_three_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_struct_full_think_three_step/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_three_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
   },
   {
     "modality": "cfg_struct_full_think_two_step",
@@ -93,7 +93,7 @@
     "test_total": 422,
     "val_solved": 16,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_struct_full_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_struct_full_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_struct_full/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_full_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
   },
   {
     "modality": "cfg_struct_think",
@@ -101,7 +101,7 @@
     "test_total": 422,
     "val_solved": 16,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_struct_think/fixed/lora/1-gpu/llama31-8b/cfg_struct/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_think_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-452/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_struct_think/fixed/lora/1-gpu/llama31-8b/cfg_struct/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_think_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-452/results.json"
   },
   {
     "modality": "cfg_struct_think_two_step",
@@ -109,7 +109,7 @@
     "test_total": 422,
     "val_solved": 15,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_struct_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_struct/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_struct_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg_struct/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_struct_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-1130/results.json"
   },
   {
     "modality": "cfg_think",
@@ -117,7 +117,7 @@
     "test_total": 422,
     "val_solved": 14,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_think/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1130/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_think/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1130/results.json"
   },
   {
     "modality": "cfg_think_two_step",
@@ -125,7 +125,7 @@
     "test_total": 422,
     "val_solved": 13,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/cfg_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/cfg_think_two_step/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_two_step_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-226/results.json"
   },
   {
     "modality": "free_think",
@@ -133,7 +133,7 @@
     "test_total": 422,
     "val_solved": 19,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/free_think/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1130/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/free_think/fixed/lora/1-gpu/llama31-8b/cfg/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_cfg_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1130/results.json"
   },
   {
     "modality": "none_no_think",
@@ -141,7 +141,7 @@
     "test_total": 422,
     "val_solved": 21,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/none_no_think/fixed/lora/1-gpu/llama31/sonnet/llama31-8b-lora_expanded_merged_synthetic_successful_train_ascii_none_nothink_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-456/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/none_no_think/fixed/lora/1-gpu/llama31/sonnet/llama31-8b-lora_expanded_merged_synthetic_successful_train_ascii_none_nothink_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-456/results.json"
   },
   {
     "modality": "none_think",
@@ -149,7 +149,7 @@
     "test_total": 422,
     "val_solved": 10,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/none_think/fixed/lora/1-gpu/llama31-8b/none/llama31-8b-lora_codeforces_10_no_triple_shortest_train_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-258/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/none_think/fixed/lora/1-gpu/llama31-8b/none/llama31-8b-lora_codeforces_10_no_triple_shortest_train_lora_32_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-258/results.json"
   },
   {
     "modality": "runtime_combined_think",
@@ -157,7 +157,7 @@
     "test_total": 422,
     "val_solved": 17,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_combined_think/fixed/lora/1-gpu/llama31-8b/runtime_combined/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_combined_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_combined_think/fixed/lora/1-gpu/llama31-8b/runtime_combined/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_combined_think_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
   },
   {
     "modality": "runtime_combined_think_two_step",
@@ -165,7 +165,7 @@
     "test_total": 422,
     "val_solved": 20,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_combined_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_combined/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_combined_two_step_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-434/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_combined_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_combined/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_combined_two_step_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-434/results.json"
   },
   {
     "modality": "runtime_loops_think",
@@ -173,7 +173,7 @@
     "test_total": 422,
     "val_solved": 16,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_loops_think/fixed/lora/1-gpu/llama31-8b/runtime_loops/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_loops_think_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-434/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_loops_think/fixed/lora/1-gpu/llama31-8b/runtime_loops/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_loops_think_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-434/results.json"
   },
   {
     "modality": "runtime_loops_think_two_step",
@@ -181,7 +181,7 @@
     "test_total": 422,
     "val_solved": 17,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_loops_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_loops/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_loops_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_loops_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_loops/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_loops_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
   },
   {
     "modality": "runtime_saturated_think",
@@ -189,7 +189,7 @@
     "test_total": 422,
     "val_solved": 17,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_saturated_think/fixed/lora/1-gpu/llama31-8b/runtime_saturated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_saturated_think_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2170/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_saturated_think/fixed/lora/1-gpu/llama31-8b/runtime_saturated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_saturated_think_lora_32_32_lr_3e-5_bs_32_ep_10_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-2170/results.json"
   },
   {
     "modality": "runtime_saturated_think_two_step",
@@ -197,7 +197,7 @@
     "test_total": 422,
     "val_solved": 21,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_saturated_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_saturated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_saturated_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_saturated_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_saturated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_saturated_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
   },
   {
     "modality": "runtime_think",
@@ -205,7 +205,7 @@
     "test_total": 422,
     "val_solved": 18,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_think/fixed/lora/1-gpu/llama31-8b/runtime/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1519/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_think/fixed/lora/1-gpu/llama31-8b/runtime/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1519/results.json"
   },
   {
     "modality": "runtime_think_two_step",
@@ -213,7 +213,7 @@
     "test_total": 422,
     "val_solved": 18,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_two_step_lora_32_32_lr_3e-5_bs_64_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-545/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_two_step_lora_32_32_lr_3e-5_bs_64_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-545/results.json"
   },
   {
     "modality": "runtime_truncated_think",
@@ -221,7 +221,7 @@
     "test_total": 422,
     "val_solved": 18,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_truncated_think/fixed/lora/1-gpu/llama31-8b/runtime_truncated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_truncated_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1519/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_truncated_think/fixed/lora/1-gpu/llama31-8b/runtime_truncated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_truncated_think_lora_32_32_lr_3e-5_bs_32_ep_7_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1519/results.json"
   },
   {
     "modality": "runtime_truncated_think_two_step",
@@ -229,7 +229,7 @@
     "test_total": 422,
     "val_solved": 17,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_truncated_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_truncated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_truncated_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_truncated_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_truncated/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_truncated_two_step_lora_32_32_lr_3e-5_bs_32_ep_5_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-1085/results.json"
   },
   {
     "modality": "runtime_vars_think",
@@ -237,7 +237,7 @@
     "test_total": 422,
     "val_solved": 13,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_vars_think/fixed/lora/1-gpu/llama31-8b/runtime_vars/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_vars_think_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-218/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_vars_think/fixed/lora/1-gpu/llama31-8b/runtime_vars/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_vars_think_lora_32_32_lr_3e-5_bs_64_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98/checkpoint-218/results.json"
   },
   {
     "modality": "runtime_vars_think_two_step",
@@ -245,6 +245,6 @@
     "test_total": 422,
     "val_solved": 16,
     "val_total": 281,
-    "best_checkpoint": "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results/runtime_vars_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_vars/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_vars_two_step_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-434/results.json"
+    "best_checkpoint": "<repo>/codeforces_results/runtime_vars_think_two_step/fixed/lora/1-gpu/llama31-8b/runtime_vars/llama31-8b-lora_sonnet_synthetic_v1_train_ascii_runtime_vars_two_step_lora_16_32_lr_3e-5_bs_32_ep_2_mgn_1_wr_0p05_wd_0p01_b1_0p9_b2_0p98_mh/checkpoint-434/results.json"
   }
 ]

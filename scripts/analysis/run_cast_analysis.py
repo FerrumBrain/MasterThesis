@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 from typing import Optional
 
-sys.path.insert(0, "/Users/Timur.Kudashev/PycharmProjects/MasterThesis")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 # ─── Dataset loading ────────────────────────────────────────────────────────
 
@@ -29,14 +29,14 @@ from configs.ast_config.ast_config import ASTConfig
 from src.context_providers.ast_provider import ASTContextProvider
 
 config = ASTConfig(
-    "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/configs/ast_config/compressed_ast_config.yaml"
+    "configs/ast_config/compressed_ast_config.yaml"
 )
 provider = ASTContextProvider(config)
 print("AST provider loaded")
 
 # ─── Model definitions ───────────────────────────────────────────────────────
 
-BASE = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/codeforces_results"
+BASE = "codeforces_results"
 
 CAST_MODELS = [
     {
@@ -582,7 +582,7 @@ output_data = {
     },
 }
 
-output_path = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/cast_analysis_results.json"
+output_path = "cast_analysis_results.json"
 with open(output_path, "w") as f:
     json.dump(output_data, f, indent=2, default=str)
 

@@ -20,7 +20,7 @@ def remove_think_blocks(text):
 runtime_type = "all_no_context"
 model_name =  "meta-llama/Llama-3.1-8B-Instruct" # "meta-llama/Llama-3.1-8B-Instruct"
 llm = LLM(
-    model="/home/shapkin/code-modeling-core/AntonShapkin/runtime/python/experiments/kotlin_core/data/checkpoints/ynb9h4m4/ynb9h4m4-332", #'Qwen/Qwen2.5-32B-Instruct',
+    model="<checkpoint-dir>/ynb9h4m4/ynb9h4m4-332", #'Qwen/Qwen2.5-32B-Instruct',
     trust_remote_code=True,
     dtype="bfloat16",
     gpu_memory_utilization=0.9,

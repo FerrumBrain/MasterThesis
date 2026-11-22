@@ -27,6 +27,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed  # noqa: F401
 from dataclasses import dataclass, field
 from dotenv import load_dotenv
 
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 ENV = os.environ.copy()
 
@@ -35,7 +37,7 @@ N_RUNS          = 5
 MAX_CONCURRENT  = 4       # simultaneous model deployments
 POLL_INTERVAL   = 30      # seconds between litellm readiness checks
 MAX_WAIT_MINUTES = 600
-S3_PREFIX = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/train"
+S3_PREFIX = os.getenv("THESIS_S3_PREFIX", "")
 NAMESPACE = "mtl"
 # ──────────────────────────────────────────────────────────────────────────────
 
@@ -71,7 +73,7 @@ class RawConfig:
     add_no_think: bool = False
 
 RAW_HF_PATH     = "meta-llama/Llama-3.1-8B-Instruct"
-RAW_SERVED_NAME = "tkudas-llama31-raw"
+RAW_SERVED_NAME = f"{MODEL_PREFIX}llama31-raw"
 
 RAW_CONFIGS: list[RawConfig] = [
     RawConfig("raw_none",      "raw/llama31-raw/none",      "NONE"),
@@ -331,7 +333,7 @@ def parse_model_name(full_name: str) -> dict:
 
 def build_served_model_name(parsed: dict) -> str:
     name = (
-        f"tkudas-l-{parsed['abbrev']}"
+        f"{MODEL_PREFIX}l-{parsed['abbrev']}"
         f"_rank_{parsed['rank']}_a_{parsed['alpha']}"
         f"_lr_{parsed['lr']}_ep_{parsed['ep']}"
     )
@@ -435,7 +437,7 @@ def _run_single_eval(
         print(f"    [skip] {model_dir_with_run} — already complete ({solved}/422)")
         return solved
 
-    model_name = served_model_name.removeprefix("tkudas-")
+    model_name = served_model_name.removeprefix(MODEL_PREFIX)
     cmd = [
         "uv", "run", "python", "src/eval/run_codeforces_eval.py",
         "--reasoning-type", reasoning_type,

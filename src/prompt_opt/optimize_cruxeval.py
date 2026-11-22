@@ -12,12 +12,14 @@ from gepa.optimize_anything import optimize_anything, GEPAConfig, ReflectionConf
 from dotenv import load_dotenv
 
 from src.utils import query_llm, extract_last_python_code_block, Prompt
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 
 load_dotenv()
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 
-# Small model being evaluated — deployed on cluster, accessed via NAMESPACE/tkudas- prefix.
+# Small model being evaluated — deployed on cluster, accessed via NAMESPACE/MODEL_PREFIX.
 TASK_MODEL = "none_rank_16_a_32_lr_3e-5_ep_2"
 
 # Large frontier model that proposes prompt mutations — used as a full litellm model name.
@@ -28,7 +30,7 @@ REFLECTION_MODEL = "gpt-4.1"
 MODE = "input"
 
 NAMESPACE = "mtl"
-BASE_URL  = "https://litellm.labs.jb.gg/"
+BASE_URL  = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 
 SEED_PROMPT_PATHS = {
     "input":  "prompts/cruxeval/input_prediction_few_shot_none.yaml",
@@ -48,7 +50,7 @@ BACKOFF     = 1
 
 # ──────────────────────────────────────────────────────────────────────────────
 
-_task_model_name = f"{NAMESPACE}/tkudas-{TASK_MODEL}"
+_task_model_name = f"{NAMESPACE}/{MODEL_PREFIX}{TASK_MODEL}"
 
 
 def _evaluate(candidate: dict, example: dict) -> tuple[float, dict]:

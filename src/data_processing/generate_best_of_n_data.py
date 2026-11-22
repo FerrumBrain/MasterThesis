@@ -21,6 +21,7 @@ from dotenv import load_dotenv
 from tqdm import tqdm
 
 from src.utils import (
+
     Prompt,
     query_llm,
     format_problem_statement,
@@ -28,12 +29,15 @@ from src.utils import (
     evaluate_solution,
 )
 
+NAMESPACE = os.getenv("THESIS_NAMESPACE", "")
+MODEL_PREFIX = os.getenv("THESIS_MODEL_PREFIX", "")
+
 load_dotenv()
 
 # ── Constants ────────────────────────────────────────────────────────────────
 
-MODEL_NAME = "code-modeling/tkudas-qwen3-coder-30b"
-BASE_URL = "https://litellm.labs.jb.gg/"
+MODEL_NAME = f"{NAMESPACE}/{MODEL_PREFIX}qwen3-coder-30b"
+BASE_URL = os.getenv("THESIS_BASE_URL", "http://localhost:8000/v1")
 MAX_TOKENS = None
 TEMPERATURE = 0.6
 LLM_MAX_RETRIES = 5       # retries on API failure (backoff)

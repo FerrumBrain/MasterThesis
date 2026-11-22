@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 import ast
 import re
@@ -14,8 +15,8 @@ def main():
     # Verify paths
     if not os.path.exists(train_path) or not os.path.exists(val_path):
         # Fallback to absolute paths if relative fail (based on notebook)
-        train_path = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/" + train_path
-        val_path = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/" + val_path
+        train_path = str(Path(__file__).resolve().parents[2] / train_path)
+        val_path = str(Path(__file__).resolve().parents[2] / val_path)
     
     print(f"Loading local datasets...")
 

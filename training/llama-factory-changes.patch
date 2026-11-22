@@ -1775,7 +1775,7 @@ index 5d08ae87..0576a9ec 100644
 +memory_requests: 50Gi
 +memory_limits: 100Gi
  env:
--  WANDB_BASE_URL: "https://jetbrains.wandb.io/"
+-  WANDB_BASE_URL: "<your-wandb-host>"
 -#  WANDB_ENTITY: YOUR_USER # Do not need if you're using personal JBR wandb api key
 -  # Setting wandb dirs to save not on root, but dedicated storage
 -  WANDB_DATA_DIR: "/tmp/wandb/wandb-data" # location used for staging artifacts during upload. Defaults to ~/.cache/wandb-data/.
@@ -1788,7 +1788,7 @@ index 5d08ae87..0576a9ec 100644
 -  TMPDIR: "/tmp"
 \ No newline at end of file
 +  WANDB_PROJECT: data-synthesis
-+  WANDB_BASE_URL: https://jetbrains.wandb.io/
++  WANDB_BASE_URL: <your-wandb-host>"
 +  WANDB_DATA_DIR: /tmp/wandb/wandb-data
 +  WANDB_DIR: /tmp/wandb/wandb
 +  WANDB_ARTIFACT_DIR: /tmp/wandb/artifacts
@@ -1812,7 +1812,7 @@ index 4def5162..1af70967 100644
 -finetuning_type: full
 +finetuning_type: lora
  stage: sft
--output_dir: s3://jettrain-experiments/tmp/ckpts/
+-output_dir: s3://<bucket>/<prefix>/
 -hub_model_id: # TODO: add result model
 +output_dir: s3://<your-bucket>/<your-prefix>/
 +hub_model_id: # fill in

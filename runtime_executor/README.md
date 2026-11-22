@@ -14,7 +14,7 @@ To run the evaluation service in a robust way, you should use the Docker-based e
    ```
 2. Navigate to the docker directory:
    ```bash
-   cd AntonShapkin/runtime/python/experiments/execution/docker
+   cd <tracer-repo>/experiments/execution/docker
    ```
 3. Run the docker verifier script:
    ```bash

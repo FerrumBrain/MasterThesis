@@ -26,8 +26,8 @@ from src.data_processing.normalize_code_format import CodeFormat, normalize_code
 # Constants
 # ---------------------------------------------------------------------------
 
-INPUT_PATH = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/data/codeforces/raw/10_tested__limit_symbols_top_level_train_rating_based"
-OUTPUT_PATH = "/Users/Timur.Kudashev/PycharmProjects/MasterThesis/data/codeforces/raw/10_tested__limit_symbols_top_level_train_rating_based_renorm"
+INPUT_PATH = "data/codeforces/raw/10_tested__limit_symbols_top_level_train_rating_based"
+OUTPUT_PATH = "data/codeforces/raw/10_tested__limit_symbols_top_level_train_rating_based_renorm"
 NORMALIZE_FORMAT = None  # Set to None to skip format normalization
 SUBMISSIONS_DATASET = "open-r1/codeforces-submissions"
 

@@ -8,8 +8,8 @@ from peft import PeftModel
 
 # Constants
 BASE_MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"
-S3_ADAPTER_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/sanity_check/train_on_test/qwen2-5-7b-coder-instruct_codeforces_test_lora_32_128_lr_2e-4_bs_8_do_0.05_ep_15/checkpoint-2040/"
-S3_OUTPUT_PATH = "s3://jettrain-experiments/Timur.Kudashev/thesis/results/codeforces/sanity_check/train_on_test/qwen2-5-7b-coder-instruct_codeforces_test_lora_32_128_lr_2e-4_bs_8_do_0.05_ep_15/merged_model_6/"
+S3_ADAPTER_PATH = os.getenv("THESIS_S3_PREFIX", "")
+S3_OUTPUT_PATH = os.getenv("THESIS_S3_PREFIX", "")
 LOCAL_TMP_DIR = "./tmp_merge"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"  # Changed this
 

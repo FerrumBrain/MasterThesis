@@ -6,7 +6,7 @@ from transformers import AutoTokenizer
 
 # Initialize vLLM for chat completion
 llm = LLM(
-    model='Qwen/Qwen2.5-72B-Instruct', # Qwen/Qwen2.5-72B-Instruct #"/home/shapkin/code-modeling-core/AntonShapkin/runtime/python/experiments/kotlin_core/data/checkpoints/ejo9rhgi/ejo9rhgi-175", #'Qwen/Qwen2.5-32B-Instruct',
+    model='Qwen/Qwen2.5-72B-Instruct', # Qwen/Qwen2.5-72B-Instruct #"<checkpoint-dir>/ejo9rhgi/ejo9rhgi-175", #'Qwen/Qwen2.5-32B-Instruct',
     trust_remote_code=True,
     dtype="bfloat16",
     gpu_memory_utilization=0.9,
