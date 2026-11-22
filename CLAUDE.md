@@ -1,103 +1,119 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) when working in this repository.
+See [README.md](README.md) for the full project description; this file covers
+the conventions that are easy to get wrong.
 
-## Project Overview
+## Project overview
 
-Master's thesis research on improving LLM code generation for competitive programming (Codeforces, CRUXEval) by augmenting prompts with program context — AST representations and runtime traces. Models (Qwen2.5-Coder-7B) are fine-tuned via full fine-tuning (FFT) or LoRA using LLaMA-Factory, deployed on a JetBrains Research Kubernetes cluster, and evaluated against a Piston code execution sandbox.
+Master's thesis research on whether augmenting prompts with **program context**
+— AST, compressed AST (CAST), control-flow graphs, and runtime execution traces
+— improves LLM code generation on Codeforces and CRUXEval. Models are
+fine-tuned with LLaMA-Factory (LoRA and full fine-tuning), served through an
+OpenAI-compatible endpoint, and evaluated against a Piston sandbox.
 
 ## Setup
 
 ```bash
-uv sync                          # install dependencies
-cp .env.template .env            # then set LITELLM_KEY
+uv sync
+cp .env.template .env
 ```
 
-All scripts must be run from the repo root (imports use `src.` prefix).
+**All commands run from the repository root** — imports use the `src.` prefix.
 
-For CRUXEval benchmark:
-```bash
-git clone git@github.com:facebookresearch/cruxeval.git
-cd cruxeval && uv pip install -r requirements-base.txt
-```
+## Conventions that matter
 
-## Running Evaluations
-
-### Codeforces
-Requires a local Piston Docker container for sandboxed Python execution:
-```bash
-docker run -d --platform=linux/amd64 --name piston_worker \
-  -v piston-packages:/piston/packages \
-  -e PORT=2000 -e PISTON_COMPILE_TIMEOUT=60000 -e PISTON_RUN_TIMEOUT=60000 \
-  -e PISTON_OUTPUT_MAX_SIZE=1000000000 -e PISTON_MAX_FILE_SIZE=1000000000 \
-  -e PISTON_DISABLE_NETWORKING=true \
-  -e PISTON_REPO_URL=https://github.com/guipenedo/piston/releases/download/pkgs/index \
-  -p 2000:2000 \
-  ghcr.io/engineer-man/piston@sha256:63b5654156a89c5a2ad281aface21416615d62ec056d88efe8fcd307ce73575a
-
-curl -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" \
-  -d '{"language": "codeforces", "version": "1.0.0"}'
-```
-
-Configure `MODEL_NAME`, `MODEL_DIR`, `REASONING_TYPE`, and `EVAL_ON_TEST` at the top of `src/eval/run_codeforces_eval.py`, then run it. Results are written incrementally to `codeforces_results/<reasoning>_<think_suffix>/<model_dir>/results.json` and `summary.json`. The script resumes from existing results if restarted.
-
-### CRUXEval
-1. Deploy model: `inference-deployment create -- --config-path configs/<your-config> --config-name example-10min namespace=<your-namespace> model.served_model_name=<MODEL_NAME> model.model_path="<PATH>" autoscaler.idle_seconds=6000`
-2. Wait for `watch -n 10 inference-deployment list -n <your-namespace> --check-litellm` to show `litellm: ok`
-3. Set `MODEL_NAME` and `MODEL_DIR` in `src/eval/run_crux_eval.py`, then run it
-
-### Local model comparison (debug)
-`src/eval/compare_local_models.py` loads two models locally (base + fine-tuned) and compares token-level outputs on a single Codeforces problem. Useful for debugging fine-tuning regressions.
-
-## Linting
-
-Pre-commit hooks are configured in `infra/` (ruff + mypy + YAML validation):
-```bash
-cd infra
-uv run pre-commit install
-uv run pre-commit run --all-files
-```
+- **Configuration is environment-driven.** Paths, endpoints, namespaces, model
+  prefixes and bucket locations resolve through `src/env.py`, which reads
+  `THESIS_*` variables and falls back to working local defaults. Do not
+  reintroduce absolute paths, cluster hostnames or bucket names into source.
+- **No credentials or internal infrastructure identifiers in tracked files.**
+  This includes notebook outputs.
+- **Scripts are organised by role**: `scripts/eval/` orchestration,
+  `scripts/analysis/` analysis, `scripts/plots/` figures. Scripts in these
+  subdirectories resolve the repo root with `Path(__file__).resolve().parents[2]`.
+- **Root-level PNGs and `*_results.json` stay at the root** — analysis scripts
+  read and write them at root-relative paths. Moving them breaks the pipeline.
+- **Lint rules are deliberately narrow** (`E9,F63,F7,F82` in `pyproject.toml`):
+  genuine errors, not style. The full ruff default reports ~800 style issues in
+  research code; do not "fix" them wholesale.
 
 ## Architecture
 
-### Full Pipeline
 ```
-raw Arrow datasets  →  expand_with_ast.py / expand_with_runtime.py
-                    →  convert_to_sharegpt_v3.py  (produces ShareGPT JSONL)
-                    →  LLaMA-Factory training  (config.yaml)
-                    →  vLLM + LiteLLM on cluster
-                    →  run_codeforces_eval.py  →  Piston sandbox
+raw HF datasets  →  expand_with_ast / expand_with_runtime / expand_with_cfg
+                 →  compress_runtime_data
+                 →  convert_to_sharegpt_v3  (ShareGPT JSON)
+                 →  LLaMA-Factory training  (training/config.yaml)
+                 →  OpenAI-compatible endpoint
+                 →  run_codeforces_eval  →  Piston sandbox
 ```
 
-### Key Source Files
-- **`src/utils.py`** — all shared utilities: `query_llm()`, `evaluate_solution()` (parallel Piston execution), `load_dataset()` / `save_dataset()` (supports Arrow, JSON, Parquet, HuggingFace, S3), `load_prompt()`, `format_problem_statement()`, `extract_last_python_code_block()`, `replace_non_ascii()`, `remove_comments()`
-- **`src/context_providers/ast_provider.py`** — `ASTContextProvider`: produces standard or compressed AST (CAST) JSON strings from Python source, driven by `configs/ast_config/ast_config.yaml` or `compressed_ast_config.yaml`
-- **`src/context_providers/runtime_provider.py`** — `RuntimeContextProvider`: instruments Python code and collects line-level variable traces using first test-case stdin as input; config in `configs/runtime_config/`
-- **`src/data_processing/convert_to_sharegpt_v3.py`** — main dataset conversion script; set `NAMES`, `REASONING_TYPE`, and `ADD_NO_THINK` at the top before running
-- **`src/data_processing/expand_with_ast.py`** — enriches raw Arrow datasets with `ast_data` and `compressed_ast_data` fields; must run before AST/CAST ShareGPT conversion
-- **`src/data_processing/expand_with_runtime.py`** — enriches datasets with `runtime_data` and `runtime_vars_data` fields; requires the `+ast+cast` processed dataset as input
-- **`src/eval/run_codeforces_eval.py`** — end-to-end evaluation: query LLM → extract code block → run against Piston → save per-problem and aggregate results
-- **`src/eval/run_crux_eval.py`** — CRUXEval evaluation; delegates scoring to the cloned cruxeval repo via subprocess
-- **`src/merge_lora_s3.py`** — merges LoRA adapter weights into base model and uploads to S3
+The whole pipeline runs via `src/data_processing/pipeline_run_all.py`;
+`pipeline_analyze.py` sanity-checks the output.
+
+### Key files
+
+- `src/env.py` — environment-driven paths, endpoints, `served_model_name()`
+- `src/utils.py` — `query_llm()`, `evaluate_solution()` (parallel Piston),
+  `load_dataset()` / `save_dataset()` (Arrow, JSON, Parquet, HF, S3),
+  `load_prompt()`, `format_problem_statement()`,
+  `extract_last_python_code_block()`, `replace_non_ascii()`
+- `src/context_providers/ast_provider.py` — AST and CAST, driven by
+  `configs/ast_config/{ast_config,compressed_ast_config}.yaml`
+- `src/context_providers/cfg_provider.py` — CFG at five levels of detail
+- `src/context_providers/runtime_provider.py` — line-level execution traces
+- `src/context_providers/runtime_compressor.py` — truncate / loops / saturate /
+  combined trace compression
+- `src/eval/run_codeforces_eval.py` — query → extract code → Piston → score.
+  Has argparse; resumes from existing results.
+- `src/eval/run_crux_eval.py` — delegates scoring to the cloned cruxeval repo
+- `scripts/analysis/generate_runs_index.py` — regenerates `RUNS.md`
 
 ### Prompts
-Located at `prompts/codeforces/codeforces/` (active) and `prompts/codeforces/DO_NOT_USE/` (deprecated). Each YAML has four fields: `system_prompt`, `problem_statement` (template with `{title}`, `{description}`, `{input_format}`, `{output_format}`, `{examples}`, `{note}`, `{time_limit}`, `{memory_limit}`), `user_prompt` (uses `{problem_statement}`), and optionally `assistant_answer_template`. One file per reasoning type: `NONE`, `AST`, `CAST`, `RUNTIME`, `RUNTIME_VARS`, `NL`.
 
-### Data Format
-- **Raw datasets**: HuggingFace Arrow format under `data/codeforces/raw/`; fields include `source` (solution code), `official_tests`, `generated_checker`, `input_mode`, `memory_limit`, `time_limit`, `examples`
-- **Processed datasets**: same Arrow format but with additional `ast_data`, `compressed_ast_data`, `runtime_data`, `runtime_vars_data` fields; stored under `data/codeforces/processed/`
-- **ShareGPT JSONL**: `{"system": "...", "conversations": [{"from": "user", "value": "..."}, {"from": "assistant", "value": "..."}]}`; stored under `data/codeforces/sharegpt_v2/` and S3 at `s3://<bucket>/<prefix>`
+`prompts/codeforces/codeforces/` is active; `prompts/codeforces/DO_NOT_USE/`
+holds superseded versions kept to document a regression. Each YAML has
+`system_prompt`, `problem_statement` (templated with `{title}`,
+`{description}`, `{input_format}`, `{output_format}`, `{examples}`, `{note}`,
+`{time_limit}`, `{memory_limit}`), `user_prompt`, and optionally
+`assistant_answer_template`.
 
-### Naming Convention for ShareGPT Files
+Naming: `prompt_<MODALITY>_<scheme>.yaml`, where scheme is `reasoning`
+(one-step), `two_step`, or `three_step`.
+
+### Data
+
+- **Raw / processed**: HuggingFace Arrow under `data/codeforces/{raw,processed}/`.
+  Processed adds `ast_data`, `compressed_ast_data`, `cfg_*_data`,
+  `runtime_data`, `runtime_vars_data`, and the compressed trace variants.
+- **ShareGPT**: `data/codeforces/sharegpt/`, named
+  `<dataset>_sharegpt_v3_<modality>_<scheme>_ascii.json`.
+- Datasets are committed. Raw per-problem evaluation output is not (~4.9 GB).
+
+### Results
+
+`codeforces_results/<modality>_<mode>/<model>/summary.json` and
+`cruxeval_results/<prompt>/<mode>/<model>/scored_results.json` are committed.
+Codeforces rates are **fractions** (0.2156); cruxeval `pass_at_1` is **already a
+percentage** (29.5). `RUNS.md` indexes every run.
+
+## Testing and linting
+
+```bash
+uv run ruff check .
+PYTHONPATH="$PWD:$PWD/runtime_executor" uv run --with pytest --no-project \
+  python -m pytest runtime_executor/execution_tracer/tests
 ```
-<dataset_name>_sharegpt_v3_<reasoning_type_lower>_<no>think.json
-```
-Example: `self_repair_merged_successful_train+ast+cast_sharegpt_v3_cast_nothink.json`
 
-### Environment Variables
-- `LITELLM_KEY` — API key for the cluster-hosted LiteLLM proxy at `http://localhost:8000/v1`
-- Piston: `localhost:2000/api/v2`, language runtime `cf_python3`
-- S3 credentials loaded from environment for `load_dataset` / `save_dataset`
+One tracer test is `xfail(strict)`: exception tracing emits nothing despite
+`trace_exceptions=True`. If that bug is fixed, the test will start failing and
+the marker should be removed.
 
-### Training
-LLaMA-Factory config lives in `config.yaml` (repo root). The `LLaMa-Factory/` subdirectory is a copy/submodule of the framework. Model checkpoints land in `qwen-ft/` locally or on S3. Training is tracked in W&B at `<internal W&B host>
+## Not in this repository
+
+Training used a LLaMA-Factory fork — `training/` carries the config and a patch,
+not the framework. The batch scripts in `scripts/eval/` call
+`inference-deployment`, an internal CLI that serves models on a cluster; it is
+not public, so those scripts will not run as-is. Evaluation logic itself is
+endpoint-agnostic via `THESIS_BASE_URL`.
