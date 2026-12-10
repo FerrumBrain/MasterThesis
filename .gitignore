@@ -21,6 +21,7 @@ env/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
 .ipynb_checkpoints/
 
 # Secrets — .env.template is committed, .env is not
