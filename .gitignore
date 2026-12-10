@@ -78,8 +78,13 @@ trace.txt
 pipeline_run.log
 
 # ---------------------------------------------------------------------------
-# Superseded thesis copies — current versions are Thesis/ and Thesis.pdf
+# Thesis
+#
+# Only the compiled Thesis.pdf is tracked. The LaTeX sources stay local: they
+# pull in figures and a research diary that are not part of the published
+# artefact, and the PDF is what anyone reading this repository wants.
 # ---------------------------------------------------------------------------
+/Thesis/
 Thesis.old-may2026/
 Thesis.zip
 Thesis (*).zip

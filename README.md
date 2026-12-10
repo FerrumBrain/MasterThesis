@@ -10,8 +10,7 @@ tests) and **CRUXEval** (predict a function's input or output without running
 it). Models are fine-tuned with LLaMA-Factory and evaluated against a sandboxed
 Python executor.
 
-📄 **[Thesis.pdf](Thesis.pdf)** is the final thesis (98 pages). The LaTeX
-sources are in [`Thesis/`](Thesis/).
+📄 **[Thesis.pdf](Thesis.pdf)** is the final thesis (98 pages).
 
 ---
 
@@ -177,7 +176,7 @@ codeforces_results/        per-run summary.json (487 runs)
 cruxeval_results/          per-run scored_results.json + generations.json (151 runs)
 outputs/                   GEPA-optimised prompts
 analysis_outputs/          small analysis reports
-Thesis/ · Thesis.pdf       the thesis itself
+Thesis.pdf                 the thesis itself (98 pages)
 ```
 
 Raw per-problem model output (~4.9 GB) is **not** committed; regenerate it with

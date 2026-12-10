@@ -3,9 +3,9 @@ Generate two plots:
   1. Log-scale rating distribution of training data (why we keep hard problems)
   2. Test-set rating bucket breakdown (422 problems)
 
-Outputs:
-  Thesis/Thesis/pics/rating_distribution_log.png
-  Thesis/Thesis/pics/test_rating_distribution.png
+Outputs (repository root, like the other plot scripts):
+  rating_distribution_log.png
+  test_rating_distribution.png
 """
 
 import json
@@ -16,8 +16,7 @@ import matplotlib.ticker as mticker
 from pathlib import Path
 from datasets import load_from_disk
 
-OUT_DIR = Path("Thesis/Thesis/pics")
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+OUT_DIR = Path(".")
 
 # ── Load training ratings ──────────────────────────────────────────────────────
 train_ds = load_from_disk("data/codeforces/raw/self_repair_merged_successful_train")
